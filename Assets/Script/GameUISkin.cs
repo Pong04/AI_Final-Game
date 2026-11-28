@@ -12,6 +12,12 @@ public class GameUISkin : ScriptableObject
     public Sprite buttonPressed;
     public Sprite buttonDisabled;
     public Sprite dialoguePanel;
+    public Sprite dialogueNamePanel;
+    public Sprite phonePanel;
+    public Sprite laptopPanel;
+    public Sprite laptopNotification;
+    public Sprite phoneIncomingBubble;
+    public Sprite phoneOutgoingBubble;
     public Sprite choiceButton;
 
     public void ApplyDialogue(DialogueManager manager)
@@ -28,6 +34,7 @@ public class GameUISkin : ScriptableObject
                 Button button = choice != null ? choice.GetComponent<Button>() : null;
                 if (button == null) continue;
                 ApplyButton(button);
+                button.GetComponent<AudioUIFeedback>().clickSound = "choice_select";
                 ApplyImage(button.targetGraphic as Image, choiceButton, 1.5f);
                 RectTransform rect = choice.GetComponent<RectTransform>();
                 rect.sizeDelta = new Vector2(rect.sizeDelta.x, 112f);
@@ -35,10 +42,34 @@ public class GameUISkin : ScriptableObject
             }
         }
 
-        manager.nameText.rectTransform.anchoredPosition = new Vector2(-635f, 145f);
-        manager.nameText.rectTransform.sizeDelta = new Vector2(330f, 50f);
-        manager.dialogueText.rectTransform.anchoredPosition = new Vector2(0f, -28f);
-        manager.dialogueText.rectTransform.sizeDelta = new Vector2(1440f, 200f);
+        if (manager.namePanel == null)
+        {
+            manager.namePanel = new GameObject("Speaker Name Panel", typeof(RectTransform), typeof(Image));
+            manager.namePanel.transform.SetParent(manager.dialoguePanel.transform, false);
+        }
+        RectTransform nameRect = (RectTransform)manager.namePanel.transform;
+        nameRect.anchorMin = nameRect.anchorMax = new Vector2(0f, 1f);
+        nameRect.pivot = new Vector2(0f, 0.5f);
+        nameRect.anchoredPosition = new Vector2(68f, -2f);
+        nameRect.sizeDelta = new Vector2(240f, 82f);
+        Image nameImage = manager.namePanel.GetComponent<Image>();
+        ApplyImage(nameImage, dialogueNamePanel != null ? dialogueNamePanel : buttonNormal, 1.5f);
+        if (nameImage != null) nameImage.raycastTarget = false;
+        RectTransform nameTextRect = manager.nameText.rectTransform;
+        nameTextRect.SetParent(nameRect, false);
+        nameTextRect.anchorMin = Vector2.zero;
+        nameTextRect.anchorMax = Vector2.one;
+        nameTextRect.offsetMin = new Vector2(38f, 10f);
+        nameTextRect.offsetMax = new Vector2(-38f, -10f);
+        manager.nameText.alignment = TextAlignmentOptions.Center;
+        manager.nameText.richText = false;
+        manager.nameText.textWrappingMode = TextWrappingModes.NoWrap;
+        manager.nameText.fontSize = 32f;
+        manager.nameText.enableAutoSizing = true;
+        manager.nameText.fontSizeMin = 24f;
+        manager.nameText.fontSizeMax = 32f;
+        manager.dialogueText.rectTransform.anchoredPosition = new Vector2(0f, -5f);
+        manager.dialogueText.rectTransform.sizeDelta = new Vector2(1440f, 240f);
     }
 
     private static void ApplyImage(Image image, Sprite sprite, float borderScale)
@@ -57,6 +88,7 @@ public class GameUISkin : ScriptableObject
 
     public void ApplyButton(Button button)
     {
+        if (button.GetComponent<AudioUIFeedback>() == null) button.gameObject.AddComponent<AudioUIFeedback>();
         Image image = button.targetGraphic as Image;
         if (image == null)
             return;

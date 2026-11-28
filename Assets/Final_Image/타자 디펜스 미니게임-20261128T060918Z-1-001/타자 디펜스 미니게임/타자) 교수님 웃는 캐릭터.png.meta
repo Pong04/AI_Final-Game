@@ -26,6 +26,30 @@ TextureImporter:
   - first:
       213: 7047144036954363841
     second: "\uD0C0\uC790) \uAD50\uC218\uB2D8 \uC6C3\uB294 \uCE90\uB9AD\uD130_7"
+  - first:
+      213: 3129467285686314818
+    second: TypingReaction_0
+  - first:
+      213: 1648589449023651968
+    second: TypingReaction_1
+  - first:
+      213: 4008609159706870179
+    second: TypingReaction_2
+  - first:
+      213: 1984534184916483934
+    second: TypingReaction_3
+  - first:
+      213: 1433569855350718005
+    second: TypingReaction_4
+  - first:
+      213: 1348746631419076611
+    second: TypingReaction_5
+  - first:
+      213: 1280883109566122699
+    second: TypingReaction_6
+  - first:
+      213: 2087208424317269311
+    second: TypingReaction_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -296,6 +320,182 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: TypingReaction_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 383
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e94d44342894053ae640d9ce65d10cb
+      internalID: 3129467285686314818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TypingReaction_1
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 383
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ece708a675c41a487c04dbcd20c2194
+      internalID: 1648589449023651968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TypingReaction_2
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 383
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00e3ae0b79c74070a70104911f65261e
+      internalID: 4008609159706870179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TypingReaction_3
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 512
+        width: 383
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb9b195bf0f4141b0d37ffdfa510048
+      internalID: 1984534184916483934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TypingReaction_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 383
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e62485e971f14ea384e8865fc2424936
+      internalID: 1433569855350718005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TypingReaction_5
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 383
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5124920ecc1548f4a4758f429d81e7a8
+      internalID: 1348746631419076611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TypingReaction_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 383
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e6c787874f94e979c2abb550f479f01
+      internalID: 1280883109566122699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TypingReaction_7
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 383
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27f6390638e8450ea4e771b9bd847fb9
+      internalID: 2087208424317269311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -310,6 +510,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      TypingReaction_0: 3129467285686314818
+      TypingReaction_1: 1648589449023651968
+      TypingReaction_2: 4008609159706870179
+      TypingReaction_3: 1984534184916483934
+      TypingReaction_4: 1433569855350718005
+      TypingReaction_5: 1348746631419076611
+      TypingReaction_6: 1280883109566122699
+      TypingReaction_7: 2087208424317269311
       "\uD0C0\uC790) \uAD50\uC218\uB2D8 \uC6C3\uB294 \uCE90\uB9AD\uD130_0": -6162429459771722714
       "\uD0C0\uC790) \uAD50\uC218\uB2D8 \uC6C3\uB294 \uCE90\uB9AD\uD130_1": -6587738121049777614
       "\uD0C0\uC790) \uAD50\uC218\uB2D8 \uC6C3\uB294 \uCE90\uB9AD\uD130_2": 1387472935194544995

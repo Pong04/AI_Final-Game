@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cafd78b48dca441fa9d0acdb7236c96d, type: 3}
+  m_Name: GameVideoBank
+  m_EditorClassIdentifier: Assembly-CSharp::GameVideoBank
+  expelled: {fileID: 32900000, guid: 7c4e8cc466d6add4abeb9c048bbba2e6, type: 3}
+  graduate: {fileID: 32900000, guid: f05218f3c46ea424e8aaa897783307a8, type: 3}
+  repeat: {fileID: 32900000, guid: 9988b92811b7c2c439146e273c9bfb7e, type: 3}
+  excellent: {fileID: 32900000, guid: f2595206ec790e14b9610d87d24a477f, type: 3}
+  opening: {fileID: 32900000, guid: ba4f1d01b315f3f44a158b607c91c2fc, type: 3}
+  credits: {fileID: 32900000, guid: f4756a19c357156449ea95278127e364, type: 3}

@@ -223,7 +223,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 526786545}
   m_Father: {fileID: 2042213040}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -639,11 +640,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2042213040}
+  m_Father: {fileID: 316457939}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -228}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1150, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &526786546
@@ -917,7 +918,7 @@ MonoBehaviour:
   countText: {fileID: 1705307190}
   timerText: {fileID: 721195249}
   warningImage: {fileID: 1642841073}
-  mashVisual: {fileID: 767462083}
+  mashVisual: {fileID: 316457939}
   resultPanel: {fileID: 1175143729}
   resultText: {fileID: 1737917561}
   startGauge: 30
@@ -2063,7 +2064,6 @@ RectTransform:
   - {fileID: 42503421}
   - {fileID: 1642841072}
   - {fileID: 316457939}
-  - {fileID: 526786545}
   - {fileID: 442448894}
   - {fileID: 371356638}
   - {fileID: 1477966809}

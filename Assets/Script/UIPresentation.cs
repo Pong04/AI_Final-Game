@@ -50,6 +50,69 @@ public class UIPresentation : MonoBehaviour
         effect.pulsing = true;
     }
 
+    public static void Stamp(GameObject target)
+    {
+        if (target == null || !target.activeInHierarchy) return;
+        UIPresentation effect = Get(target);
+        effect.ResetVisual();
+        effect.routine = effect.StartCoroutine(effect.StampGrade());
+    }
+
+    private IEnumerator StampGrade()
+    {
+        float elapsed = 0f;
+        bool sounded = false;
+        group.alpha = 0f;
+        group.interactable = group.blocksRaycasts = false;
+        while (elapsed < 0.54f)
+        {
+            if (!SettingsMenu.BlocksGameplay)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                if (!sounded && elapsed >= 0.38f) { sounded = true; GameAudio.Cue("stamp_grade",0.7f); }
+                float descent = Mathf.Clamp01((elapsed - 0.2f) / 0.18f);
+                float impact = Mathf.Clamp01((elapsed - 0.38f) / 0.16f);
+                group.alpha = restAlpha * Mathf.Clamp01(descent * 5f);
+                float scale = elapsed < 0.38f ? Mathf.Lerp(2.8f, 1f, descent * descent)
+                    : 1f - 0.13f * Mathf.Sin(impact * Mathf.PI);
+                transform.localScale = restScale * scale;
+                transform.localRotation = restRotation * Quaternion.Euler(0f, 0f, Mathf.Lerp(-20f, 0f, descent));
+                transform.localPosition = restPosition + Vector3.right * (Mathf.Sin(impact * Mathf.PI * 4f) * 5f * (1f - impact));
+            }
+            yield return null;
+        }
+        routine = null;
+        Restore();
+    }
+
+    public static void Prompt(GameObject target)
+    {
+        if (target == null || !target.activeInHierarchy) return;
+        UIPresentation effect = Get(target);
+        effect.ResetVisual();
+        effect.routine = effect.StartCoroutine(effect.AnimatePrompt());
+    }
+
+    private IEnumerator AnimatePrompt()
+    {
+        float elapsed = -0.65f;
+        while (true)
+        {
+            if (!SettingsMenu.BlocksGameplay)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                if (elapsed >= 0f)
+                {
+                    float pulse = (1f - Mathf.Cos(elapsed * Mathf.PI * 2f / 1.4f)) * 0.5f;
+                    transform.localScale = restScale * (1f + 0.035f * pulse);
+                    transform.localPosition = restPosition + Vector3.up * (2f * pulse);
+                    group.alpha = restAlpha * (1f - 0.25f * pulse);
+                }
+            }
+            yield return null;
+        }
+    }
+
     private IEnumerator Appear(float delay, bool stamp)
     {
         float elapsed = 0f;

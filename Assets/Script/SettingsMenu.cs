@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -53,12 +53,6 @@ public class SettingsMenu : MonoBehaviour
         instance.BuildCanvas();
         AudioListener.volume = GamePreferences.Master;
         GamePreferences.ApplyDisplay();
-        WarmTypingWords();
-    }
-
-    public static void WarmTypingWords()
-    {
-        if (instance != null) instance.StartCoroutine(TypingGameManager.PreloadWords());
     }
 
     public static void OpenTitleSettings(TMP_FontAsset titleFont)
@@ -93,6 +87,8 @@ public class SettingsMenu : MonoBehaviour
 
     private void Update()
     {
+        // During the opening, Escape belongs to the video's skip control.
+        if (OpeningVideo.IsPlaying && page == Page.Closed) return;
 #if ENABLE_INPUT_SYSTEM
         bool escape = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
 #else
@@ -142,6 +138,7 @@ public class SettingsMenu : MonoBehaviour
         AudioListener.pause = previousAudioPause || !IsTitle;
         blockedThroughFrame = Time.frameCount + 1;
         Render(firstPage);
+        GameAudio.Cue("ui_menu_open",0.5f,true);
     }
 
     private void Close(bool restoreFocus = true)
@@ -153,6 +150,7 @@ public class SettingsMenu : MonoBehaviour
         RestoreGame();
         page = Page.Closed;
         overlay.SetActive(false);
+        GameAudio.Cue("ui_menu_close",0.45f,true);
         blockedThroughFrame = Time.frameCount + 1;
         PlayerPrefs.Save();
 
@@ -469,6 +467,7 @@ public class SettingsMenu : MonoBehaviour
         {
             percentage.text = $"{Mathf.RoundToInt(level * 100f)}%";
             GamePreferences.SetVolume(key, level);
+            GameAudio.Cue("ui_slider_tick",0.25f,true);
         });
         return slider;
     }
@@ -490,6 +489,7 @@ public class SettingsMenu : MonoBehaviour
         background.color = ButtonColor;
 
         Button button = rect.gameObject.AddComponent<Button>();
+        button.gameObject.AddComponent<AudioUIFeedback>();
         button.targetGraphic = background;
         ColorBlock colors = button.colors;
         colors.highlightedColor = new Color(1.25f, 1.25f, 1.25f);

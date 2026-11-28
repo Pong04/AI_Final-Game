@@ -1,0 +1,185 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce8e81d5e5a34fa39157eddd783136fe, type: 3}
+  m_Name: GameAudioBank
+  m_EditorClassIdentifier: Assembly-CSharp::GameAudioBank
+  clips:
+  - id: BGM_01
+    clip: {fileID: 8300000, guid: 88de9374b61ad7a48bb7ab8d7cd441cb, type: 3}
+  - id: BGM_02
+    clip: {fileID: 8300000, guid: 1661d8dfba702a14a9e7940e49c350ff, type: 3}
+  - id: BGM_03
+    clip: {fileID: 8300000, guid: 27480f0a6354e3f4ab761a232aa250d9, type: 3}
+  - id: BGM_04
+    clip: {fileID: 8300000, guid: 53012f9ed494f544b9ee1eb30132981c, type: 3}
+  - id: BGM_05
+    clip: {fileID: 8300000, guid: b6e5b050987525e4db07375810958821, type: 3}
+  - id: BGM_06
+    clip: {fileID: 8300000, guid: 8f10010eb3cdf29499d3e2f2476ed6bd, type: 3}
+  - id: BGM_07
+    clip: {fileID: 8300000, guid: 1692a963f80e29f43b97e43423d45e08, type: 3}
+  - id: BGM_08
+    clip: {fileID: 8300000, guid: a0a77de420b114444834a438a64c69d2, type: 3}
+  - id: BGM_09
+    clip: {fileID: 8300000, guid: aca67ea946c02fe4fb6e6493541709dd, type: 3}
+  - id: BGM_10
+    clip: {fileID: 8300000, guid: 46cf4ba4edd8aa44dbab4ad536d265d3, type: 3}
+  - id: BGM_11
+    clip: {fileID: 8300000, guid: 7c176879cd0a7e1409d565d501811dd5, type: 3}
+  - id: JINGLE_clear
+    clip: {fileID: 8300000, guid: ed85386301829704eb603cf2abf984c5, type: 3}
+  - id: JINGLE_fail
+    clip: {fileID: 8300000, guid: 1142a0346edb08b45ad8e288d94bd31a, type: 3}
+  - id: JINGLE_gameover
+    clip: {fileID: 8300000, guid: b1f6e78beb2578a43a95a4ca73b170e2, type: 3}
+  - id: JINGLE_result
+    clip: {fileID: 8300000, guid: e6591742e16bdb345a6b18f1606b4e69, type: 3}
+  - id: applause
+    clip: {fileID: 8300000, guid: 04b646f02df1b2541af199c8484179a9, type: 3}
+  - id: cap_throw
+    clip: {fileID: 8300000, guid: f125b162e56ff0b4d804f6383e0bfac4, type: 3}
+  - id: confetti_pop
+    clip: {fileID: 8300000, guid: 6b7a6dc78617bd1428913489d7822711, type: 3}
+  - id: school_bell
+    clip: {fileID: 8300000, guid: 69dd13031d315e64f83d33163687bf26, type: 3}
+  - id: bonus_pickup
+    clip: {fileID: 8300000, guid: 8059d070b40de7f4599cc74e220215d8, type: 3}
+  - id: countdown_beep
+    clip: {fileID: 8300000, guid: d6fda42474c56ca46b821b5684f61666, type: 3}
+  - id: countdown_go
+    clip: {fileID: 8300000, guid: 1c7dc0e9365cdbc48a2cf824b69e7215, type: 3}
+  - id: footstep
+    clip: {fileID: 8300000, guid: 0ee2b9d35e14bee49bd2fb16f66907dd, type: 3}
+  - id: heart_lose
+    clip: {fileID: 8300000, guid: cb6725846b1ef794c9cff3af9667fa5c, type: 3}
+  - id: hit_obstacle
+    clip: {fileID: 8300000, guid: 48ab641458586794999055ea9e92828a, type: 3}
+  - id: item_pickup
+    clip: {fileID: 8300000, guid: ce04b5e969ac3584183a2cf03bc37dc2, type: 3}
+  - id: jump
+    clip: {fileID: 8300000, guid: ca2eefb6f5b0d1f4286fd21ef6fe4dec, type: 3}
+  - id: land
+    clip: {fileID: 8300000, guid: bbf591d4807419c478b60c03975829da, type: 3}
+  - id: download_up
+    clip: {fileID: 8300000, guid: 115861c05916300418ef6b25b5eef46a, type: 3}
+  - id: glitch
+    clip: {fileID: 8300000, guid: 53f02f69e11ecd7488a9f772d089749b, type: 3}
+  - id: key_enter
+    clip: {fileID: 8300000, guid: c86c93bdf56b5c54e84bbe9159c9c314, type: 3}
+  - id: key_type_1
+    clip: {fileID: 8300000, guid: a8e25f63d36dc8a4f9dc446274adbfe2, type: 3}
+  - id: key_type_2
+    clip: {fileID: 8300000, guid: 79c98340173688845ac51f1fdf5f8700, type: 3}
+  - id: key_type_3
+    clip: {fileID: 8300000, guid: 7b8e551f9ff38584f89c7fd62d80a793, type: 3}
+  - id: key_type_4
+    clip: {fileID: 8300000, guid: db2acbddfc2b8ef439de3ff983d0d286, type: 3}
+  - id: progress_tick
+    clip: {fileID: 8300000, guid: a58f82a0365b36e4f8a1bfb65ec46c4d, type: 3}
+  - id: system_alarm
+    clip: {fileID: 8300000, guid: d13d7863f6484ee45b1e9d72fe78d608, type: 3}
+  - id: task_complete
+    clip: {fileID: 8300000, guid: b57c192fc8d840547b8bbb6a1cc1f2b8, type: 3}
+  - id: card_flip
+    clip: {fileID: 8300000, guid: a4ca95ebbabd0d44ca219674ad4dc012, type: 3}
+  - id: card_match
+    clip: {fileID: 8300000, guid: 29ed2af27a000e34ba7a398040fb01c3, type: 3}
+  - id: card_mismatch
+    clip: {fileID: 8300000, guid: 71b15f612e1b18b42aa9af3c8bf4306a, type: 3}
+  - id: card_shuffle
+    clip: {fileID: 8300000, guid: 16ff85c076e687a449d7d5107377fc65, type: 3}
+  - id: combo
+    clip: {fileID: 8300000, guid: 31a7910b476c5ae44a02d31a984c9166, type: 3}
+  - id: player_damage
+    clip: {fileID: 8300000, guid: 7f39aaea59a2ed64982fa068179afb3b, type: 3}
+  - id: score_up
+    clip: {fileID: 8300000, guid: 53df1e73b881ced4abfb1ba5fde7808e, type: 3}
+  - id: timer_tick
+    clip: {fileID: 8300000, guid: 6f73b0bd11cca2f418141db95a1be7d0, type: 3}
+  - id: timer_warning
+    clip: {fileID: 8300000, guid: 0dcf923beac8b754a807cf7ff6742f60, type: 3}
+  - id: word_correct
+    clip: {fileID: 8300000, guid: a75eab096f43e93489d872f60e4b190e, type: 3}
+  - id: word_destroy
+    clip: {fileID: 8300000, guid: c708b293a282f5b45b6bdbb21731c691, type: 3}
+  - id: word_spawn
+    clip: {fileID: 8300000, guid: c0fe7043fa96f0d47a55189215929c61, type: 3}
+  - id: word_wrong
+    clip: {fileID: 8300000, guid: 56572a43b28e8444a9edee2851b22020, type: 3}
+  - id: gauge_fill
+    clip: {fileID: 8300000, guid: 577db034050dbe74bbeb100c44b23ea6, type: 3}
+  - id: grade_bad
+    clip: {fileID: 8300000, guid: 3f76abad9d059634b82b6c0843122c1d, type: 3}
+  - id: grade_good
+    clip: {fileID: 8300000, guid: 7b06047a5f66621418535c131af0dc68, type: 3}
+  - id: score_count
+    clip: {fileID: 8300000, guid: 332d75ae377e2374799d50b3da72d47e, type: 3}
+  - id: ui_cancel
+    clip: {fileID: 8300000, guid: 7b6b3aedd9aefb043bd335c2cb380f43, type: 3}
+  - id: ui_click
+    clip: {fileID: 8300000, guid: 080ba043ccc186347965d22b15e55d09, type: 3}
+  - id: ui_confirm
+    clip: {fileID: 8300000, guid: 0bec2e669e1643f4eb60c4ca157b17e8, type: 3}
+  - id: ui_error
+    clip: {fileID: 8300000, guid: f97559753c02ba1439b0130286e45dc7, type: 3}
+  - id: ui_hover
+    clip: {fileID: 8300000, guid: d77cad913898a964fa774c4d25fa029b, type: 3}
+  - id: ui_menu_close
+    clip: {fileID: 8300000, guid: 4113923620c40854a9cb6b5086626bd8, type: 3}
+  - id: ui_menu_open
+    clip: {fileID: 8300000, guid: 64a240e088678984ea7bca3db3e389ac, type: 3}
+  - id: ui_save
+    clip: {fileID: 8300000, guid: e0339df31ddf3a5479c13ed20331191a, type: 3}
+  - id: ui_slider_tick
+    clip: {fileID: 8300000, guid: b8188b06c8d306140b0b696c4d92e401, type: 3}
+  - id: chapter_start
+    clip: {fileID: 8300000, guid: d787b98b62730554785b14073a47fbcf, type: 3}
+  - id: choice_appear
+    clip: {fileID: 8300000, guid: 12dc41e628857574e9782e254c5d5558, type: 3}
+  - id: choice_select
+    clip: {fileID: 8300000, guid: f3f882f0dc9a4ab4c8b46373070681ce, type: 3}
+  - id: door_knock
+    clip: {fileID: 8300000, guid: 61bdaa23202791e48a9f125eb1657666, type: 3}
+  - id: door_open
+    clip: {fileID: 8300000, guid: c2e8b09e5224eaa4d862abb966fe2047, type: 3}
+  - id: emote_anger
+    clip: {fileID: 8300000, guid: 1739281bd94301d45b90962099a904f3, type: 3}
+  - id: emote_idea
+    clip: {fileID: 8300000, guid: ddd2577049ab8154783d6986a7a95d3f, type: 3}
+  - id: emote_sigh
+    clip: {fileID: 8300000, guid: 7f06ca3a7d6cff543aaa34c81028ad20, type: 3}
+  - id: emote_sparkle
+    clip: {fileID: 8300000, guid: 91cf81cb315969b458c3397b2daf181d, type: 3}
+  - id: emote_surprise
+    clip: {fileID: 8300000, guid: 942d9447466210549b52a61a31244537, type: 3}
+  - id: emote_sweat
+    clip: {fileID: 8300000, guid: 2979fb75c466a3940a522897a8ed087a, type: 3}
+  - id: paper_flip
+    clip: {fileID: 8300000, guid: 7b54b162fe1cd8041ba18b2c25f4ce77, type: 3}
+  - id: phone_notify
+    clip: {fileID: 8300000, guid: 8333889db6d127649b84630a8adb86c4, type: 3}
+  - id: phone_vibrate
+    clip: {fileID: 8300000, guid: 876e0ac61e589cb439d771c71c2ee26b, type: 3}
+  - id: scene_whoosh
+    clip: {fileID: 8300000, guid: 878123afaa3447240b03161cc785d18c, type: 3}
+  - id: stamp_grade
+    clip: {fileID: 8300000, guid: 8f4ab89dd3d38d647b3287737b755256, type: 3}
+  - id: text_blip_1
+    clip: {fileID: 8300000, guid: 1fcb7f6c727d69b48b8f8f25e42c1f43, type: 3}
+  - id: text_blip_2
+    clip: {fileID: 8300000, guid: cd2cff1afa57702478e2869a32fa96ae, type: 3}
+  - id: text_blip_3
+    clip: {fileID: 8300000, guid: 11e4e07d73c059647888e83e789a8cae, type: 3}
+  - id: text_next
+    clip: {fileID: 8300000, guid: d89d449c68306ce479158cd5571f50f2, type: 3}
+  - id: title_shine
+    clip: {fileID: 8300000, guid: 2270574c2315c7940bf5932f7573fd7d, type: 3}

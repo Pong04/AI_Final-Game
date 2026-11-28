@@ -1087,7 +1087,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 720, y: 110}
-  m_SizeDelta: {x: 300, y: 250}
+  m_SizeDelta: {x: 337.5824, y: 281.3187}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &576962269
 MonoBehaviour:
@@ -1926,7 +1926,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uB2E4\uC2DC \uC368 \uC624\uC138\uC694!"
+  m_text: "\uC368\uBCF4\uC138\uC694!"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 429bd7d79665e764bac9978501307c21, type: 2}
   m_sharedMaterial: {fileID: 6960538722796052542, guid: 429bd7d79665e764bac9978501307c21, type: 2}
@@ -1953,12 +1953,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 25
-  m_fontSizeBase: 25
+  m_fontSize: 21
+  m_fontSizeBase: 21
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16
+  m_fontSizeMax: 21
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -1970,7 +1970,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -3688,19 +3688,97 @@ MonoBehaviour:
   playTime: 60
   spawnInterval: 3
   fallSpeed: 80
+  professorAnimation: {fileID: 576962269}
+  professorSpeech: {fileID: 825207749}
+  studentAnimation: {fileID: 1766243553}
+  professorAngry:
+  - {fileID: 2578102388134810754, guid: 8b73d1392fca8944fa53d60ecbd1aea5, type: 3}
+  - {fileID: 1579254315337997232, guid: 8b73d1392fca8944fa53d60ecbd1aea5, type: 3}
+  - {fileID: 3735683553702497537, guid: 8b73d1392fca8944fa53d60ecbd1aea5, type: 3}
+  - {fileID: 3656126285093784401, guid: 8b73d1392fca8944fa53d60ecbd1aea5, type: 3}
+  - {fileID: 220534728504903880, guid: 8b73d1392fca8944fa53d60ecbd1aea5, type: 3}
+  - {fileID: 3970989488761852986, guid: 8b73d1392fca8944fa53d60ecbd1aea5, type: 3}
+  - {fileID: 2531452554023404827, guid: 8b73d1392fca8944fa53d60ecbd1aea5, type: 3}
+  - {fileID: 1629564284524526, guid: 8b73d1392fca8944fa53d60ecbd1aea5, type: 3}
+  studentSad:
+  - {fileID: 2077404513225146006, guid: cf1c2c0c4bf4dda4dbb367041e7d6292, type: 3}
+  - {fileID: 1022323374349906060, guid: cf1c2c0c4bf4dda4dbb367041e7d6292, type: 3}
+  - {fileID: 755467056508694084, guid: cf1c2c0c4bf4dda4dbb367041e7d6292, type: 3}
+  - {fileID: 3728393443140129110, guid: cf1c2c0c4bf4dda4dbb367041e7d6292, type: 3}
+  - {fileID: 2869688985785378053, guid: cf1c2c0c4bf4dda4dbb367041e7d6292, type: 3}
+  - {fileID: 855166507243398607, guid: cf1c2c0c4bf4dda4dbb367041e7d6292, type: 3}
+  - {fileID: 1625922390506789208, guid: cf1c2c0c4bf4dda4dbb367041e7d6292, type: 3}
+  - {fileID: 959457334380740785, guid: cf1c2c0c4bf4dda4dbb367041e7d6292, type: 3}
+  professorHappy:
+  - {fileID: 3129467285686314818, guid: e2d254efc27f4c24fb8177d0700b594e, type: 3}
+  - {fileID: 1648589449023651968, guid: e2d254efc27f4c24fb8177d0700b594e, type: 3}
+  - {fileID: 4008609159706870179, guid: e2d254efc27f4c24fb8177d0700b594e, type: 3}
+  - {fileID: 1984534184916483934, guid: e2d254efc27f4c24fb8177d0700b594e, type: 3}
+  - {fileID: 1433569855350718005, guid: e2d254efc27f4c24fb8177d0700b594e, type: 3}
+  - {fileID: 1348746631419076611, guid: e2d254efc27f4c24fb8177d0700b594e, type: 3}
+  - {fileID: 1280883109566122699, guid: e2d254efc27f4c24fb8177d0700b594e, type: 3}
+  - {fileID: 2087208424317269311, guid: e2d254efc27f4c24fb8177d0700b594e, type: 3}
+  studentHappy:
+  - {fileID: 2723026245479160184, guid: 8cbea0ff667ee494b8d1c2e3783b59a8, type: 3}
+  - {fileID: 3699007734967412666, guid: 8cbea0ff667ee494b8d1c2e3783b59a8, type: 3}
+  - {fileID: 3496776446916123917, guid: 8cbea0ff667ee494b8d1c2e3783b59a8, type: 3}
+  - {fileID: 1401644109470740592, guid: 8cbea0ff667ee494b8d1c2e3783b59a8, type: 3}
+  - {fileID: 2383444518992243259, guid: 8cbea0ff667ee494b8d1c2e3783b59a8, type: 3}
+  - {fileID: 1380517714671816530, guid: 8cbea0ff667ee494b8d1c2e3783b59a8, type: 3}
+  - {fileID: 340592183670489994, guid: 8cbea0ff667ee494b8d1c2e3783b59a8, type: 3}
+  - {fileID: 605312249819737605, guid: 8cbea0ff667ee494b8d1c2e3783b59a8, type: 3}
+  endSpeedMultiplier: 2
   words:
-  - "\uC878\uC5C5\uC720\uC608"
-  - "\uCD08\uACFC\uD559\uAE30"
-  - "\uD654\uC11D"
-  - "\uB099\uC81C"
-  - "\uD300\uD50C"
-  - "\uACFC\uC81C"
-  - "\uC2DC\uAC04"
-  - "\uB300\uD559\uC6D0"
-  - "\uCDE8\uC5C5"
-  - "\uC790\uC18C\uC11C"
-  - "\uAD50\uC218\uB2D8\uBA74\uB2F4"
-  - "\uC131\uC801"
+  - "\uac15\uc758\uacc4\ud68d\uc11c"
+  - "\uc218\uac15\uc2e0\uccad"
+  - "\uc218\uac15\uc815\uc815"
+  - "\uc804\uacf5\ud544\uc218"
+  - "\uc804\uacf5\uc120\ud0dd"
+  - "\uad50\uc591\ud544\uc218"
+  - "\ubcf5\uc218\uc804\uacf5"
+  - "\ubd80\uc804\uacf5"
+  - "\uc774\uc218\ud559\uc810"
+  - "\uc878\uc5c5\ud559\uc810"
+  - "\ucd9c\uc11d\ubd80"
+  - "\ucd9c\uc11d\uc778\uc815"
+  - "\uacf5\uacb0\uc2e0\uccad"
+  - "\uc911\uac04\uace0\uc0ac"
+  - "\uae30\ub9d0\uace0\uc0ac"
+  - "\uc131\uc801\ud3c9\uac00"
+  - "\uc131\uc801\uc815\uc815"
+  - "\uc0c1\ub300\ud3c9\uac00"
+  - "\uc808\ub300\ud3c9\uac00"
+  - "\ud3c9\uade0\ud3c9\uc810"
+  - "\uc9c0\ub3c4\uad50\uc218"
+  - "\ub2f4\ub2f9\uad50\uc218"
+  - "\uad50\uc218\uc5f0\uad6c\uc2e4"
+  - "\ud559\uacfc\uc0ac\ubb34\uc2e4"
+  - "\uc870\uad50\uc2e4"
+  - "\ub300\ud559\uc6d0"
+  - "\uc11d\uc0ac\uacfc\uc815"
+  - "\ubc15\uc0ac\uacfc\uc815"
+  - "\ud559\uc704\ub17c\ubb38"
+  - "\uc878\uc5c5\ub17c\ubb38"
+  - "\ub17c\ubb38\uc2ec\uc0ac"
+  - "\ub17c\ubb38\uc9c0\ub3c4"
+  - "\ucc38\uace0\ubb38\ud5cc"
+  - "\uc120\ud589\uc5f0\uad6c"
+  - "\uc5f0\uad6c\ubc29\ubc95"
+  - "\uc5f0\uad6c\uc724\ub9ac"
+  - "\uc790\ub8cc\ubd84\uc11d"
+  - "\uc124\ubb38\uc870\uc0ac"
+  - "\uc2e4\ud5d8\ubcf4\uace0\uc11c"
+  - "\uc870\ubcc4\uacfc\uc81c"
+  - "\uacfc\uc81c\uc81c\ucd9c"
+  - "\ubc1c\ud45c\uc790\ub8cc"
+  - "\ud559\uc220\ub300\ud68c"
+  - "\ud559\uc220\uc9c0"
+  - "\uc138\ubbf8\ub098"
+  - "\uc7a5\ud559\uae08"
+  - "\ub4f1\ub85d\uae08"
+  - "\uacc4\uc808\ud559\uae30"
+  - "\uc878\uc5c5\uc694\uac74"
+  - "\ud604\uc7a5\uc2e4\uc2b5"
   heartsImage: {fileID: 830547417}
   heartSprites:
   - {fileID: 1284647483036081791, guid: fb6c2b71083163a488e502d97814376b, type: 3}
@@ -3834,7 +3912,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 720, y: -260}
-  m_SizeDelta: {x: 300, y: 250}
+  m_SizeDelta: {x: 346.7269, y: 288.9391}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1766243553
 MonoBehaviour:

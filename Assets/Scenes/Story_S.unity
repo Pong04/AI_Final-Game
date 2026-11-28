@@ -179,7 +179,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3748825752308389059, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7a449bcd90d04c129893e4fe061ae5da, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2681,6 +2681,7 @@ MonoBehaviour:
     texture: {fileID: 2800000, guid: ebf14c893f5c665438b05078315fe231, type: 3}
   - id: "S05/1"
     texture: {fileID: 2800000, guid: c8fb7c7c0b9d8a845a3ce7dc18355032, type: 3}
+    asDialogueBackground: 1
   - id: "S05/2-1"
     texture: {fileID: 2800000, guid: 251d67b4420b10e4da2c104913e758e8, type: 3}
   - id: "S05/3-2"
@@ -2834,6 +2835,7 @@ MonoBehaviour:
   - id: "Final/Back"
     texture: {fileID: 2800000, guid: 573784ce71192d342b7d337f40277b6e, type: 3}
   backgroundImage: {fileID: 1517851830}
+  backgroundDim: 0.25
   backgrounds:
   - id: "ep1/s03 \uC790\uCDE8\uBC29 \uCE68\uB300"
     texture: {fileID: 2800000, guid: c921f095fbe1e8c43b2ec3d00990ad60, type: 3}
@@ -2964,7 +2966,6 @@ MonoBehaviour:
     texture: {fileID: 2800000, guid: eedf97b083366d94082ffc3fc9e5927a, type: 3}
   hardMashDecayMultiplier: 1.15
   hardTypingSpeedMultiplier: 1.25
-  resultDisplayTime: 3
   playerName: OO
   italicNarration: 1
   startEpisodeIndex: 0

@@ -47,6 +47,8 @@ public class RunnerPlayer : MonoBehaviour
     private bool jumpRequested;
     private bool isFinished;
     private bool isInvincible;
+    private bool wasGrounded;
+    private float stepElapsed;
 
     private void Awake()
     {
@@ -126,6 +128,13 @@ public class RunnerPlayer : MonoBehaviour
             groundCheckRadius,
             groundLayer
         ) != null;
+        if (isGrounded && !wasGrounded) GameAudio.Cue("land",0.3f);
+        wasGrounded = isGrounded;
+        if (isGrounded && Time.time >= resumeRunningAt)
+        {
+            stepElapsed += Time.fixedDeltaTime;
+            if (stepElapsed >= 0.32f) { stepElapsed = 0f; GameAudio.Cue("footstep",0.18f); }
+        }
 
         Vector2 velocity = rb.linearVelocity;
         velocity.x = Time.time >= resumeRunningAt ? runSpeed : 0f;
@@ -133,6 +142,7 @@ public class RunnerPlayer : MonoBehaviour
         if (jumpRequested && isGrounded)
         {
             velocity.y = jumpPower;
+            GameAudio.Cue("jump",0.45f);
         }
 
         rb.linearVelocity = velocity;
@@ -154,6 +164,8 @@ public class RunnerPlayer : MonoBehaviour
             resumeRunningAt = Time.time + hitSlowdownTime;
 
         currentLives = Mathf.Max(0, currentLives - 1);
+        GameAudio.Cue("hit_obstacle",0.6f);
+        GameAudio.Cue("heart_lose",0.4f);
         UpdateLivesText();
 
         if (currentLives <= 0)

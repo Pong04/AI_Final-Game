@@ -48,6 +48,7 @@ public static class ResolutionRegression
     static void Check(bool condition,string message) { if(!condition) throw new Exception(message); }
     public static void Main()
     {
+        Check(GamePreferences.Master==1f && GamePreferences.Music==0.4f && GamePreferences.Effects==0.5f,"default audio levels must be 100/40/50");
         UnityEngine.Screen.resolutions = new[]{new UnityEngine.Resolution{width=800,height=600},new UnityEngine.Resolution{width=1280,height=720},new UnityEngine.Resolution{width=1920,height=1080}};
         Check(GamePreferences.GetResolutions().Any(s=>s.x==1920&&s.y==1080),"800x600 startup removed larger supported resolutions");
         GamePreferences.ApplyDisplay();

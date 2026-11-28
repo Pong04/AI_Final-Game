@@ -27,6 +27,11 @@ public class TitleScreen : MonoBehaviour
 
     private void ShowTitle()
     {
+        GameAudio.Music("BGM_01");
+        if (titleArtwork != null)
+            foreach (Button button in titleArtwork.GetComponentsInChildren<Button>(true))
+                if (button.GetComponent<AudioUIFeedback>() == null) button.gameObject.AddComponent<AudioUIFeedback>();
+        StartCoroutine(PlayTitleShine());
         if (continueButton != null)
         {
             bool canContinue = GameSaveStore.HasSave;
@@ -56,6 +61,12 @@ public class TitleScreen : MonoBehaviour
                 Vector2.left * (rect.rect.width * 0.5f + 30f);
             lastSelection = selected;
         }
+    }
+
+    private System.Collections.IEnumerator PlayTitleShine()
+    {
+        yield return new WaitForSecondsRealtime(0.45f);
+        if (!loadingStory) GameAudio.Cue("title_shine",0.45f);
     }
 
     public void ContinueGame()
@@ -190,6 +201,7 @@ public class TitleScreen : MonoBehaviour
     private void CancelName()
     {
         if (loadingStory) return;
+        GameAudio.Cue("ui_cancel",0.4f,true);
         Destroy(nameDialog);
         nameDialog = null;
         nameInput = null;
@@ -198,13 +210,19 @@ public class TitleScreen : MonoBehaviour
 
     private void ConfirmName()
     {
+        if (!loadingStory && nameInput != null && string.IsNullOrWhiteSpace(nameInput.text))
+        {
+            GameAudio.Cue("ui_error",0.4f,true);
+            return;
+        }
         if (loadingStory || SettingsMenu.BlocksGameplay || nameInput == null || string.IsNullOrWhiteSpace(nameInput.text)) return;
         GameSaveStore.NewGame(nameInput.text.Trim());
+        GameAudio.Cue("ui_confirm",0.5f,true);
         loadingStory = true;
         Destroy(nameDialog);
         nameDialog = null;
         if (titleArtwork != null) titleArtwork.SetActive(false);
         UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(null);
-        OpeningVideo.Play(() => SceneManager.LoadScene("Story_S"));
+        OpeningVideo.Play(() => SceneManager.LoadScene("Story_S"), titleFont);
     }
 }

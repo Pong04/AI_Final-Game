@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Networking;
 using System.Text;
 
 public class TypingGameManager : MonoBehaviour
@@ -27,12 +26,71 @@ public class TypingGameManager : MonoBehaviour
 
     public float fallSpeed = 80f;
 
-    [Header("출제 단어")]
+    [Header("캐릭터 표정")]
+    public MiniGameSpriteAnimation professorAnimation;
+    public MiniGameSpriteAnimation studentAnimation;
+    public TMP_Text professorSpeech;
+    public Sprite[] professorAngry;
+    public Sprite[] studentSad;
+    public Sprite[] professorHappy;
+    public Sprite[] studentHappy;
+
+    [Header("시간에 따른 난이도")]
+    [Min(1f)] public float endSpeedMultiplier = 2f;
+
+    [Header("출제 단어 (최대 50개, 한글 2~6글자)")]
     public string[] words =
     {
-        "졸업유예", "초과학기", "화석", "낙제",
-        "팀플", "과제", "시간", "대학원",
-        "취업", "자소서", "교수님면담", "성적"
+        "강의계획서",
+        "수강신청",
+        "수강정정",
+        "전공필수",
+        "전공선택",
+        "교양필수",
+        "복수전공",
+        "부전공",
+        "이수학점",
+        "졸업학점",
+        "출석부",
+        "출석인정",
+        "공결신청",
+        "중간고사",
+        "기말고사",
+        "성적평가",
+        "성적정정",
+        "상대평가",
+        "절대평가",
+        "평균평점",
+        "지도교수",
+        "담당교수",
+        "교수연구실",
+        "학과사무실",
+        "조교실",
+        "대학원",
+        "석사과정",
+        "박사과정",
+        "학위논문",
+        "졸업논문",
+        "논문심사",
+        "논문지도",
+        "참고문헌",
+        "선행연구",
+        "연구방법",
+        "연구윤리",
+        "자료분석",
+        "설문조사",
+        "실험보고서",
+        "조별과제",
+        "과제제출",
+        "발표자료",
+        "학술대회",
+        "학술지",
+        "세미나",
+        "장학금",
+        "등록금",
+        "계절학기",
+        "졸업요건",
+        "현장실습"
     };
 
     public UnityEngine.UI.Image heartsImage;
@@ -62,20 +120,14 @@ public class TypingGameManager : MonoBehaviour
     private bool isSubmitting;
     private bool wordsReady;
     private readonly Queue<string> wordDeck = new Queue<string>();
-    private static string[] cachedApiWords;
-    private static bool preloadingWords;
-    private static float retryWordsAt;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetWordCache()
-    {
-        cachedApiWords = null;
-        preloadingWords = false;
-        retryWordsAt = 0f;
-    }
-
-    [System.Serializable] private class WordApiConfig { public string endpoint; }
-    [System.Serializable] private class WordBatch { public string[] words; }
+    private readonly List<string> roundWords = new List<string>();
+    private string lastWord;
+    private float speechRemaining;
+    private int speechPriority;
+    private const string DefaultSpeech = "써보세요!";
+    private static readonly string[] CorrectSpeech = { "좋아요!", "맞아요!", "잘했어요!" };
+    private static readonly string[] MilestoneSpeech = { "훌륭해요!", "아주 좋아요!", "멋집니다!" };
+    private static readonly string[] MissSpeech = { "다시 써요!", "집중해요!", "신중하게!" };
 
     private IEnumerator Start()
     {
@@ -83,6 +135,16 @@ public class TypingGameManager : MonoBehaviour
         heartBeat = HeartBeatUI.Attach(heartsImage, currentLives);
         remainingTime = playTime;
         score = 0;
+        if (professorSpeech != null)
+        {
+            professorSpeech.text = DefaultSpeech;
+            professorSpeech.enableAutoSizing = true;
+            professorSpeech.fontSize = 21f;
+            professorSpeech.fontSizeMin = 16f;
+            professorSpeech.fontSizeMax = 21f;
+            professorSpeech.textWrappingMode = TextWrappingModes.NoWrap;
+            professorSpeech.margin = new Vector4(12f, 4f, 12f, 4f);
+        }
 
         if (resultPanel != null)
         {
@@ -101,12 +163,13 @@ public class TypingGameManager : MonoBehaviour
 
         UpdateUI();
         typingInput.interactable = false;
-        yield return PrepareWords();
+        PrepareWords();
         while (SettingsMenu.BlocksGameplay) yield return null;
         spawnTimer = 0f;
         yield return new WaitForSeconds(1.5f);
         while (SettingsMenu.BlocksGameplay) yield return null;
         wordsReady = true;
+        GameAudio.Cue("countdown_go",0.4f);
         typingInput.interactable = true;
         SpawnWord();
 
@@ -121,10 +184,19 @@ public class TypingGameManager : MonoBehaviour
         if (isFinished || !wordsReady)
             return;
 
+        if (speechRemaining > 0f)
+        {
+            speechRemaining -= Time.deltaTime;
+            if (speechRemaining <= 0f && professorSpeech != null) professorSpeech.text = DefaultSpeech;
+        }
+
         remainingTime = Mathf.Max(
             0f,
             remainingTime - Time.deltaTime
         );
+
+        float progress = playTime > 0f ? Mathf.Clamp01(1f - remainingTime / playTime) : 1f;
+        float currentFallSpeed = fallSpeed * Mathf.Lerp(1f, Mathf.Max(1f, endSpeedMultiplier), progress);
 
         // 단어를 아래로 이동
         for (int i = activeWords.Count - 1; i >= 0; i--)
@@ -133,7 +205,7 @@ public class TypingGameManager : MonoBehaviour
             RectTransform rect = word.bubble;
 
             rect.anchoredPosition +=
-                Vector2.down * fallSpeed * Time.deltaTime;
+                Vector2.down * currentFallSpeed * Time.deltaTime;
 
             // 단어 아래쪽이 영역 바닥에 닿으면 목숨 감소
             if (rect.anchoredPosition.y -
@@ -141,6 +213,9 @@ public class TypingGameManager : MonoBehaviour
             {
                 RemoveWord(i, false);
                 currentLives--;
+                ShowProfessorSpeech(MissSpeech[Mathf.Clamp(maxLives - currentLives - 1, 0, MissSpeech.Length - 1)], 1.4f, 2);
+                if (professorAnimation != null) professorAnimation.React(professorAngry, 1.4f, 1);
+                if (studentAnimation != null) studentAnimation.React(studentSad, 1.4f, 1);
 
                 if (currentLives <= 0)
                 {
@@ -169,10 +244,12 @@ public class TypingGameManager : MonoBehaviour
 
     private void SpawnWord()
     {
-        if (wordDeck.Count == 0)
-            return;
+        if (wordDeck.Count == 0) ShuffleWords();
+        if (wordDeck.Count == 0) return;
 
         string answer = wordDeck.Dequeue();
+        GameAudio.Cue("word_spawn",0.2f);
+        lastWord = answer;
 
         if (string.IsNullOrWhiteSpace(answer))
             return;
@@ -228,91 +305,48 @@ public class TypingGameManager : MonoBehaviour
         activeWords.Add(word);
     }
 
-    private IEnumerator PrepareWords()
+    private void PrepareWords()
     {
-        TMP_Text notice = Instantiate(wordPrefab, wordArea);
-        notice.text = "출제 단어를 준비하고 있어요...";
-        notice.rectTransform.anchorMin = notice.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-        notice.rectTransform.anchoredPosition = Vector2.zero;
-        notice.rectTransform.sizeDelta = new Vector2(800f, 100f);
-        notice.alignment = TextAlignmentOptions.Center;
-        notice.raycastTarget = false;
-        notice.gameObject.SetActive(true);
-        int needed = Mathf.CeilToInt(playTime / Mathf.Max(0.1f, spawnInterval)) + 1;
-        var candidates = new List<string>();
         var unique = new HashSet<string>(System.StringComparer.Ordinal);
-        SettingsMenu.WarmTypingWords();
-        float waitUntil = Time.realtimeSinceStartup + 1.5f;
-        while (preloadingWords && cachedApiWords == null && Time.realtimeSinceStartup < waitUntil)
-            yield return null;
-        AddWords(cachedApiWords, candidates, unique);
-        // A failed/short response must not shorten the round or stall spawning.
-        if (candidates.Count < needed)
+        roundWords.Clear();
+        if (words != null)
         {
-            TextAsset fallback = Resources.Load<TextAsset>("TypingWordsFallback");
-            if (fallback != null) AddWords(JsonUtility.FromJson<WordBatch>(fallback.text).words, candidates, unique);
-            AddWords(words, candidates, unique);
-        }
-        for (int i = candidates.Count - 1; i > 0; i--)
-        {
-            int j = Random.Range(0, i + 1);
-            string temp = candidates[i]; candidates[i] = candidates[j]; candidates[j] = temp;
-        }
-        foreach (string word in candidates) wordDeck.Enqueue(word);
-        Destroy(notice.gameObject);
-    }
-
-    public static IEnumerator PreloadWords()
-    {
-        if (cachedApiWords != null || preloadingWords || Time.realtimeSinceStartup < retryWordsAt) yield break;
-        preloadingWords = true;
-        TextAsset configAsset = Resources.Load<TextAsset>("TypingWordApi");
-        WordApiConfig config = configAsset != null ? JsonUtility.FromJson<WordApiConfig>(configAsset.text) : null;
-        bool validEndpoint = config != null && System.Uri.TryCreate(config.endpoint, System.UriKind.Absolute, out System.Uri endpoint)
-            && (endpoint.Scheme == "https" || (endpoint.Scheme == "http" && endpoint.IsLoopback && (Application.isEditor || Debug.isDebugBuild)));
-        if (validEndpoint)
-        {
-            using (UnityWebRequest request = new UnityWebRequest(config.endpoint, "POST"))
+            foreach (string raw in words)
             {
-                request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes("{\"count\":" + 48 + "}"));
-                request.downloadHandler = new DownloadHandlerBuffer();
-                request.SetRequestHeader("Content-Type", "application/json");
-                request.timeout = 25;
-                yield return request.SendWebRequest();
-                if (request.result == UnityWebRequest.Result.Success)
-                {
-                    try
-                    {
-                        WordBatch batch = JsonUtility.FromJson<WordBatch>(request.downloadHandler.text);
-                        cachedApiWords = batch != null ? batch.words : null;
-                    }
-                    catch (System.ArgumentException) { Debug.LogWarning("출제 단어 응답 형식이 올바르지 않아 예비 단어를 사용합니다."); }
-                }
-                else Debug.LogWarning("출제 단어 서버에 연결하지 못해 예비 단어를 사용합니다. HTTP " + request.responseCode);
+                if (string.IsNullOrWhiteSpace(raw)) continue;
+                string word = raw.Trim().Normalize(NormalizationForm.FormC);
+                if (word.Length < 2 || word.Length > 6) continue;
+                bool valid = true;
+                foreach (char c in word) if (c < '\uAC00' || c > '\uD7A3') { valid = false; break; }
+                if (valid && unique.Add(word)) roundWords.Add(word);
+                if (roundWords.Count == 50) break;
             }
         }
-        preloadingWords = false;
-        retryWordsAt = Time.realtimeSinceStartup + 30f;
+        ShuffleWords();
     }
 
-    private static void AddWords(string[] source, List<string> target, HashSet<string> unique)
+    private void ShuffleWords()
     {
-        if (source == null) return;
-        foreach (string raw in source)
+        // Draw every word once before reshuffling; never repeat across a bag boundary.
+        for (int i = roundWords.Count - 1; i > 0; i--)
         {
-            if (string.IsNullOrWhiteSpace(raw)) continue;
-            string word = raw.Trim().Normalize(NormalizationForm.FormC);
-            if (word.Length < 2 || word.Length > 6) continue;
-            bool valid = true;
-            foreach (char c in word) if (c < '\uAC00' || c > '\uD7A3') { valid = false; break; }
-            if (valid && unique.Add(word)) target.Add(word);
+            int j = Random.Range(0, i + 1);
+            string temp = roundWords[i]; roundWords[i] = roundWords[j]; roundWords[j] = temp;
         }
+        if (roundWords.Count > 1 && roundWords[0] == lastWord)
+        {
+            int j = Random.Range(1, roundWords.Count);
+            string temp = roundWords[0]; roundWords[0] = roundWords[j]; roundWords[j] = temp;
+        }
+        wordDeck.Clear();
+        foreach (string word in roundWords) wordDeck.Enqueue(word);
     }
 
     private void CheckSpaceSubmit(string text)
     {
         if (SettingsMenu.BlocksGameplay || isFinished || isSubmitting)
             return;
+        if (wordsReady && !string.IsNullOrEmpty(text)) GameAudio.Cue("key_type_" + (text.Length % 4 + 1),0.14f);
 
         // 입력한 내용 끝에 스페이스가 있으면 제출
         if (!text.EndsWith(" "))
@@ -333,6 +367,7 @@ public class TypingGameManager : MonoBehaviour
     {
         if (SettingsMenu.BlocksGameplay || isFinished || isSubmitting)
             return;
+        GameAudio.Cue("key_enter",0.2f);
 
         StartCoroutine(CheckAnswer(submittedText));
     }
@@ -381,6 +416,20 @@ public class TypingGameManager : MonoBehaviour
         {
             RemoveWord(targetIndex, true);
             score++;
+            GameAudio.Cue("word_correct",0.45f);
+            if (score % 5 == 0)
+            {
+                GameAudio.Cue("score_up",0.4f);
+                ShowProfessorSpeech(MilestoneSpeech[(score / 5 - 1) % MilestoneSpeech.Length], 1.2f, 1);
+                if (professorAnimation != null) professorAnimation.React(professorHappy, 1.2f);
+                if (studentAnimation != null) studentAnimation.React(studentHappy, 1.2f);
+            }
+            else ShowProfessorSpeech(CorrectSpeech[(score - 1) % CorrectSpeech.Length], 0.9f);
+        }
+        else
+        {
+            GameAudio.Cue("word_wrong",0.35f);
+            ShowProfessorSpeech("확인해요!", 0.9f);
         }
 
         typingInput.SetTextWithoutNotify("");
@@ -392,9 +441,24 @@ public class TypingGameManager : MonoBehaviour
 
     private void RemoveWord(int index, bool success)
     {
+        if (!success)
+        {
+            GameAudio.Cue("player_damage",0.5f);
+            GameAudio.Cue("heart_lose",0.35f);
+        }
+        else GameAudio.Cue("word_destroy",0.15f);
         FallingWord word = activeWords[index];
         activeWords.RemoveAt(index);
         StartCoroutine(AnimateRemovedWord(word, success));
+    }
+
+    private void ShowProfessorSpeech(string message, float duration, int priority = 0)
+    {
+        if (professorSpeech == null || (speechRemaining > 0f && priority < speechPriority)) return;
+        professorSpeech.text = message;
+        speechRemaining = duration;
+        speechPriority = priority;
+        UIPresentation.Pulse(professorSpeech.gameObject, 0.04f);
     }
 
     private IEnumerator AnimateRemovedWord(FallingWord word, bool success)
@@ -428,6 +492,10 @@ public class TypingGameManager : MonoBehaviour
     {
         if (heartBeat != null) heartBeat.SetHearts(currentLives);
         int seconds = Mathf.CeilToInt(remainingTime);
+        if (shownTime != seconds && seconds > 0 && seconds <= 10)
+        {
+            GameAudio.Cue(seconds == 10 ? "timer_warning" : "timer_tick",0.28f);
+        }
         if (shownLives == currentLives && shownScore == score && shownTime == seconds)
             return;
         shownLives = currentLives;

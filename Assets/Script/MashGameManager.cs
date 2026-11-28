@@ -124,6 +124,8 @@ public class MashGameManager : MonoBehaviour
         if (spacePressed)
         {
             pressCount++;
+            GameAudio.Cue("key_type_" + ((pressCount - 1) % 4 + 1),0.22f);
+            if (pressCount % 10 == 0) GameAudio.Cue("progress_tick",0.35f);
             if (mashVisual != null) UIPresentation.Pulse(mashVisual.gameObject, 0.018f);
 
             currentGauge = Mathf.Clamp(
@@ -138,7 +140,13 @@ public class MashGameManager : MonoBehaviour
                remainingTime <= timeLimit * (StoryRules.FullHearts - nextCheckpoint) / StoryRules.FullHearts)
         {
             if (currentGauge < checkpointPercent)
+            {
                 hearts--;
+                GameAudio.Cue("heart_lose",0.45f);
+                GameAudio.Cue("glitch",0.35f);
+                GameAudio.Cue("system_alarm",0.35f);
+            }
+            else GameAudio.Cue("download_up",0.4f);
 
             nextCheckpoint++;
         }
@@ -221,6 +229,7 @@ public class MashGameManager : MonoBehaviour
             return;
 
         isFinished = true;
+        GameAudio.Cue(hearts > 0 ? "task_complete" : "system_alarm",0.5f);
         if (heartBeat != null) heartBeat.Stop();
         ResetWarning();
         UpdateUI();

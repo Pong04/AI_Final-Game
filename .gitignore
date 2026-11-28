@@ -11,3 +11,11 @@
 .env
 .env.*
 !.env.example
+/output/image-cleanup/
+/output/watermark-cleanup/
+/output/audio-setup/
+/output/video-setup/
+/output/phone-setup/
+/output/story-backgrounds/
+
+/output/laptop-setup/

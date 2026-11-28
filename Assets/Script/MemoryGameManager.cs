@@ -50,6 +50,7 @@ public class MemoryGameManager : MonoBehaviour
 
     private bool isChecking;
     private bool isFinished;
+    private int consecutiveMatches;
 
     private void Start()
     {
@@ -75,6 +76,7 @@ public class MemoryGameManager : MonoBehaviour
         }
 
         CreateCards();
+        GameAudio.Cue("card_shuffle",0.45f);
         CreateMemorizationNotice();
         UpdateUI();
     }
@@ -193,6 +195,7 @@ public class MemoryGameManager : MonoBehaviour
         }
 
         card.Reveal();
+        GameAudio.Cue("card_flip",0.45f);
 
         if (firstCard == null)
         {
@@ -222,10 +225,16 @@ public class MemoryGameManager : MonoBehaviour
             secondCard.SetMatched();
 
             matchedPairs++;
+            consecutiveMatches++;
+            GameAudio.Cue("card_match",0.55f);
+            if (consecutiveMatches >= 2) GameAudio.Cue("combo",0.3f);
         }
         else
         {
             hearts--;
+            consecutiveMatches = 0;
+            GameAudio.Cue("card_mismatch",0.5f);
+            GameAudio.Cue("heart_lose",0.35f);
             firstCard.PlayMismatch();
             secondCard.PlayMismatch();
             UpdateUI();
@@ -306,6 +315,11 @@ public class MemoryGameManager : MonoBehaviour
     {
         if (heartBeat != null) heartBeat.SetHearts(hearts);
         int preview = Mathf.CeilToInt(previewRemaining);
+        if (preview != shownPreview)
+        {
+            if (preview > 0) GameAudio.Cue("countdown_beep",0.35f);
+            else if (shownPreview > 0) GameAudio.Cue("countdown_go",0.45f);
+        }
         if (shownHearts == hearts && shownPairs == matchedPairs && shownPreview == preview)
             return;
         shownHearts = hearts;

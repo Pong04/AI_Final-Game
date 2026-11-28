@@ -94,7 +94,11 @@ public static class GamePreferences
         PlayerPrefs.Save();
     }
 
-    private static float GetVolume(string key) => Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + key, 1f));
+    private static float GetVolume(string key)
+    {
+        float defaultVolume = key == "Music" ? 0.4f : key == "Effects" ? 0.5f : 1f;
+        return Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + key, defaultVolume));
+    }
 
     public static void SetVolume(string key, float value)
     {

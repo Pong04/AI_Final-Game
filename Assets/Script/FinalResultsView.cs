@@ -83,6 +83,7 @@ public static class FinalResultsView
         int maximum = episode == 2 ? StoryRules.MemoryFullHearts : StoryRules.FullHearts;
         float average = (float)total / completed;
         string combined = average >= 81f ? "A" : average >= 50f ? "B" : "F";
+        GameAudio.Result(final ? (combined == "A" ? Grade.A : combined == "B" ? Grade.B : Grade.F) : grade, final);
         bool failed = !final && hearts <= 0 && (episode == 1 || episode == 3);
         int attainment = failed ? 0 : Mathf.Clamp(Mathf.RoundToInt(total / 220f * 100f),0,100);
         Color navy = new Color32(9,20,68,255);
@@ -91,13 +92,13 @@ public static class FinalResultsView
         Picture(layout,"Body Fill",null,12,60,976,564).color = new Color32(247,252,255,255);
         Picture(layout,"Outer Frame",art.frame,0,0,1000,640,false,false);
         Picture(layout,"Title Bar",art.header,0,0,1000,80);
-        Label(layout,"Result Header",final ? "최종 성적표 · 미니게임 1~4 누적 결과" : titles[Mathf.Clamp(episode,0,3)]+" 결과 · "+grade+" / "+earned+"점",font,45,10,final ? 590 : 760,50,26,Color.white);
+        Label(layout,"Result Header",final ? "최종 성적표" : titles[Mathf.Clamp(episode,0,3)]+" 결과",font,45,10,final ? 590 : 760,50,26,Color.white);
         Picture(layout,"Left Group",art.leftPanel,25,90,630,370,false,false);
         Picture(layout,"Right Group",art.rightPanel,675,90,300,370);
         float[] rowY={119f,226f,333f};
         Sprite[] icons={art.professor,art.gradeIcon,final ? art.gradeIcon : art.heart};
-        string[] captions={"교수님 호감도","종합 등급",final ? "누적 점수" : "체력"};
-        string[] values={affinity+" / 2",combined,final ? total+" / 400" : hearts+" / "+maximum};
+        string[] captions={"교수님 호감도",final ? "종합 등급" : "이번 등급",final ? "누적 점수" : "체력"};
+        string[] values={affinity+" / 2",final ? combined : grade.ToString(),final ? total+" / 400" : hearts+" / "+maximum};
         for(int i=0;i<3;i++)
         {
             float y=rowY[i];
@@ -110,12 +111,14 @@ public static class FinalResultsView
         }
         Picture(layout,"Progress Caption Box",art.caption,692,105,266,58);
         Label(layout,"Progress Caption","졸업 기준 달성률",font,696,109,258,50,24,navy);
-        Picture(layout,"Ring Track",art.ring,704,185,242,242,true).color=new Color32(190,205,225,160);
-        Image ring=Picture(layout,"Graduation Ring",art.ring,704,185,242,242,true);
+        Picture(layout,"Ring Track",art.ring,723,176,204,204,true).color=new Color32(190,205,225,160);
+        Image ring=Picture(layout,"Graduation Ring",art.ring,723,176,204,204,true);
         ring.type=Image.Type.Filled;ring.fillMethod=Image.FillMethod.Radial360;ring.fillOrigin=2;ring.fillClockwise=true;ring.fillAmount=attainment/100f;
-        Picture(layout,"Ring Accent Left",art.sparkLeft,686,197,48,60,true);
-        Picture(layout,"Ring Accent Right",art.sparkRight,928,197,48,60,true);
-        Label(layout,"Graduation Percent",attainment+"%",font,720,251,210,110,59,navy);
+        Picture(layout,"Ring Accent Left",art.sparkLeft,702,187,40,50,true);
+        Picture(layout,"Ring Accent Right",art.sparkRight,908,187,40,50,true);
+        TMP_Text percent = Label(layout,"Graduation Percent",attainment+"%",font,766,240,118,76,36,navy);
+        percent.fontSizeMin = 24f;
+        percent.margin = new Vector4(3f, 0f, 3f, 0f);
         Picture(layout,"Footer Frame",art.footer,25,480,950,140);
         Picture(layout,"Calendar",art.calendar,51,508,91,91,true);
         Picture(layout,"Footer Divider",art.divider,158,499,4,100);
@@ -145,10 +148,13 @@ public static class FinalResultsView
                     ? "EP"+(i+1)+"  "+finalGrades[i]+" · "+finalPoints[i]+"점" : "EP"+(i+1)+"  미완료";
                 Label(layout,"Episode Score "+i,value,font,178+i*195,557,190,44,21,navy);
             }
-            Label(layout,"Continue Hint","SPACE · 엔딩으로",font,650,16,290,44,20,Color.white);
         }
+        Picture(layout,"Continue Box",art.blueValue,698,396,254,45);
+        Label(layout,"Continue Hint",final ? "SPACE · 엔딩으로" : "SPACE · 계속하기",font,706,400,238,37,21,navy);
         if(original!=null)original.gameObject.SetActive(false);
         UIPresentation.Enter(panel);
-        UIPresentation.Enter(layout.Find("Row Value 1").gameObject,0.2f,true);
+        UIPresentation.Stamp(layout.Find("Row Value 1").gameObject);
+        UIPresentation.Prompt(layout.Find("Continue Box").gameObject);
+        UIPresentation.Prompt(layout.Find("Continue Hint").gameObject);
     }
 }

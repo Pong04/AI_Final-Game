@@ -38,6 +38,7 @@ public class StoryBackground
 {
     public string id;
     public Texture2D texture;
+    public bool asDialogueBackground;
 }
 
 [System.Serializable]
@@ -102,6 +103,7 @@ public class DialogueManager : MonoBehaviour
 
     [Header("대화 배경")]
     public Image backgroundImage;
+    [Range(0f, 1f)] public float backgroundDim = 0.25f;
     public StoryBackground[] backgrounds;
 
     [Header("스토리 인물 및 소품")]
@@ -123,6 +125,13 @@ public class DialogueManager : MonoBehaviour
     private Dictionary<string, StoryBackground> backgroundLookup;
     private Dictionary<string, StoryBackground> foregroundLookup;
     private Image backgroundFadeImage;
+    private Image backgroundDimmer;
+    private Image dialogueBackdrop;
+    private GameObject choiceEffectNotice;
+    private Coroutine choiceEffectRoutine;
+    private bool endingVideoPlaying;
+    private PhoneStoryView phoneView;
+    private LaptopStoryView laptopView;
     private Coroutine backgroundFade;
     private float dialogueFontSize;
     private AspectRatioFitter backgroundFitter;
@@ -131,7 +140,6 @@ public class DialogueManager : MonoBehaviour
     [Header("미니게임 선택지 보정")]
     [Min(1f)] public float hardMashDecayMultiplier = 1.15f;
     [Min(1f)] public float hardTypingSpeedMultiplier = 1.25f;
-    [Min(0f)] public float resultDisplayTime = 3f;
 
     [Header("설정")]
     [Tooltip("대사 속 'OO'을 이 이름으로 바꿔줌")]
@@ -207,6 +215,7 @@ public class DialogueManager : MonoBehaviour
             return;
         }
 
+        CreateBackgroundDimmer();
         backgroundLookup = BuildImageLookup(backgrounds);
         foregroundLookup = BuildImageLookup(foregroundImages);
         int count = story.episodes.Length;
@@ -250,6 +259,7 @@ public class DialogueManager : MonoBehaviour
         }
 
         episodeIndex = index;
+        GameAudio.Cue("chapter_start",0.45f);
         Debug.Log($"에피소드 시작: {CurrentEpisode.episodeName}");
 
         phase = Phase.Intro;
@@ -265,6 +275,11 @@ public class DialogueManager : MonoBehaviour
 
     private void PlayLines(DialogueLine[] lines)
     {
+        if (phase == Phase.MidEnding || phase == Phase.FinalEnding)
+        {
+            PlayEndingVideo();
+            return;
+        }
         currentLines = lines;
         currentIndex = 0;
 
@@ -281,6 +296,9 @@ public class DialogueManager : MonoBehaviour
     // 대사 묶음 하나가 끝나면 다음 단계로
     private void OnLinesFinished()
     {
+        if (phoneView != null) phoneView.Hide();
+        if (laptopView != null) laptopView.Hide();
+        HideVisual(dialogueBackdrop);
         Episode ep = CurrentEpisode;
 
         switch (phase)
@@ -354,6 +372,7 @@ public class DialogueManager : MonoBehaviour
 
     private void ShowLine()
     {
+        HideVisual(dialogueBackdrop);
         if (typingCoroutine != null)
         {
             StopCoroutine(typingCoroutine);
@@ -369,6 +388,9 @@ public class DialogueManager : MonoBehaviour
             return;
         }
         DialogueLine line = currentLines[currentIndex];
+        bool audioEnding = phase == Phase.MidEnding || phase == Phase.FinalEnding;
+        int audioEndingNumber = phase == Phase.MidEnding ? 4 : hasGrade.Length > 3 && hasGrade[3] && grades[3] == Grade.F ? 2 : StoryRules.FinalEnding(TotalScore(), professorAffinity);
+        GameAudio.StoryLine(line, episodeIndex, audioEnding, phase == Phase.FinalIntro, audioEndingNumber);
         // Keep story/save indices stable while replacing presentation-only narration.
         if (!string.IsNullOrEmpty(line.dialogue) && line.dialogue.Contains("결과 화면") && line.dialogue.Contains("{grade}"))
         {
@@ -386,6 +408,18 @@ public class DialogueManager : MonoBehaviour
             ShowFinalReport();
             return;
         }
+        if (TryShowLaptopLine(line))
+        {
+            SaveProgress();
+            return;
+        }
+        if (laptopView != null) laptopView.Hide();
+        if (TryShowPhoneLine(line))
+        {
+            SaveProgress();
+            return;
+        }
+        if (phoneView != null) phoneView.Hide();
         dialoguePanel.SetActive(true);
         ShowBackground(line.background);
         PresentForeground(line);
@@ -398,7 +432,16 @@ public class DialogueManager : MonoBehaviour
 
         bool isNarration = string.IsNullOrEmpty(speaker);
         nameText.text = speaker;
-        if (namePanel != null) namePanel.SetActive(!isNarration);
+        if (namePanel != null)
+        {
+            namePanel.SetActive(!isNarration);
+            if (!isNarration)
+            {
+                float textWidth = nameText.GetPreferredValues(speaker, Mathf.Infinity, Mathf.Infinity).x;
+                RectTransform nameRect = (RectTransform)namePanel.transform;
+                nameRect.sizeDelta = new Vector2(Mathf.Clamp(textWidth + 76f, 180f, 620f), 82f);
+            }
+        }
         if (isNarration && italicNarration) text = "<i>" + text + "</i>";
 
         dialogueText.maxVisibleCharacters = 0;
@@ -417,6 +460,72 @@ public class DialogueManager : MonoBehaviour
         dialogueMotion.Play(StoryPresentation.MotionFor(line));
     }
 
+    private bool TryShowLaptopLine(DialogueLine line)
+    {
+        if (!LaptopStoryView.Matches(line)) return false;
+        GameUISkin skin = Resources.Load<GameUISkin>("GameUISkin");
+        if (skin == null || skin.laptopPanel == null || skin.laptopNotification == null) return false;
+        if (laptopView == null) laptopView = LaptopStoryView.Create(dialoguePanel.transform.parent, skin, dialogueText.font);
+        if (phoneView != null) phoneView.Hide();
+        CancelForegroundSequence();
+        HideVisual(portraitImage); HideVisual(illustrationImage); HideVisual(dialogueBackdrop);
+        dialoguePanel.SetActive(false); isTyping = false; lastIntroducedItem = null;
+        ShowBackground("ep2/s09 자취방");
+        bool late = (line.dialogue ?? "").Contains("기한이 지났");
+        laptopView.Show(late);
+        GameAudio.Cue(late ? "system_alarm" : "phone_notify", 0.45f);
+        return true;
+    }
+
+    private bool TryShowPhoneLine(DialogueLine line)
+    {
+        string conversation = PhoneStoryView.ConversationFor(line);
+        if (conversation == null) return false;
+        GameUISkin skin = Resources.Load<GameUISkin>("GameUISkin");
+        if (skin == null || skin.phonePanel == null) return false;
+        if (phoneView == null) phoneView = PhoneStoryView.Create(dialoguePanel.transform.parent, skin.phonePanel, dialogueText.font);
+        CancelForegroundSequence();
+        HideVisual(portraitImage);
+        HideVisual(illustrationImage);
+        HideVisual(dialogueBackdrop);
+        dialoguePanel.SetActive(false);
+        isTyping = false;
+        lastIntroducedItem = null;
+        // The normal room/corridor stays behind the phone; don't show the old baked phone background.
+        string room = conversation.StartsWith("chat") || conversation == "file09" ? "ep2/s09 자취방" : "ep3/s20 학교 복도 해질녘";
+        ShowBackground(room);
+        int first = currentIndex;
+        while (first > 0 && PhoneStoryView.ConversationFor(currentLines[first - 1]) == conversation) first--;
+        var messages = new List<PhoneStoryView.Message>();
+        for (int i = first; i <= currentIndex; i++)
+        {
+            DialogueLine message = currentLines[i];
+            if (!StoryRules.ShouldShowLine(message, choicesMade, grades, hasGrade)) continue;
+            string text = ApplyTokens(message.dialogue ?? "").Replace("(단톡방)", "").Trim();
+            string sender = message.speaker == "주인공" ? playerName : ApplyTokens(message.speaker);
+            bool outgoing = message.speaker == "주인공";
+            bool system = string.IsNullOrWhiteSpace(sender);
+            if (conversation == "file09")
+            {
+                sender = "지훈";
+                int begin = text.IndexOf('‘'), end = text.LastIndexOf('’');
+                text = "첨부파일\n" + (begin >= 0 && end > begin ? text.Substring(begin + 1, end - begin - 1) : text);
+                outgoing = system = false;
+            }
+            else if (conversation == "mail20")
+            {
+                sender = "교수님";
+                text = "[졸업논문]\n최종 상담 일정 안내\n\n금요일 오후 2시\n교수 연구실";
+                outgoing = system = false;
+            }
+            messages.Add(new PhoneStoryView.Message(sender, text, outgoing, system));
+        }
+        phoneView.Show(conversation, messages);
+        if (!string.IsNullOrWhiteSpace(line.speaker) || conversation == "file09" || conversation == "mail20")
+            GameAudio.Cue(line.speaker == "주인공" ? "key_enter" : "phone_notify",0.3f);
+        return true;
+    }
+
     private static Dictionary<string, StoryBackground> BuildImageLookup(StoryBackground[] images)
     {
         var lookup = new Dictionary<string, StoryBackground>();
@@ -425,6 +534,20 @@ public class DialogueManager : MonoBehaviour
             if (image != null && !string.IsNullOrEmpty(image.id) && !lookup.ContainsKey(image.id))
                 lookup.Add(image.id, image);
         return lookup;
+    }
+
+    private void CreateBackgroundDimmer()
+    {
+        if (backgroundImage == null || backgroundDimmer != null) return;
+        RectTransform rect = new GameObject("Story Background Dimmer", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
+        rect.SetParent(backgroundImage.transform.parent, false);
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        rect.SetSiblingIndex(backgroundImage.transform.GetSiblingIndex() + 1);
+        backgroundDimmer = rect.GetComponent<Image>();
+        backgroundDimmer.color = new Color(0f, 0f, 0f, backgroundDim);
+        backgroundDimmer.raycastTarget = false;
     }
 
     private void ShowBackground(string id)
@@ -444,6 +567,7 @@ public class DialogueManager : MonoBehaviour
         Texture2D texture = entry.texture;
         Sprite nextSprite = GetStorySprite(texture);
         if (backgroundImage.sprite == nextSprite) return;
+        if (backgroundImage.sprite != null) GameAudio.Cue("scene_whoosh",0.22f);
         if (backgroundImage.sprite != null && backgroundImage.sprite != nextSprite)
             BeginBackgroundFade();
         backgroundImage.sprite = nextSprite;
@@ -529,6 +653,11 @@ public class DialogueManager : MonoBehaviour
         HideVisual(portraitImage);
         HideVisual(illustrationImage);
         StoryPresentation.ResolveFinalArtwork(line, out string actor, out string item);
+        if (ShowDialogueBackdrop(actor) || ShowDialogueBackdrop(item))
+        {
+            lastIntroducedItem = null;
+            return;
+        }
         if (StoryPresentation.IsFullBody(item))
         {
             if (string.IsNullOrEmpty(actor)) actor = item;
@@ -556,6 +685,35 @@ public class DialogueManager : MonoBehaviour
     {
         ShowForeground(ref portraitImage, id, "Speaker Portrait", new Vector2(765f, 675f));
         AnimateVisual(portraitImage, id, false);
+    }
+
+    private bool ShowDialogueBackdrop(string id)
+    {
+        if (string.IsNullOrEmpty(id) || backgroundImage == null) return false;
+        if (foregroundLookup == null) foregroundLookup = BuildImageLookup(foregroundImages);
+        if (!foregroundLookup.TryGetValue(id, out StoryBackground entry) || !entry.asDialogueBackground || entry.texture == null) return false;
+        if (dialogueBackdrop == null)
+        {
+            var rect = new GameObject("Dialogue Scene Background", typeof(RectTransform), typeof(Image), typeof(AspectRatioFitter)).GetComponent<RectTransform>();
+            rect.SetParent(backgroundImage.transform.parent, false);
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = Vector2.zero;
+            dialogueBackdrop = rect.GetComponent<Image>();
+            dialogueBackdrop.raycastTarget = false;
+            rect.GetComponent<AspectRatioFitter>().aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+        }
+        dialogueBackdrop.sprite = GetStorySprite(entry.texture);
+        dialogueBackdrop.color = Color.white;
+        dialogueBackdrop.GetComponent<AspectRatioFitter>().aspectRatio = (float)entry.texture.width / entry.texture.height;
+        int backdropIndex = backgroundImage.transform.GetSiblingIndex() + 1;
+        if (backgroundDimmer != null)
+        {
+            backdropIndex = backgroundDimmer.transform.GetSiblingIndex();
+            if (dialogueBackdrop.transform.GetSiblingIndex() < backdropIndex) backdropIndex--;
+        }
+        dialogueBackdrop.transform.SetSiblingIndex(backdropIndex);
+        dialogueBackdrop.gameObject.SetActive(true);
+        return true;
     }
 
     private static void AnimateVisual(Image image, string id, bool item)
@@ -684,7 +842,11 @@ public class DialogueManager : MonoBehaviour
             }
 
             if (dialogueText.maxVisibleCharacters != visible)
+            {
                 dialogueText.maxVisibleCharacters = visible;
+                if (!string.IsNullOrEmpty(nameText.text))
+                    GameAudio.Cue("text_blip_" + (((nameText.text.GetHashCode() & int.MaxValue) % 3) + 1),0.12f);
+            }
         }
 
         dialogueText.maxVisibleCharacters = int.MaxValue;
@@ -721,6 +883,7 @@ public class DialogueManager : MonoBehaviour
             return;
         }
 
+        GameAudio.Cue("text_next",0.25f);
         currentIndex++;
 
         if (currentIndex >= currentLines.Length)
@@ -735,6 +898,7 @@ public class DialogueManager : MonoBehaviour
     private IEnumerator ShowEpisodeClear(string caption, bool advanceEpisode = false)
     {
         showingClear = true;
+        GameAudio.Cue("bonus_pickup",0.4f);
         SaveProgress();
         CancelForegroundSequence();
         HideVisual(portraitImage);
@@ -828,6 +992,7 @@ public class DialogueManager : MonoBehaviour
 
     private void ShowChoices(Episode ep)
     {
+        GameAudio.Cue("choice_appear",0.45f);
         if (dialogueMotion != null) dialogueMotion.Stop();
         isChoosing = true;
         int count = ep.choices.Length;
@@ -872,12 +1037,94 @@ public class DialogueManager : MonoBehaviour
 
         phase = Phase.Branch;
         PlayLines(ep.choices[choiceIndex].lines);
+        ShowChoiceEffect(choiceIndex);
+    }
+
+    private void ShowChoiceEffect(int choice)
+    {
+        ClearChoiceEffect();
+        string effect = null;
+        if (episodeIndex == 1)
+            effect = choice == 0 ? "조별과제 · 게이지 감소 속도 +" + Mathf.RoundToInt((hardMashDecayMultiplier - 1f) * 100f) + "%" : "조별과제 · 기본 난이도 적용";
+        else if (episodeIndex == 3)
+            effect = choice == 0 ? "타자게임 · 단어 낙하 속도 +" + Mathf.RoundToInt((hardTypingSpeedMultiplier - 1f) * 100f) + "%" : "타자게임 · 기본 낙하 속도 적용";
+        if (effect == null) return;
+
+        choiceEffectNotice = new GameObject("Choice Effect Notice", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
+        RectTransform rect = (RectTransform)choiceEffectNotice.transform;
+        bool besidePhone = phoneView != null && phoneView.gameObject.activeInHierarchy;
+        rect.SetParent(besidePhone ? dialoguePanel.transform.parent : dialoguePanel.transform, false);
+        rect.anchorMin = rect.anchorMax = new Vector2(1f, besidePhone ? 0.5f : 1f);
+        rect.pivot = new Vector2(1f, besidePhone ? 0.5f : 0f);
+        rect.anchoredPosition = besidePhone ? new Vector2(-65f, 0f) : new Vector2(-35f, 20f);
+        rect.sizeDelta = besidePhone ? new Vector2(600f, 130f) : new Vector2(740f, 110f);
+        Image image = choiceEffectNotice.GetComponent<Image>();
+        GameUISkin skin = Resources.Load<GameUISkin>("GameUISkin");
+        image.sprite = skin != null ? skin.choiceButton : null;
+        image.type = Image.Type.Sliced;
+        image.pixelsPerUnitMultiplier = 1.3f;
+        image.color = skin != null ? Color.white : new Color32(20, 32, 57, 245);
+        image.raycastTarget = false;
+        CanvasGroup group = choiceEffectNotice.GetComponent<CanvasGroup>();
+        group.interactable = group.blocksRaycasts = false;
+        var label = new GameObject("Effect Text", typeof(RectTransform), typeof(TextMeshProUGUI));
+        RectTransform textRect = (RectTransform)label.transform;
+        textRect.SetParent(rect, false);
+        textRect.anchorMin = Vector2.zero;
+        textRect.anchorMax = Vector2.one;
+        textRect.offsetMin = new Vector2(42f, 12f);
+        textRect.offsetMax = new Vector2(-42f, -12f);
+        TMP_Text text = label.GetComponent<TMP_Text>();
+        text.font = dialogueText.font;
+        text.text = "<size=21><color=#81E5F0>선택 효과 적용</color></size>\n" + effect;
+        text.fontSize = 28f;
+        text.enableAutoSizing = true;
+        text.fontSizeMin = 23f;
+        text.fontSizeMax = 28f;
+        text.alignment = TextAlignmentOptions.Center;
+        text.color = Color.white;
+        text.raycastTarget = false;
+        choiceEffectRoutine = StartCoroutine(AnimateChoiceEffect(rect, group));
+    }
+
+    private IEnumerator AnimateChoiceEffect(RectTransform rect, CanvasGroup group)
+    {
+        float elapsed = 0f;
+        Vector2 position = rect.anchoredPosition;
+        while (elapsed < 4.35f)
+        {
+            if (!SettingsMenu.BlocksGameplay)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float enter = Mathf.Clamp01(elapsed / 0.25f);
+                float overshoot = 1f + 2.70158f * Mathf.Pow(enter - 1f, 3f) + 1.70158f * Mathf.Pow(enter - 1f, 2f);
+                rect.localScale = Vector3.one * Mathf.LerpUnclamped(0.9f, 1f, overshoot);
+                float exit = Mathf.Clamp01((elapsed - 4f) / 0.35f);
+                group.alpha = Mathf.Clamp01(elapsed / 0.12f) * (1f - exit);
+                rect.anchoredPosition = position + Vector2.up * (10f * exit);
+            }
+            yield return null;
+        }
+        choiceEffectRoutine = null;
+        Destroy(choiceEffectNotice);
+        choiceEffectNotice = null;
+    }
+
+    private void ClearChoiceEffect()
+    {
+        if (choiceEffectRoutine != null) StopCoroutine(choiceEffectRoutine);
+        choiceEffectRoutine = null;
+        if (choiceEffectNotice != null) Destroy(choiceEffectNotice);
+        choiceEffectNotice = null;
     }
 
     // ───────── 미니게임 ─────────
 
     private void StartMinigame()
     {
+        if (phoneView != null) phoneView.Hide();
+        if (laptopView != null) laptopView.Hide();
+        ClearChoiceEffect();
         Episode ep = CurrentEpisode;
 
         if (!ep.hasMinigame)
@@ -892,6 +1139,7 @@ public class DialogueManager : MonoBehaviour
         HideVisual(portraitImage);
         HideVisual(illustrationImage);
         SaveProgress(minigame: true);
+        GameAudio.Cue("ui_save",0.25f);
         isWaitingMinigame = true;
         dialoguePanel.SetActive(false);
 
@@ -998,7 +1246,6 @@ public class DialogueManager : MonoBehaviour
         if (flow == null)
             flow = manager.gameObject.AddComponent<MiniGameSceneFlow>();
 
-        flow.delay = resultDisplayTime;
         flow.episodeIndex = episodeIndex;
         flow.professorAffinity = professorAffinity;
         flow.scoreBefore = TotalScore();
@@ -1019,6 +1266,7 @@ public class DialogueManager : MonoBehaviour
         yield return SceneManager.UnloadSceneAsync(minigameScene);
         RestoreStory();
         isWaitingMinigame = false;
+        GameAudio.ClearEffects();
 
         PlayLines(CurrentEpisode.resultIntroLines);
     }
@@ -1043,9 +1291,14 @@ public class DialogueManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (phoneView != null) Destroy(phoneView.gameObject);
+        if (laptopView != null) Destroy(laptopView.gameObject);
+        ClearChoiceEffect();
         CancelForegroundSequence();
         if (dialogueMotion != null) dialogueMotion.Stop();
         if (backgroundFadeImage != null) Destroy(backgroundFadeImage.gameObject);
+        if (backgroundDimmer != null) Destroy(backgroundDimmer.gameObject);
+        if (dialogueBackdrop != null) Destroy(dialogueBackdrop.gameObject);
         if (portraitImage != null) Destroy(portraitImage.gameObject);
         if (illustrationImage != null) Destroy(illustrationImage.gameObject);
         SceneManager.sceneLoaded -= ConfigureMinigame;
@@ -1083,6 +1336,31 @@ public class DialogueManager : MonoBehaviour
             case 3: return story.endingExcellent;
             default: return story.endingGraduate;
         }
+    }
+
+    private void PlayEndingVideo()
+    {
+        if (endingVideoPlaying) return;
+        endingVideoPlaying = true;
+        if (phoneView != null) phoneView.Hide();
+        if (laptopView != null) laptopView.Hide();
+        currentIndex = 0;
+        SaveProgress();
+        isFinished = true;
+        isChoosing = false;
+        if (typingCoroutine != null) StopCoroutine(typingCoroutine);
+        typingCoroutine = null;
+        ClearChoiceEffect();
+        CancelForegroundSequence();
+        if (dialogueMotion != null) dialogueMotion.Stop();
+        HideVisual(portraitImage);
+        HideVisual(illustrationImage);
+        HideVisual(dialogueBackdrop);
+        dialoguePanel.SetActive(false);
+        if (choicePanel != null) choicePanel.SetActive(false);
+        int ending = phase == Phase.MidEnding ? 4 :
+            hasGrade.Length > 3 && hasGrade[3] && grades[3] == Grade.F ? 2 : StoryRules.FinalEnding(TotalScore(), professorAffinity);
+        OpeningVideo.PlayEnding(ending, () => EndGame("엔딩 영상 및 크레딧 완료"), dialogueText.font);
     }
 
     private void EndGame(string reason)
@@ -1187,6 +1465,11 @@ public class DialogueManager : MonoBehaviour
         if (saved.minigame)
         {
             StartMinigame();
+            return true;
+        }
+        if (phase == Phase.MidEnding || phase == Phase.FinalEnding)
+        {
+            PlayEndingVideo();
             return true;
         }
         switch (phase)
