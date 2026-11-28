@@ -67,7 +67,7 @@ export function createWordServer({ key = process.env.OPENAI_API_KEY, model = pro
       cached = { words, expires: Date.now() + 60000 };
       send(200, { words });
     } catch (error) {
-      console.warn('Word generation failed:', error.name);
+      console.warn('Word generation failed:', error.message);
       send(502, { error: 'Word generation unavailable' });
     } finally { pending = null; }
   });
