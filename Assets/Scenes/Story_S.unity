@@ -172,14 +172,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.77254903}
-  m_RaycastTarget: 1
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 3748825752308389059, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -188,7 +188,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.25
 --- !u!222 &134617105
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -204,7 +204,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 134617102}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
@@ -226,33 +226,21 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: -1286251752, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
+    m_PressedSprite: {fileID: -343458798, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
+    m_SelectedSprite: {fileID: -1286251752, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
+    m_DisabledSprite: {fileID: -829681009, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 134617104}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 967605411}
-        m_TargetAssemblyTypeName: DialogueManager, Assembly-CSharp
-        m_MethodName: NextDialogue
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &148177130
 GameObject:
   m_ObjectHideFlags: 0
@@ -405,7 +393,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -466,8 +454,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -295, y: 0}
-  m_SizeDelta: {x: 1000, y: 50}
+  m_AnchoredPosition: {x: 0, y: -28}
+  m_SizeDelta: {x: 1440, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &370604144
 GameObject:
@@ -539,12 +527,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -610,8 +598,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 235}
-  m_SizeDelta: {x: 650, y: 64}
+  m_AnchoredPosition: {x: 0, y: 300}
+  m_SizeDelta: {x: 650, y: 112}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &529499481
 MonoBehaviour:
@@ -632,7 +620,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -642,10 +630,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: -1286251752, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
+    m_PressedSprite: {fileID: -343458798, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
+    m_SelectedSprite: {fileID: -1286251752, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
+    m_DisabledSprite: {fileID: -829681009, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -689,7 +677,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: -261433898, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -698,7 +686,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.5
 --- !u!222 &529499483
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -743,8 +731,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 153}
-  m_SizeDelta: {x: 650, y: 64}
+  m_AnchoredPosition: {x: 0, y: 155}
+  m_SizeDelta: {x: 650, y: 112}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &639006948
 MonoBehaviour:
@@ -765,7 +753,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -775,10 +763,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: -1286251752, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
+    m_PressedSprite: {fileID: -343458798, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
+    m_SelectedSprite: {fileID: -1286251752, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
+    m_DisabledSprite: {fileID: -829681009, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -822,7 +810,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: -261433898, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -831,7 +819,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.5
 --- !u!222 &639006950
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -893,7 +881,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 0.025, g: 0.035, b: 0.08, a: 0.65}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -984,8 +972,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1002,7 +990,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
+  m_fontSize: 32
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1192,419 +1180,1791 @@ MonoBehaviour:
   storyJson: {fileID: 4900000, guid: 782a965b2c8269047b63c2bc32b8add8, type: 3}
   story:
     episodes:
-    - episodeName: "EP.1 \uC9C0\uAC01\uC704\uAE30"
+    - episodeName: "EP.1 \uc9c0\uac01\uc704\uae30"
       introLines:
-      - speaker: 
-        dialogue: "\uC8FC\uC778\uACF5\uC758 \uC790\uCDE8\uBC29 / \uC624\uC804 8\uC2DC
-          45\uBD84"
-      - speaker: 
-        dialogue: "\uC090\uBE44\uBE45- \uC090\uBE44\uBE45-"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uC73C\uC74C\u2026 \uC870\uAE08\uB9CC \uB354\u2026"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\u2026\u2026\uC5B4? \uC7A0\uAE50\uB9CC."
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uC9C0\uAE08 \uBA87 \uC2DC\uC57C?!?!"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uB9DD\uD588\uB2E4\uC544\uC544\uC544!!!"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uC5B4\uC81C \uCD9C\uC11D \uC870\uC2EC\uD558\uB77C\uACE0 \uADF8\uB807\uAC8C
-          \uB4E4\uC5C8\uB294\uB370!!!"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uC77C\uB2E8 \uD559\uAD50\uBD80\uD130 \uAC00\uC57C \uD574!!!"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uD5C9\uD5C9\u2026 \uC5B4\uCC0C\uC800\uCC0C \uC815\uBB38\uAE4C\uC9C4
-          \uC654\uB294\uB370 \uC778\uBB38\uB300\uAE4C\uC9C0 \uC65C \uC774\uB807\uAC8C
-          \uBA3C \uAC70\uC57C\u2026"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "9\uC2DC 1\uAD50\uC2DC \uC804\uACF5\uD544\uC218\u2026 \uCD9C\uC11D
-          \uBD80\uB974\uAE30\uAE4C\uC9C0 5\uBD84."
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uC774\uB300\uB85C\uBA74 \uC9C0\uAC01 \uD655\uC815\uC778\uB370
-          \uC5B4\uB5A1\uD558\uC9C0\u2026?! \uB204\uAD6C\uD55C\uD14C\uB77C\uB3C4 \uC5F0\uB77D\uC744
-          \uD574\uB458\uAE4C?"
+      - speaker: ""
+        dialogue: "\uc8fc\uc778\uacf5\uc758 \uc790\ucde8\ubc29 / \uc624\uc804 8\uc2dc 45\ubd84"
+        background: "ep1/s03 \uc790\ucde8\ubc29 \uce68\ub300"
+        portrait: ""
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: ""
+        dialogue: "\uc090\ube44\ube45- \uc090\ube44\ube45-"
+        background: "ep1/s03 \ucc45\uc0c1 \uc704 \ud578\ub4dc\ud3f0"
+        portrait: ""
+        illustration: "S03/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uc73c\uc74c\u2026 \uc870\uae08\ub9cc \ub354\u2026"
+        background: "ep1/s03 \uc790\ucde8\ubc29 \uce68\ub300"
+        portrait: "S03/2"
+        illustration: "S03/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\u2026\u2026\uc5b4? \uc7a0\uae50\ub9cc."
+        background: "ep1/s03 \uc790\ucde8\ubc29 \uce68\ub300"
+        portrait: "S03/3"
+        illustration: "S03/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uc9c0\uae08 \uba87 \uc2dc\uc57c?!?!"
+        background: "ep1/s03 \ucc45\uc0c1 \uc704 \ud578\ub4dc\ud3f0"
+        portrait: "S03/3"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\ub9dd\ud588\ub2e4\uc544\uc544\uc544!!!"
+        background: "ep1/s03 \uc790\ucde8\ubc29"
+        portrait: "S03/3"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uc5b4\uc81c \ucd9c\uc11d \uc870\uc2ec\ud558\ub77c\uace0 \uadf8\ub807\uac8c \ub4e4\uc5c8\ub294\ub370!!!"
+        background: "ep1/s03 \uc790\ucde8\ubc29"
+        portrait: "S03/4-2"
+        illustration: "S03/4-1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uc77c\ub2e8 \ud559\uad50\ubd80\ud130 \uac00\uc57c \ud574!!!"
+        background: "ep1/s03 \uc790\ucde8\ubc29"
+        portrait: "S03/4-2"
+        illustration: "S03/4-1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\ud5c9\ud5c9\u2026 \uc5b4\ucc0c\uc800\ucc0c \uc815\ubb38\uae4c\uc9c4 \uc654\ub294\ub370 \uc778\ubb38\ub300\uae4c\uc9c0 \uc65c \uc774\ub807\uac8c \uba3c \uac70\uc57c\u2026"
+        background: "ep1/s04 \ud559\uad50 \uc815\ubb38"
+        portrait: "S04/1"
+        illustration: "S04/2"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "9\uc2dc 1\uad50\uc2dc \uc804\uacf5\ud544\uc218\u2026 \ucd9c\uc11d \ubd80\ub974\uae30\uae4c\uc9c0 5\ubd84."
+        background: "ep1/s04 \ud559\uad50 \uc815\ubb38"
+        portrait: "S04/3"
+        illustration: "S04/2"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uc774\ub300\ub85c\uba74 \uc9c0\uac01 \ud655\uc815\uc778\ub370 \uc5b4\ub5a1\ud558\uc9c0\u2026?! \ub204\uad6c\ud55c\ud14c\ub77c\ub3c4 \uc5f0\ub77d\uc744 \ud574\ub458\uae4c?"
+        background: "ep1/s04 \ud559\uad50 \uc815\ubb38"
+        portrait: "S04/3"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       choices:
-      - text: "A. \uC544\uBB34\uC5D0\uAC8C \uC5F0\uB77D \uC548 \uD558\uACE0 \uB6F4\uB2E4."
+      - text: "A. \uc544\ubb34\uc5d0\uac8c \uc5f0\ub77d \uc548 \ud558\uace0 \ub6f4\ub2e4."
         lines:
-        - speaker: "\uC8FC\uC778\uACF5"
-          dialogue: "\uC5F0\uB77D\uD560 \uC2DC\uAC04\uC5D0 \uD55C \uAC78\uC74C\uC774\uB77C\uB3C4
-            \uB354 \uB6F0\uC790!"
-      - text: "B. \uB3D9\uAE30\uC5D0\uAC8C \uC5F0\uB77D\uD55C\uB2E4."
+        - speaker: "\uc8fc\uc778\uacf5"
+          dialogue: "\uc5f0\ub77d\ud560 \uc2dc\uac04\uc5d0 \ud55c \uac78\uc74c\uc774\ub77c\ub3c4 \ub354 \ub6f0\uc790!"
+          background: "ep1/s05 a\uc120\ud0dd \ud559\uad50 \uc815\ubb38"
+          portrait: "S03/5"
+          illustration: ""
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
+      - text: "B. \ub3d9\uae30\uc5d0\uac8c \uc5f0\ub77d\ud55c\ub2e4."
         lines:
-        - speaker: "\uC8FC\uC778\uACF5"
-          dialogue: "(\uC804\uD654) \uC9C0\uD6C8\uC544! \uB098 \uC9C0\uAE08 \uC815\uBB38\uC778\uB370
-            \uAD50\uC218\uB2D8 \uB4E4\uC5B4\uC624\uC168\uC5B4?"
-        - speaker: "\uC9C0\uD6C8"
-          dialogue: "\uC544\uC9C1! \uADFC\uB370 \uBCF5\uB3C4\uC5D0\uC11C \uBAA9\uC18C\uB9AC
-            \uB4E4\uB824. 3\uBD84 \uC548\uC5D0 \uC640\uB77C!"
-        - speaker: "\uC8FC\uC778\uACF5"
-          dialogue: "\uC73C\uC544\uC544 \uC54C\uC558\uC5B4!!"
-      - text: "C. \uAD50\uC218\uB2D8\uAED8 \uC5F0\uB77D\uD55C\uB2E4."
+        - speaker: "\uc8fc\uc778\uacf5"
+          dialogue: "(\uc804\ud654) \uc9c0\ud6c8\uc544! \ub098 \uc9c0\uae08 \uc815\ubb38\uc778\ub370 \uad50\uc218\ub2d8 \ub4e4\uc5b4\uc624\uc168\uc5b4?"
+          background: "ep1/s05 b\uc120\ud0dd \ud559\uad50 \uc815\ubb38"
+          portrait: "S05/2-2"
+          illustration: "S05/1"
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
+        - speaker: "\uc9c0\ud6c8"
+          dialogue: "\uc544\uc9c1! \uadfc\ub370 \ubcf5\ub3c4\uc5d0\uc11c \ubaa9\uc18c\ub9ac \ub4e4\ub824. 3\ubd84 \uc548\uc5d0 \uc640\ub77c!"
+          background: "ep1/s05 b\uc120\ud0dd \uac15\uc758\uc2e4"
+          portrait: "S05/2-1"
+          illustration: ""
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
+        - speaker: "\uc8fc\uc778\uacf5"
+          dialogue: "\uc73c\uc544\uc544 \uc54c\uc558\uc5b4!!"
+          background: "ep1/s05 b\uc120\ud0dd \ud559\uad50 \uc815\ubb38"
+          portrait: "S05/2-2"
+          illustration: ""
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
+      - text: "C. \uad50\uc218\ub2d8\uaed8 \uc5f0\ub77d\ud55c\ub2e4."
         lines:
-        - speaker: "\uC8FC\uC778\uACF5"
-          dialogue: "(\uC804\uD654) \uAD50\uC218\uB2D8, \uC548\uB155\uD558\uC138\uC694.
-            \uC800 OO\uC785\uB2C8\uB2E4. \uC8C4\uC1A1\uD558\uC9C0\uB9CC \uC624\uB298
-            \uC870\uAE08 \uB2A6\uC744 \uAC83 \uAC19\uC2B5\uB2C8\uB2E4\u2026"
-        - speaker: "\uAD50\uC218\uB2D8"
-          dialogue: "\uBBF8\uB9AC \uC5F0\uB77D\uD574\uC918\uC11C \uACE0\uB9D9\uB124.
-            \uCD9C\uC11D \uBD80\uB974\uAE30 \uC804\uAE4C\uC9C0\uB9CC \uC624\uBA74
-            \uC778\uC815\uD574\uC8FC\uC9C0. \uC11C\uB450\uB974\uAC8C."
-        - speaker: "\uC8FC\uC778\uACF5"
-          dialogue: "\uB124! \uCD5C\uB300\uD55C \uBE68\uB9AC \uAC00\uACA0\uC2B5\uB2C8\uB2E4!"
+        - speaker: "\uc8fc\uc778\uacf5"
+          dialogue: "(\uc804\ud654) \uad50\uc218\ub2d8, \uc548\ub155\ud558\uc138\uc694. \uc800 OO\uc785\ub2c8\ub2e4. \uc8c4\uc1a1\ud558\uc9c0\ub9cc \uc624\ub298 \uc870\uae08 \ub2a6\uc744 \uac83 \uac19\uc2b5\ub2c8\ub2e4\u2026"
+          background: "ep1/s05 c\uc120\ud0dd \ud559\uad50 \uc815\ubb38"
+          portrait: "S05/3-2"
+          illustration: "S05/3-1"
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
+        - speaker: "\uad50\uc218\ub2d8"
+          dialogue: "\ubbf8\ub9ac \uc5f0\ub77d\ud574\uc918\uc11c \uace0\ub9d9\ub124. \ucd9c\uc11d \ubd80\ub974\uae30 \uc804\uae4c\uc9c0\ub9cc \uc624\uba74 \uc778\uc815\ud574\uc8fc\uc9c0. \uc11c\ub450\ub974\uac8c."
+          background: "ep1/s05 c\uc120\ud0dd \uad50\uc218 \uc5f0\uad6c\uc2e4"
+          portrait: "S21/5-1"
+          illustration: "S05/3-1"
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
+        - speaker: "\uc8fc\uc778\uacf5"
+          dialogue: "\ub124! \ucd5c\ub300\ud55c \ube68\ub9ac \uac00\uaca0\uc2b5\ub2c8\ub2e4!"
+          background: "ep1/s05 c\uc120\ud0dd \ud559\uad50 \uc815\ubb38"
+          portrait: "S05/3-2"
+          illustration: "S05/3-1"
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
       afterChoiceLines:
-      - speaker: 
-        dialogue: "\uCEA0\uD37C\uC2A4\uB97C \uAC00\uB85C\uC9C8\uB7EC \uAC15\uC758\uC2E4\uAE4C\uC9C0
-          \uB3C4\uCC29\uD558\uB77C!"
+      - speaker: ""
+        dialogue: "\ucea0\ud37c\uc2a4\ub97c \uac00\ub85c\uc9c8\ub7ec \uac15\uc758\uc2e4\uae4c\uc9c0 \ub3c4\ucc29\ud558\ub77c!"
+        background: "ep1/s06 \ucea0\ud37c\uc2a4 \uae38"
+        portrait: ""
+        illustration: "S03/5"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       hasMinigame: 1
-      gradeName: "\uCD9C\uC11D"
+      gradeName: "\ucd9c\uc11d"
       resultIntroLines:
-      - speaker: 
-        dialogue: "\uACB0\uACFC \uD654\uBA74 \u2013 \uCD9C\uC11D \uB4F1\uAE09: {grade}"
+      - speaker: ""
+        dialogue: "\uacb0\uacfc \ud654\uba74 \u2013 \ucd9c\uc11d \ub4f1\uae09: {grade}"
+        background: "ep1/s08 \uac15\uc758\uc2e4"
+        portrait: ""
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       resultA:
-      - speaker: 
-        dialogue: "\uCD9C\uC11D \uBD80\uB974\uAE30 \uC804, \uC5EC\uC720 \uC788\uAC8C
-          \uC790\uB9AC\uC5D0 \uC549\uB294 \uC8FC\uC778\uACF5"
-      - speaker: "\uC9C0\uD6C8"
-        dialogue: "(\uC18D\uC0AD\uC774\uBA70) \uC624, \uC0DD\uAC01\uBCF4\uB2E4 \uBE68\uB9AC
-          \uC654\uB124?"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uD6C4\u2026 \uC774 \uC815\uB3C4\uBA74 \uC120\uBC29\uC774\uC9C0."
+      - speaker: ""
+        dialogue: "\ucd9c\uc11d \ubd80\ub974\uae30 \uc804, \uc5ec\uc720 \uc788\uac8c \uc790\ub9ac\uc5d0 \uc549\ub294 \uc8fc\uc778\uacf5"
+        background: "ep1/s07 a\uacb0\uacfc \uac15\uc758\uc2e4"
+        portrait: "S07/1"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc9c0\ud6c8"
+        dialogue: "(\uc18d\uc0ad\uc774\uba70) \uc624, \uc0dd\uac01\ubcf4\ub2e4 \ube68\ub9ac \uc654\ub124?"
+        background: "ep1/s07 a\uacb0\uacfc \uac15\uc758\uc2e4"
+        portrait: "S07/2"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\ud6c4\u2026 \uc774 \uc815\ub3c4\uba74 \uc120\ubc29\uc774\uc9c0."
+        background: "ep1/s07 a\uacb0\uacfc \uac15\uc758\uc2e4"
+        portrait: "S07/3"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       resultB:
-      - speaker: 
-        dialogue: "\uCD9C\uC11D\uC744 \uBD80\uB974\uB294 \uB3C4\uC911, \uAC15\uC758\uC2E4
-          \uB4B7\uBB38\uC744 \uC0B4\uBA70\uC2DC \uC5EC\uB294 \uC8FC\uC778\uACF5"
-      - speaker: "\uAD50\uC218\uB2D8"
+      - speaker: ""
+        dialogue: "\ucd9c\uc11d\uc744 \ubd80\ub974\ub294 \ub3c4\uc911, \uac15\uc758\uc2e4 \ub4b7\ubb38\uc744 \uc0b4\uba70\uc2dc \uc5ec\ub294 \uc8fc\uc778\uacf5"
+        background: "ep1/s07 b\uacb0\uacfc \uac15\uc758\uc2e4 \ub4b7\ubb38"
+        portrait: "S07/1"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uad50\uc218\ub2d8"
         dialogue: "\u2026OO?"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uB124! \uC5EC\uAE30 \uC788\uC2B5\uB2C8\uB2E4!"
-      - speaker: "\uC9C0\uD6C8"
-        dialogue: "(\uC18D\uC0AD\uC774\uBA70) \uC640\u2026 \uC9C4\uC9DC \uAC04\uB2F9\uAC04\uB2F9\uD588\uB2E4."
+        background: "ep1/s07 b\uacb0\uacfc \uac15\uc758\uc2e4"
+        portrait: "S07/4"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\ub124! \uc5ec\uae30 \uc788\uc2b5\ub2c8\ub2e4!"
+        background: "ep1/s07 b\uacb0\uacfc \uac15\uc758\uc2e4"
+        portrait: "S07/5"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc9c0\ud6c8"
+        dialogue: "(\uc18d\uc0ad\uc774\uba70) \uc640\u2026 \uc9c4\uc9dc \uac04\ub2f9\uac04\ub2f9\ud588\ub2e4."
+        background: "ep1/s07 b\uacb0\uacfc \uac15\uc758\uc2e4"
+        portrait: "S07/6"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       resultF:
-      - speaker: "\uAD50\uC218\uB2D8"
-        dialogue: "OO\u2026 \uCD9C\uC11D\uC740 \uC774\uBBF8 \uB2E4 \uBD88\uB800\uB124.
-          \uC624\uB298\uC740 \uC9C0\uAC01 \uCC98\uB9AC\uD558\uACA0\uB124."
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "(\uC18D\uB9C8\uC74C) \uCCAB \uC218\uC5C5\uBD80\uD130 \uC774\uB7EC\uBA74
-          \uC548 \uB418\uB294\uB370\u2026"
+      - speaker: "\uad50\uc218\ub2d8"
+        dialogue: "OO\u2026 \ucd9c\uc11d\uc740 \uc774\ubbf8 \ub2e4 \ubd88\ub800\ub124. \uc624\ub298\uc740 \uc9c0\uac01 \ucc98\ub9ac\ud558\uaca0\ub124."
+        background: "ep1/s07 f\uacb0\uacfc \uac15\uc758\uc2e4"
+        portrait: "S07/4"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "(\uc18d\ub9c8\uc74c) \uccab \uc218\uc5c5\ubd80\ud130 \uc774\ub7ec\uba74 \uc548 \ub418\ub294\ub370\u2026"
+        background: "ep1/s07 f\uacb0\uacfc \uac15\uc758\uc2e4"
+        portrait: "S07/5"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       failEndsGame: 0
       failEndingLines: []
       outroLines:
-      - speaker: "\uAD50\uC218\uB2D8"
-        dialogue: "\uC544, \uADF8\uB9AC\uACE0 \uB2E4\uC74C \uC8FC\uBD80\uD130 \uC870\uBCC4\uACFC\uC81C
-          \uC2DC\uC791\uC774\uB124. \uC870 \uD3B8\uC131\uC740 \uC624\uB298 \uC800\uB141\uC5D0
-          \uACF5\uC9C0\uD558\uACA0\uB124."
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uC870\uBCC4\uACFC\uC81C\u2026 \uCD9C\uC11D \uD558\uB098 \uB118\uAE30\uB2C8\uAE4C
-          \uC0B0\uC774 \uB610 \uD558\uB098 \uC788\uB124\u2026"
-      - speaker: 
-        dialogue: "EP.1 \uD074\uB9AC\uC5B4!"
-    - episodeName: "EP.2 \uC870\uBCC4\uACFC\uC81C"
+      - speaker: "\uad50\uc218\ub2d8"
+        dialogue: "\uc544, \uadf8\ub9ac\uace0 \ub2e4\uc74c \uc8fc\ubd80\ud130 \uc870\ubcc4\uacfc\uc81c \uc2dc\uc791\uc774\ub124. \uc870 \ud3b8\uc131\uc740 \uc624\ub298 \uc800\ub141\uc5d0 \uacf5\uc9c0\ud558\uaca0\ub124."
+        background: "ep1/s08 \uac15\uc758\uc2e4"
+        portrait: "S07/4"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uc870\ubcc4\uacfc\uc81c\u2026 \ucd9c\uc11d \ud558\ub098 \ub118\uae30\ub2c8\uae4c \uc0b0\uc774 \ub610 \ud558\ub098 \uc788\ub124\u2026"
+        background: "ep1/s08 \uac15\uc758\uc2e4"
+        portrait: "S08/2"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: ""
+        dialogue: "EP.1 \ud074\ub9ac\uc5b4!"
+        background: "ep1/s08 \uac15\uc758\uc2e4"
+        portrait: ""
+        illustration: "S08/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+    - episodeName: "EP.2 \uc870\ubcc4\uacfc\uc81c"
       introLines:
-      - speaker: 
-        dialogue: "\uC77C\uC8FC\uC77C \uD6C4 / \uC8FC\uC778\uACF5\uC758 \uC790\uCDE8\uBC29,
-          \uBC24 11\uC2DC"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "(\uB2E8\uD1A1\uBC29) \uC790\uB8CC\uC870\uC0AC \uAC01\uC790 \uB9E1\uC740
-          \uBD80\uBD84, \uB0B4\uC77C\uAE4C\uC9C0 \uC62C\uB824\uC8FC\uC2E4 \uC218
-          \uC788\uC744\uAE4C\uC694?"
-      - speaker: "\uC870\uC6D0A"
-        dialogue: "(\uB2E8\uD1A1\uBC29) \uC557 \uC8C4\uC1A1\uD574\uC694\u3160\u3160
-          \uC774\uBC88 \uC8FC \uB2E4\uB978 \uACFC\uBAA9 \uC2DC\uD5D8\uC774 \uC788\uC5B4\uC11C\u2026"
-      - speaker: 
-        dialogue: "\uC870\uC6D0B, \uC870\uC6D0C\uB294 \uC77D\uACE0 \uB2F5\uC774 \uC5C6\uB2E4."
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uACF5\uC9C0 \uC62C\uB9B0 \uC9C0 \uC0AC\uD758\uC9F8\uC778\uB370\u2026
-          \uB9C8\uAC10\uC740 \uAE08\uC694\uC77C\uC774\uACE0, \uAE30\uB9D0\uACE0\uC0AC\uB3C4
-          \uCF54\uC55E\uC774\uACE0."
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uC774\uAC78\u2026 \uC5B4\uB5BB\uAC8C \uD574\uC57C \uD558\uC9C0?"
+      - speaker: ""
+        dialogue: "\uc77c\uc8fc\uc77c \ud6c4 / \uc8fc\uc778\uacf5\uc758 \uc790\ucde8\ubc29, \ubc24 11\uc2dc"
+        background: "ep2/s09 \uc790\ucde8\ubc29"
+        portrait: ""
+        illustration: "S09/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "(\ub2e8\ud1a1\ubc29) \uc790\ub8cc\uc870\uc0ac \uac01\uc790 \ub9e1\uc740 \ubd80\ubd84, \ub0b4\uc77c\uae4c\uc9c0 \uc62c\ub824\uc8fc\uc2e4 \uc218 \uc788\uc744\uae4c\uc694?"
+        background: "ep2/s09 \ud578\ub4dc\ud3f0 \ud654\uba74"
+        portrait: "S09/3"
+        illustration: "S09/2"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc870\uc6d0A"
+        dialogue: "(\ub2e8\ud1a1\ubc29) \uc557 \uc8c4\uc1a1\ud574\uc694\u3160\u3160 \uc774\ubc88 \uc8fc \ub2e4\ub978 \uacfc\ubaa9 \uc2dc\ud5d8\uc774 \uc788\uc5b4\uc11c\u2026"
+        background: "ep2/s09 \ud578\ub4dc\ud3f0 \ud654\uba74"
+        portrait: ""
+        illustration: "S09/2"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: ""
+        dialogue: "\uc870\uc6d0B, \uc870\uc6d0C\ub294 \uc77d\uace0 \ub2f5\uc774 \uc5c6\ub2e4."
+        background: "ep2/s09 \ud578\ub4dc\ud3f0 \ud654\uba74"
+        portrait: ""
+        illustration: "S09/2"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uacf5\uc9c0 \uc62c\ub9b0 \uc9c0 \uc0ac\ud758\uc9f8\uc778\ub370\u2026 \ub9c8\uac10\uc740 \uae08\uc694\uc77c\uc774\uace0, \uae30\ub9d0\uace0\uc0ac\ub3c4 \ucf54\uc55e\uc774\uace0."
+        background: "ep2/s10 \uc790\ucde8\ubc29"
+        portrait: "S09/3"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uc774\uac78\u2026 \uc5b4\ub5bb\uac8c \ud574\uc57c \ud558\uc9c0?"
+        background: "ep2/s10 \uc790\ucde8\ubc29"
+        portrait: "S09/3"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: ""
+        dialogue: "\uc9c0\uc774\uc789- \ud578\ub4dc\ud3f0 \uc9c4\ub3d9. \ud654\uba74\uc5d0 \u2018\uc9c0\ud6c8\u2019\uc774 \ub72c\ub2e4."
+        background: "ep2/s09 \uc790\ucde8\ubc29"
+        portrait: ""
+        illustration: "S05/3-1"
+        choiceEpisode: 0
+        choiceIndex: 1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc9c0\ud6c8"
+        dialogue: "(\uc804\ud654) \uc870\uc6d0\ub4e4 \uc7a0\uc218 \ud0d4\ub2e4\uba70? \uacfc\ubc29\uc5d0 \uc18c\ubb38 \ub2e4 \ub0ac\uc5b4."
+        background: "ep2/s09 \uc790\ucde8\ubc29"
+        portrait: "S14/1-1"
+        illustration: ""
+        choiceEpisode: 0
+        choiceIndex: 1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\u2026\uadf8\uac78 \uc5b4\ub5bb\uac8c \uc54c\uc558\uc5b4?"
+        background: "ep2/s09 \uc790\ucde8\ubc29"
+        portrait: "S09/3"
+        illustration: ""
+        choiceEpisode: 0
+        choiceIndex: 1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc9c0\ud6c8"
+        dialogue: "\uc544\uce68\uc5d0 \ub108 \uc9c0\uac01\ud560 \ub54c \uc804\ud654 \ubc1b\uc544\uc900 \uac8c \ub204\uad70\ub370. \ub0b4\uac00 \uc544\ub294 \uc120\ubc30 \uc791\ub144 \uc790\ub8cc \uc788\uac70\ub4e0. \ubcf4\ub0b4\uc904\uae4c?"
+        background: "ep2/s09 \uc790\ucde8\ubc29"
+        portrait: "S14/1-1"
+        illustration: ""
+        choiceEpisode: 0
+        choiceIndex: 1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\u2026\uc9c4\uc9dc? \uc0b4\uc558\ub2e4."
+        background: "ep2/s09 \uc790\ucde8\ubc29"
+        portrait: "S09/3"
+        illustration: ""
+        choiceEpisode: 0
+        choiceIndex: 1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: ""
+        dialogue: "\uce74\ud1a1\uc73c\ub85c \ud30c\uc77c\uc774 \ub3c4\ucc29\ud55c\ub2e4. \u2018\uc120\ubc30_\uc870\ubcc4\uacfc\uc81c_\ucd5c\uc885_\uc9c4\uc9dc\ucd5c\uc885.hwp\u2019"
+        background: "ep2/s09 \ud578\ub4dc\ud3f0 \ud654\uba74"
+        portrait: ""
+        illustration: "S11/4"
+        choiceEpisode: 0
+        choiceIndex: 1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uc790\ub8cc\ub294 \uc0dd\uacbc\ub294\ub370\u2026 \uc870\uc6d0\ub4e4\uc740 \uc5b4\uca4c\uc9c0?"
+        background: "ep2/s09 \uc790\ucde8\ubc29"
+        portrait: "S09/3"
+        illustration: ""
+        choiceEpisode: 0
+        choiceIndex: 1
+        gradeEpisode: -1
+        gradeState: 0
       choices:
-      - text: "A. \uD63C\uC790 \uC548\uACE0 \uB2E4 \uCC98\uB9AC\uD55C\uB2E4."
+      - text: "A. \ud63c\uc790 \uc548\uace0 \ub2e4 \ucc98\ub9ac\ud55c\ub2e4."
         lines:
-        - speaker: "\uC8FC\uC778\uACF5"
-          dialogue: "\u2026\uADF8\uB0E5 \uB0B4\uAC00 \uB2E4 \uD558\uB294 \uAC8C \uBE60\uB974\uACA0\uB2E4.
-            \uAE30\uB2E4\uB9AC\uB2E4\uAC04 \uB9C8\uAC10 \uB193\uCCD0."
-        - speaker: 
-          dialogue: "\uC313\uC5EC\uAC00\uB294 \uC5D0\uB108\uC9C0\uB4DC\uB9C1\uD06C
-            \uCE94, \uBC24\uC774 \uC0C8\uB3C4\uB85D \uAEBC\uC9C0\uC9C0 \uC54A\uB294
-            \uB178\uD2B8\uBD81 \uBD88\uBE5B"
-      - text: "B. \uC5F0\uB77D\uD574\uC11C \uC870\uC6D0 \uCC38\uC5EC\uC728\uC744
-          \uB192\uC778\uB2E4."
+        - speaker: "\uc8fc\uc778\uacf5"
+          dialogue: "\u2026\uadf8\ub0e5 \ub0b4\uac00 \ub2e4 \ud558\ub294 \uac8c \ube60\ub974\uaca0\ub2e4. \uae30\ub2e4\ub9ac\ub2e4\uac04 \ub9c8\uac10 \ub193\uccd0."
+          background: "ep2/s11 a\uacb0\uacfc \uc790\ucde8\ubc29"
+          portrait: "S11/1-1"
+          illustration: "S11/1-2"
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
+        - speaker: ""
+          dialogue: "\uc313\uc5ec\uac00\ub294 \uc5d0\ub108\uc9c0\ub4dc\ub9c1\ud06c \uce94, \ubc24\uc774 \uc0c8\ub3c4\ub85d \uaebc\uc9c0\uc9c0 \uc54a\ub294 \ub178\ud2b8\ubd81 \ubd88\ube5b"
+          background: "ep2/s11 a\uacb0\uacfc \uc790\ucde8\ubc29"
+          portrait: ""
+          illustration: "S11/2-3"
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
+      - text: "B. \uc5f0\ub77d\ud574\uc11c \uc870\uc6d0 \ucc38\uc5ec\uc728\uc744 \ub192\uc778\ub2e4."
         lines:
-        - speaker: "\uC8FC\uC778\uACF5"
-          dialogue: "(\uB2E8\uD1A1\uBC29) \uB2E4\uB4E4 \uBC14\uC058\uC2E0 \uAC70
-            \uC54C\uC544\uC694! \uB300\uC2E0 \uC5ED\uD560\uC744 \uC791\uAC8C \uB098\uB220\uBCFC\uAC8C\uC694.
-            A\uB2D8\uC740 \uC790\uB8CC 2\uAC1C\uB9CC, B\uB2D8\uC740 \uD45C\uC9C0\uB791
-            \uBAA9\uCC28, C\uB2D8\uC740 \uACB0\uB860 \uC815\uB9AC \uBD80\uD0C1\uB4DC\uB824\uC694.
-            \uB0B4\uC77C \uBC24 9\uC2DC\uC5D0 10\uBD84\uB9CC \uC90C\uC73C\uB85C \uD655\uC778\uD574\uC694!"
-        - speaker: "\uC870\uC6D0A"
-          dialogue: "\uD5C9 \uADF8 \uC815\uB3C4\uBA74 \uD560 \uC218 \uC788\uC5B4\uC694!
-            \uB0B4\uC77C\uAE4C\uC9C0 \uC62C\uB9B4\uAC8C\uC694!"
-        - speaker: "\uC870\uC6D0B"
-          dialogue: "\uB2F5 \uB2A6\uC5B4\uC11C \uC8C4\uC1A1\uD574\uC694\u2026 \uBAA9\uCC28
-            \uC81C\uAC00 \uD560\uAC8C\uC694!"
-        - speaker: "\uC8FC\uC778\uACF5"
-          dialogue: "\uD734\u2026 \uC9C4\uC791 \uC774\uB807\uAC8C \uB9D0\uD560\uAC78."
+        - speaker: "\uc8fc\uc778\uacf5"
+          dialogue: "(\ub2e8\ud1a1\ubc29) \ub2e4\ub4e4 \ubc14\uc058\uc2e0 \uac70 \uc54c\uc544\uc694! \ub300\uc2e0 \uc5ed\ud560\uc744 \uc791\uac8c \ub098\ub220\ubcfc\uac8c\uc694. A\ub2d8\uc740 \uc790\ub8cc 2\uac1c\ub9cc, B\ub2d8\uc740 \ud45c\uc9c0\ub791 \ubaa9\ucc28, C\ub2d8\uc740 \uacb0\ub860 \uc815\ub9ac \ubd80\ud0c1\ub4dc\ub824\uc694. \ub0b4\uc77c \ubc24 9\uc2dc\uc5d0 10\ubd84\ub9cc \uc90c\uc73c\ub85c \ud655\uc778\ud574\uc694!"
+          background: "ep2/s11 b\uacb0\uacfc \ud578\ub4dc\ud3f0 \ud654\uba74"
+          portrait: "S09/3"
+          illustration: "S11/4"
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
+        - speaker: "\uc870\uc6d0A"
+          dialogue: "\ud5c9 \uadf8 \uc815\ub3c4\uba74 \ud560 \uc218 \uc788\uc5b4\uc694! \ub0b4\uc77c\uae4c\uc9c0 \uc62c\ub9b4\uac8c\uc694!"
+          background: "ep2/s11 b\uacb0\uacfc \ud578\ub4dc\ud3f0 \ud654\uba74"
+          portrait: ""
+          illustration: "S11/4"
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
+        - speaker: "\uc870\uc6d0B"
+          dialogue: "\ub2f5 \ub2a6\uc5b4\uc11c \uc8c4\uc1a1\ud574\uc694\u2026 \ubaa9\ucc28 \uc81c\uac00 \ud560\uac8c\uc694!"
+          background: "ep2/s11 b\uacb0\uacfc \ud578\ub4dc\ud3f0 \ud654\uba74"
+          portrait: ""
+          illustration: "S11/4"
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
+        - speaker: "\uc8fc\uc778\uacf5"
+          dialogue: "\ud734\u2026 \uc9c4\uc791 \uc774\ub807\uac8c \ub9d0\ud560\uac78."
+          background: "ep2/s11 b\uacb0\uacfc \uc790\ucde8\ubc29"
+          portrait: "S11/5"
+          illustration: "S11/4"
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
       afterChoiceLines:
-      - speaker: 
-        dialogue: "\uB9C8\uAC10 \uC804\uAE4C\uC9C0 \uBCF4\uACE0\uC11C\uB97C \uC644\uC131\uD558\uB77C!"
+      - speaker: ""
+        dialogue: "\uc2a4\ud398\uc774\uc2a4 \uc5f0\ud0c0\ub85c \uacfc\uc81c\ub97c \uc644\uc131\ud558\ub77c!"
+        background: "ep2/s09 \uc790\ucde8\ubc29"
+        portrait: ""
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       hasMinigame: 1
-      gradeName: "\uC870\uBCC4\uACFC\uC81C"
+      gradeName: "\uc870\ubcc4\uacfc\uc81c"
       resultIntroLines:
-      - speaker: 
-        dialogue: "\uACB0\uACFC \uD654\uBA74 \u2013 \uC870\uBCC4\uACFC\uC81C \uB4F1\uAE09:
-          {grade}"
+      - speaker: ""
+        dialogue: "\uacb0\uacfc \ud654\uba74 \u2013 \uc870\ubcc4\uacfc\uc81c \ub4f1\uae09: {grade}"
+        background: "ep2/s12 \ub178\ud2b8\ubd81 \ud654\uba74"
+        portrait: ""
+        illustration: "S13/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       resultA:
-      - speaker: 
-        dialogue: "\u2018\uACFC\uC81C \uC81C\uCD9C\uC774 \uC644\uB8CC\uB418\uC5C8\uC2B5\uB2C8\uB2E4.\u2019"
-      - speaker: "\uC870\uC6D0A"
-        dialogue: "(\uB2E8\uD1A1\uBC29) \uC640 \uBCF4\uACE0\uC11C \uD004\uB9AC\uD2F0
-          \uBBF8\uCCE4\uB2E4\u2026 \uACE0\uC0DD \uB9CE\uC73C\uC168\uC5B4\uC694!!"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uC81C\uCD9C \uC644\uB8CC\u2026! \uC774\uAC74 \uC9C4\uC9DC \uC798
-          \uC37C\uB2E4."
+      - speaker: ""
+        dialogue: "\u2018\uacfc\uc81c \uc81c\ucd9c\uc774 \uc644\ub8cc\ub418\uc5c8\uc2b5\ub2c8\ub2e4.\u2019"
+        background: "ep2/s13 b\uacb0\uacfc \ub178\ud2b8\ubd81 \ud654\uba74"
+        portrait: ""
+        illustration: "S13/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc870\uc6d0A"
+        dialogue: "(\ub2e8\ud1a1\ubc29) \uc640 \ubcf4\uace0\uc11c \ud004\ub9ac\ud2f0 \ubbf8\ucce4\ub2e4\u2026 \uace0\uc0dd \ub9ce\uc73c\uc168\uc5b4\uc694!!"
+        background: "ep2/s13 a\uacb0\uacfc \ud578\ub4dc\ud3f0 \ud654\uba74"
+        portrait: ""
+        illustration: "S13/2"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uc81c\ucd9c \uc644\ub8cc\u2026! \uc774\uac74 \uc9c4\uc9dc \uc798 \uc37c\ub2e4."
+        background: "ep2/s13 a\uacb0\uacfc \uc790\ucde8\ubc29"
+        portrait: "S13/3"
+        illustration: "S13/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       resultB:
-      - speaker: 
-        dialogue: "\u2018\uACFC\uC81C \uC81C\uCD9C\uC774 \uC644\uB8CC\uB418\uC5C8\uC2B5\uB2C8\uB2E4.\u2019"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uC624\uD0C0\uAC00 \uC880 \uC788\uC5C8\uB358 \uAC83 \uAC19\uC740\uB370\u2026
-          \uADF8\uB798\uB3C4 \uB0C8\uB2E4!"
+      - speaker: ""
+        dialogue: "\u2018\uacfc\uc81c \uc81c\ucd9c\uc774 \uc644\ub8cc\ub418\uc5c8\uc2b5\ub2c8\ub2e4.\u2019"
+        background: "ep2/s13 b\uacb0\uacfc \ub178\ud2b8\ubd81 \ud654\uba74"
+        portrait: ""
+        illustration: "S13/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uc624\ud0c0\uac00 \uc880 \uc788\uc5c8\ub358 \uac83 \uac19\uc740\ub370\u2026 \uadf8\ub798\ub3c4 \ub0c8\ub2e4!"
+        background: "ep2/s13 b\uacb0\uacfc \uc790\ucde8\ubc29"
+        portrait: "S11/5"
+        illustration: "S13/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       resultF:
-      - speaker: 
-        dialogue: "\u2018\uC81C\uCD9C \uAE30\uD55C\uC774 \uC9C0\uB0AC\uC2B5\uB2C8\uB2E4.\u2019"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "1\uBD84\u2026 \uB531 1\uBD84 \uB2A6\uC5C8\uB294\uB370\u2026!"
+      - speaker: ""
+        dialogue: "\u2018\uc81c\ucd9c \uae30\ud55c\uc774 \uc9c0\ub0ac\uc2b5\ub2c8\ub2e4.\u2019"
+        background: "ep2/s13 f\uacb0\uacfc \ub178\ud2b8\ubd81 \ud654\uba74"
+        portrait: ""
+        illustration: "S13/4"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "1\ubd84\u2026 \ub531 1\ubd84 \ub2a6\uc5c8\ub294\ub370\u2026!"
+        background: "ep2/s13 f\uacb0\uacfc \uc790\ucde8\ubc29"
+        portrait: "S13/5"
+        illustration: "S13/4"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       failEndsGame: 1
       failEndingLines:
-      - speaker: 
-        dialogue: "\uC0AC\uD758 \uD6C4 / \uC8FC\uC778\uACF5\uC758 \uC790\uCDE8\uBC29"
-      - speaker: "\uD559\uC0AC\uAD00\uB9AC\uCC98 \uC9C1\uC6D0"
-        dialogue: "(\uC804\uD654) OO \uD559\uC0DD, \uC804\uACF5\uD544\uC218 \uACFC\uBAA9
-          \uC870\uBCC4\uACFC\uC81C \uBBF8\uC81C\uCD9C\uB85C F\uAC00 \uD655\uC815\uB410\uC2B5\uB2C8\uB2E4."
-      - speaker: "\uD559\uC0AC\uAD00\uB9AC\uCC98 \uC9C1\uC6D0"
-        dialogue: "\uC9C0\uB09C \uD559\uAE30 \uD559\uC0AC\uACBD\uACE0\uAE4C\uC9C0
-          \uB204\uC801\uB3FC\uC11C\u2026 \uC774\uBC88 \uD559\uAE30 \uC81C\uC801 \uB300\uC0C1\uC785\uB2C8\uB2E4."
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uC81C, \uC81C\uC801\uC774\uC694\u2026? \uC878\uC5C5\uC774 \uC544\uB2C8\uB77C\u2026
-          \uC81C\uC801\u2026?"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "(\uBA4D\uD558\uB2C8) \uC870\uBCC4\uACFC\uC81C \uD558\uB098 \uB54C\uBB38\uC5D0\u2026
-          4\uB144\uC774\u2026"
-      - speaker: 
-        dialogue: "ENDING 00 \u2013 \uC81C\uC801\uC740 \uB0B4 \uC6B4\uBA85..."
+      - speaker: ""
+        dialogue: "\uc0ac\ud758 \ud6c4 / \uc8fc\uc778\uacf5\uc758 \uc790\ucde8\ubc29"
+        background: "ep2/end000 \uc790\ucde8\ubc29"
+        portrait: ""
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\ud559\uc0ac\uad00\ub9ac\ucc98 \uc9c1\uc6d0"
+        dialogue: "(\uc804\ud654) OO \ud559\uc0dd, \uc804\uacf5\ud544\uc218 \uacfc\ubaa9 \uc870\ubcc4\uacfc\uc81c \ubbf8\uc81c\ucd9c\ub85c F\uac00 \ud655\uc815\ub410\uc2b5\ub2c8\ub2e4."
+        background: "ep2/end000 \uc790\ucde8\ubc29"
+        portrait: ""
+        illustration: "S05/3-1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\ud559\uc0ac\uad00\ub9ac\ucc98 \uc9c1\uc6d0"
+        dialogue: "\uc9c0\ub09c \ud559\uae30 \ud559\uc0ac\uacbd\uace0\uae4c\uc9c0 \ub204\uc801\ub3fc\uc11c\u2026 \uc774\ubc88 \ud559\uae30 \uc81c\uc801 \ub300\uc0c1\uc785\ub2c8\ub2e4."
+        background: "ep2/end000 \uc790\ucde8\ubc29"
+        portrait: ""
+        illustration: "S05/3-1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uc81c, \uc81c\uc801\uc774\uc694\u2026? \uc878\uc5c5\uc774 \uc544\ub2c8\ub77c\u2026 \uc81c\uc801\u2026?"
+        background: "ep2/end000 \uc790\ucde8\ubc29"
+        portrait: "S13/5"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "(\uba4d\ud558\ub2c8) \uc870\ubcc4\uacfc\uc81c \ud558\ub098 \ub54c\ubb38\uc5d0\u2026 4\ub144\uc774\u2026"
+        background: "ep2/end000 \uc790\ucde8\ubc29"
+        portrait: "S13/5"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: ""
+        dialogue: "ENDING 04 \u2013 \uc81c\uc801\uc740 \ub0b4 \uc6b4\uba85..."
+        background: "ep2/end000 \uc790\ucde8\ubc29"
+        portrait: ""
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       outroLines:
-      - speaker: "\uC9C0\uD6C8"
-        dialogue: "\uC57C, \uC870\uBCC4\uACFC\uC81C \uB05D\uB0AC\uB2E4\uBA70? \uACE0\uC0DD\uD588\uB2E4.
-          \uADFC\uB370 \uB108 \uAE30\uB9D0 \uBC94\uC704 \uC5B4\uB514\uAE4C\uC9C0
-          \uBD24\uC5B4?"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\u2026\uAE30\uB9D0? \uBC8C\uC368?"
-      - speaker: "\uC9C0\uD6C8"
-        dialogue: "\uBAA8\uB808\uC57C."
-      - speaker: 
-        dialogue: "EP.2 \uD074\uB9AC\uC5B4!"
-    - episodeName: "EP.3 \uAE30\uB9D0\uACE0\uC0AC"
+      - speaker: ""
+        dialogue: "\ud559\uad50 \uce74\ud398 \uc55e. \ucee4\ud53c\ub97c \ub4e4\uace0 \ub098\uc624\ub358 \ud559\uc0ac\uad00\ub9ac\ucc98 \uc9c1\uc6d0\uacfc \ub208\uc774 \ub9c8\uc8fc\uce5c\ub2e4."
+        background: "ep2/s14 \ud559\uad50 \uce74\ud398"
+        portrait: ""
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\ud559\uc0ac\uad00\ub9ac\ucc98 \uc9c1\uc6d0"
+        dialogue: "\uc5b4, OO \ud559\uc0dd? \uc694\uc998\uc740 \ucd9c\uc11d \uc798 \ud558\uace0 \uc788\uc5b4\uc694?"
+        background: "ep2/s14 \ud559\uad50 \uce74\ud398"
+        portrait: ""
+        illustration: ""
+        gradeEpisode: 0
+        gradeState: 1
+        choiceEpisode: -1
+        choiceIndex: -1
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\ub124! \u2026\uc544\ub9c8\ub3c4\uc694."
+        background: "ep2/s14 \ud559\uad50 \uce74\ud398"
+        portrait: "S09/3"
+        illustration: ""
+        gradeEpisode: 0
+        gradeState: 1
+        choiceEpisode: -1
+        choiceIndex: -1
+      - speaker: "\ud559\uc0ac\uad00\ub9ac\ucc98 \uc9c1\uc6d0"
+        dialogue: "\uccab \uc218\uc5c5\ubd80\ud130 \uc9c0\uac01\ud588\ub2e4\uba74\uc11c\uc694? \uc870\uc2ec\ud558\ub77c\uace0 \ud588\uc796\uc544\uc694."
+        background: "ep2/s14 \ud559\uad50 \uce74\ud398"
+        portrait: ""
+        illustration: ""
+        gradeEpisode: 0
+        gradeState: 2
+        choiceEpisode: -1
+        choiceIndex: -1
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\u2026\uadf8\uac78 \uc5b4\ub5bb\uac8c \uc544\uc138\uc694?"
+        background: "ep2/s14 \ud559\uad50 \uce74\ud398"
+        portrait: "S09/3"
+        illustration: ""
+        gradeEpisode: 0
+        gradeState: 2
+        choiceEpisode: -1
+        choiceIndex: -1
+      - speaker: "\ud559\uc0ac\uad00\ub9ac\ucc98 \uc9c1\uc6d0"
+        dialogue: "\ud559\uc0ac\uad00\ub9ac\ucc98\ub294 \ub2e4 \uc54c\uc544\uc694."
+        background: "ep2/s14 \ud559\uad50 \uce74\ud398"
+        portrait: ""
+        illustration: ""
+        gradeEpisode: 0
+        gradeState: 2
+        choiceEpisode: -1
+        choiceIndex: -1
+      - speaker: "\ud559\uc0ac\uad00\ub9ac\ucc98 \uc9c1\uc6d0"
+        dialogue: "\uc878\uc5c5 \uc694\uac74 \uaf2d \ucc59\uae30\uace0\uc694. \uc878\uc5c5\ud558\ub294 \ub0a0\uc5d4 \uc6c3\uc73c\uba74\uc11c \ubd2c\uc57c\uc8e0."
+        background: "ep2/s14 \ud559\uad50 \uce74\ud398"
+        portrait: ""
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc9c0\ud6c8"
+        dialogue: "\uc57c, \uc870\ubcc4\uacfc\uc81c \ub05d\ub0ac\ub2e4\uba70? \uace0\uc0dd\ud588\ub2e4. \uadfc\ub370 \ub108 \uae30\ub9d0 \ubc94\uc704 \uc5b4\ub514\uae4c\uc9c0 \ubd24\uc5b4?"
+        background: "ep2/s14 \ud559\uad50 \uce74\ud398"
+        portrait: "S14/1-2"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\u2026\uae30\ub9d0? \ubc8c\uc368?"
+        background: "ep2/s14 \ud559\uad50 \uce74\ud398"
+        portrait: "S14/2"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc9c0\ud6c8"
+        dialogue: "\ubaa8\ub808\uc57c."
+        background: "ep2/s14 \ud559\uad50 \uce74\ud398"
+        portrait: "S14/1-1"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: ""
+        dialogue: "EP.2 \ud074\ub9ac\uc5b4!"
+        background: "ep2/s14 \ud559\uad50 \uce74\ud398"
+        portrait: ""
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+    - episodeName: "EP.3 \uae30\ub9d0\uace0\uc0ac"
       introLines:
-      - speaker: 
-        dialogue: "\uAE30\uB9D0\uACE0\uC0AC D-1 / \uB3C4\uC11C\uAD00 \uC5F4\uB78C\uC2E4,
-          \uBC24 10\uC2DC"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "(\uCC45\uC7A5\uC744 \uB118\uAE30\uBA70) \uC544\uC9C1 \uBC94\uC704\uAC00
-          \uBC18\uC774\uB098 \uB0A8\uC558\uB294\uB370\u2026 \uC774\uAC70 \uB2E4 \uBCFC
-          \uC218 \uC788\uB098?"
-      - speaker: "\uC9C0\uD6C8"
-        dialogue: "\uB09C \uBA3C\uC800 \uAC04\uB2E4. \uBB34\uB9AC\uD558\uC9C0 \uB9C8\uB77C.
-          \uB0B4\uC77C \uC2DC\uD5D8 \uBCF4\uB2E4\uAC00 \uC878\uBA74 \uB05D\uC774\uC57C."
-      - speaker: 
-        dialogue: "\uC548\uB0B4\uBC29\uC1A1: \u201C\uC5F4\uB78C\uC2E4 \uC774\uC6A9
-          \uC2DC\uAC04\uC774 30\uBD84 \uB0A8\uC558\uC2B5\uB2C8\uB2E4.\u201D"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uB05D\uAE4C\uC9C0 \uB2E4 \uBCF4\uACE0 \uAC08 \uAC70\uB0D0, \uD575\uC2EC\uB9CC
-          \uBCF4\uACE0 \uCEE8\uB514\uC158\uC744 \uCC59\uAE38 \uAC70\uB0D0\u2026"
+      - speaker: ""
+        dialogue: "\uae30\ub9d0\uace0\uc0ac D-1 / \ub3c4\uc11c\uad00 \uc5f4\ub78c\uc2e4, \ubc24 10\uc2dc"
+        background: "ep3/s15 \ub3c4\uc11c\uad00 \uc5f4\ub78c\uc2e4"
+        portrait: ""
+        illustration: "S15/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: ""
+        dialogue: "\uc804\uacf5\ucc45 \uc704\uc5d0 \uc5ce\ub4dc\ub824 \uc788\ub358 \uc8fc\uc778\uacf5\uc774 \ud654\ub4e4\uc9dd \uae6c\ub2e4. \ubcfc\uc5d0 \ud615\uad11\ud39c \uc790\uad6d\uc774 \ucc0d\ud600 \uc788\ub2e4."
+        background: "ep3/s15 \ub3c4\uc11c\uad00 \uc5f4\ub78c\uc2e4"
+        portrait: ""
+        illustration: ""
+        choiceEpisode: 1
+        choiceIndex: 0
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uc870\ubcc4\uacfc\uc81c \ub54c \ubc24\uc0c8\uc6b4 \uac8c \uc544\uc9c1\ub3c4 \uc548 \ud480\ub838\ub098\u2026"
+        background: "ep3/s15 \ub3c4\uc11c\uad00 \uc5f4\ub78c\uc2e4"
+        portrait: "S17/2"
+        illustration: ""
+        choiceEpisode: 1
+        choiceIndex: 0
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: ""
+        dialogue: "\ub178\ud2b8 \ud544\uae30\ub294 \uc138 \uc904\uc5d0\uc11c \uba48\ucdb0 \uc788\ub2e4."
+        background: "ep3/s15 \ub3c4\uc11c\uad00 \uc5f4\ub78c\uc2e4"
+        portrait: ""
+        illustration: ""
+        choiceEpisode: 1
+        choiceIndex: 0
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\u2026\uc815\uc2e0 \ucc28\ub9ac\uc790. \uc2dc\uac04 \uc5c6\uc5b4."
+        background: "ep3/s15 \ub3c4\uc11c\uad00 \uc5f4\ub78c\uc2e4"
+        portrait: "S17/2"
+        illustration: ""
+        choiceEpisode: 1
+        choiceIndex: 0
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "(\ucc45\uc7a5\uc744 \ub118\uae30\uba70) \uc544\uc9c1 \ubc94\uc704\uac00 \ubc18\uc774\ub098 \ub0a8\uc558\ub294\ub370\u2026 \uc774\uac70 \ub2e4 \ubcfc \uc218 \uc788\ub098?"
+        background: "ep3/s15 \ub3c4\uc11c\uad00 \uc5f4\ub78c\uc2e4"
+        portrait: "S15/5"
+        illustration: "S15/2"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc9c0\ud6c8"
+        dialogue: "\ub09c \uba3c\uc800 \uac04\ub2e4. \ubb34\ub9ac\ud558\uc9c0 \ub9c8\ub77c. \ub0b4\uc77c \uc2dc\ud5d8 \ubcf4\ub2e4\uac00 \uc878\uba74 \ub05d\uc774\uc57c."
+        background: "ep3/s15 \ub3c4\uc11c\uad00 \uc5f4\ub78c\uc2e4"
+        portrait: "S15/3"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: ""
+        dialogue: "\uc548\ub0b4\ubc29\uc1a1: \u201c\uc5f4\ub78c\uc2e4 \uc774\uc6a9 \uc2dc\uac04\uc774 30\ubd84 \ub0a8\uc558\uc2b5\ub2c8\ub2e4.\u201d"
+        background: "ep3/s15 \ub3c4\uc11c\uad00 \uc5f4\ub78c\uc2e4"
+        portrait: ""
+        illustration: "S15/4"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\ub05d\uae4c\uc9c0 \ub2e4 \ubcf4\uace0 \uac08 \uac70\ub0d0, \ud575\uc2ec\ub9cc \ubcf4\uace0 \ucee8\ub514\uc158\uc744 \ucc59\uae38 \uac70\ub0d0\u2026"
+        background: "ep3/s16 \ub3c4\uc11c\uad00 \uc5f4\ub78c\uc2e4"
+        portrait: "S15/5"
+        illustration: "S15/2"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       choices:
-      - text: "A. \uBC24\uC0D8 \uACF5\uBD80\uD55C\uB2E4."
+      - text: "A. \ubc24\uc0d8 \uacf5\ubd80\ud55c\ub2e4."
         lines:
-        - speaker: "\uC8FC\uC778\uACF5"
-          dialogue: "\uC624\uB298 \uBC24\uC740 \uC548 \uC794\uB2E4. \uBC94\uC704
-            \uB05D\uAE4C\uC9C0 \uAC04\uB2E4!"
-        - speaker: "\uC8FC\uC778\uACF5"
-          dialogue: "\uBC94\uC704\uB294 \uB2E4 \uBD24\uB2E4\u2026 \uADFC\uB370 \uB208\uC774\u2026
-            \uC548 \uB5A0\uC838\u2026"
-      - text: "B. \uD53C\uACE4\uD558\uB2C8\uAE4C \uD575\uC2EC\uB9CC \uBCF4\uACE0
-          \uC794\uB2E4."
+        - speaker: "\uc8fc\uc778\uacf5"
+          dialogue: "\uc624\ub298 \ubc24\uc740 \uc548 \uc794\ub2e4. \ubc94\uc704 \ub05d\uae4c\uc9c0 \uac04\ub2e4!"
+          background: "ep3/s17 \uc790\ucde8\ubc29 \ubc24"
+          portrait: "S09/3"
+          illustration: "S17/1-1"
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
+        - speaker: "\uc8fc\uc778\uacf5"
+          dialogue: "\ubc94\uc704\ub294 \ub2e4 \ubd24\ub2e4\u2026 \uadfc\ub370 \ub208\uc774\u2026 \uc548 \ub5a0\uc838\u2026"
+          background: "ep3/s17 \uc790\ucde8\ubc29 \uc0c8\ubcbd"
+          portrait: "S17/2"
+          illustration: "S17/1-2"
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
+      - text: "B. \ud53c\uace4\ud558\ub2c8\uae4c \ud575\uc2ec\ub9cc \ubcf4\uace0 \uc794\ub2e4."
         lines:
-        - speaker: "\uC8FC\uC778\uACF5"
-          dialogue: "\uC678\uC6B4 \uAC83\uB9CC\uC774\uB77C\uB3C4 \uD655\uC2E4\uD558\uAC8C
-            \uD558\uC790. \uC624\uB298\uC740 \uC790\uC790."
-        - speaker: "\uC8FC\uC778\uACF5"
-          dialogue: "\uAC1C\uC6B4\uD558\uB2E4! \u2026\uADFC\uB370 \uB4B7\uBD80\uBD84\uC740
-            \uAC70\uC758 \uBABB \uBD24\uB294\uB370, \uAD1C\uCC2E\uACA0\uC9C0?"
+        - speaker: "\uc8fc\uc778\uacf5"
+          dialogue: "\uc678\uc6b4 \uac83\ub9cc\uc774\ub77c\ub3c4 \ud655\uc2e4\ud558\uac8c \ud558\uc790. \uc624\ub298\uc740 \uc790\uc790."
+          background: "ep3/s17 \uc790\ucde8\ubc29 \ubc24"
+          portrait: "S17/2"
+          illustration: "S17/3-2"
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
+        - speaker: "\uc8fc\uc778\uacf5"
+          dialogue: "\uac1c\uc6b4\ud558\ub2e4! \u2026\uadfc\ub370 \ub4b7\ubd80\ubd84\uc740 \uac70\uc758 \ubabb \ubd24\ub294\ub370, \uad1c\ucc2e\uaca0\uc9c0?"
+          background: "ep3/s17 \uc790\ucde8\ubc29 \uc544\uce68"
+          portrait: "S17/4"
+          illustration: ""
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
       afterChoiceLines:
-      - speaker: "\uAD50\uC218\uB2D8"
-        dialogue: "\uCC45\uC0C1 \uC704\uC5D0 \uD544\uAE30\uAD6C\uB9CC \uB0A8\uAE30\uAC8C.
-          \uC2DC\uD5D8 \uC2DC\uAC04\uC740 75\uBD84, \uC2DC\uC791\uD558\uC9C0."
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "(\uC18D\uB9C8\uC74C) \u2026\uCE68\uCC29\uD558\uC790. \uC544\uB294
-          \uAC83\uBD80\uD130 \uB9DE\uCDB0 \uB098\uAC00\uBA74 \uB3FC."
-      - speaker: 
-        dialogue: "\uAC1C\uB150\uACFC \uC815\uC758\uB97C \uC9DD\uC9C0\uC5B4 \uC2DC\uD5D8\uC744
-          \uD480\uC5B4\uB77C!"
+      - speaker: "\uad50\uc218\ub2d8"
+        dialogue: "\ucc45\uc0c1 \uc704\uc5d0 \ud544\uae30\uad6c\ub9cc \ub0a8\uae30\uac8c. \uc2dc\ud5d8 \uc2dc\uac04\uc740 75\ubd84, \uc2dc\uc791\ud558\uc9c0."
+        background: "ep3/s18 \uc2dc\ud5d8\uc7a5"
+        portrait: "S21/5-1"
+        illustration: "S18/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "(\uc18d\ub9c8\uc74c) \u2026\uce68\ucc29\ud558\uc790. \uc544\ub294 \uac83\ubd80\ud130 \ub9de\ucdb0 \ub098\uac00\uba74 \ub3fc."
+        background: "ep3/s18 \uc2dc\ud5d8\uc7a5"
+        portrait: "S18/2"
+        illustration: "S18/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: ""
+        dialogue: "\uae30\ub9d0\uace0\uc0ac \uc2dc\ud5d8, \uc554\uae30\ub825\uc744 \ubf51\ub0b4 \uce74\ub4dc \uc9dd\uc744 \ub9de\ucdb0\ub77c!"
+        background: "ep3/s20 \ud559\uad50 \ubcf5\ub3c4 \ud574\uc9c8\ub158"
+        portrait: ""
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       hasMinigame: 1
-      gradeName: "\uAE30\uB9D0\uACE0\uC0AC"
+      gradeName: "\uae30\ub9d0\uace0\uc0ac"
       resultIntroLines:
-      - speaker: 
-        dialogue: "\uACB0\uACFC \uD654\uBA74 \u2013 \uAE30\uB9D0\uACE0\uC0AC \uB4F1\uAE09:
-          {grade}"
+      - speaker: ""
+        dialogue: "\uacb0\uacfc \ud654\uba74 \u2013 \uae30\ub9d0\uace0\uc0ac \ub4f1\uae09: {grade}"
+        background: "ep3/s18 \uc2dc\ud5d8\uc7a5"
+        portrait: ""
+        illustration: "S19/1-1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       resultA:
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uB9C8\uC9C0\uB9C9 \uBB38\uC81C\uAE4C\uC9C0 \uB2E4 \uC4F0\uACE0\u2026
-          \uAC80\uD1A0\uAE4C\uC9C0 \uB05D!"
-      - speaker: "\uC9C0\uD6C8"
-        dialogue: "\uD45C\uC815 \uBCF4\uB2C8\uAE4C \uC2DC\uD5D8 \uC798 \uBD24\uB124?"
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\ub9c8\uc9c0\ub9c9 \ubb38\uc81c\uae4c\uc9c0 \ub2e4 \uc4f0\uace0\u2026 \uac80\ud1a0\uae4c\uc9c0 \ub05d!"
+        background: "ep3/s19 a\uacb0\uacfc \uc2dc\ud5d8\uc7a5"
+        portrait: "S07/3"
+        illustration: "S19/1-2"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc9c0\ud6c8"
+        dialogue: "\ud45c\uc815 \ubcf4\ub2c8\uae4c \uc2dc\ud5d8 \uc798 \ubd24\ub124?"
+        background: "ep3/s19 a\uacb0\uacfc \uc2dc\ud5d8\uc7a5 \uc55e \ubcf5\ub3c4"
+        portrait: "S19/2"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       resultB:
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uB2E4 \uC4F0\uAE34 \uD588\uB294\uB370\u2026 \uB450\uC138 \uBB38\uC81C\uB294
-          \uCC0D\uC5C8\uC5B4."
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\ub2e4 \uc4f0\uae34 \ud588\ub294\ub370\u2026 \ub450\uc138 \ubb38\uc81c\ub294 \ucc0d\uc5c8\uc5b4."
+        background: "ep3/s19 b\uacb0\uacfc \uc2dc\ud5d8\uc7a5"
+        portrait: "S19/3"
+        illustration: "S19/1-1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       resultF:
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uC544\u2026 \uB9C8\uC9C0\uB9C9 \uC7A5\uC744 \uBABB \uB118\uACBC\uC5B4\u2026"
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uc544\u2026 \ub9c8\uc9c0\ub9c9 \uc7a5\uc744 \ubabb \ub118\uacbc\uc5b4\u2026"
+        background: "ep3/s19 f\uacb0\uacfc \uc2dc\ud5d8\uc7a5"
+        portrait: "S19/3"
+        illustration: "S19/1-1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       failEndsGame: 0
       failEndingLines: []
       outroLines:
-      - speaker: 
-        dialogue: "\uB760\uB9C1- \uBA54\uC77C \uC54C\uB9BC \u2018[\uC878\uC5C5\uB17C\uBB38]
-          \uCD5C\uC885 \uC0C1\uB2F4 \uC77C\uC815 \uC548\uB0B4 \u2013 \uAE08\uC694\uC77C
-          \uC624\uD6C4 2\uC2DC, \uAD50\uC218 \uC5F0\uAD6C\uC2E4\u2019"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uB9C8\uC9C0\uB9C9\u2026 \uAD00\uBB38\uC774\uB2E4."
-      - speaker: 
-        dialogue: "EP.3 \uD074\uB9AC\uC5B4!"
-    - episodeName: "EP.4 \uC878\uC5C5\uC0C1\uB2F4/\uC878\uC5C5\uB17C\uBB38"
+      - speaker: ""
+        dialogue: "\uc2dc\ud5d8\uc774 \ub05d\ub09c \ub4a4, \uc778\ubb38\ub300 \uc790\ud310\uae30 \uc55e. \uc9c0\ud6c8\uc774 \uce94\ucee4\ud53c \ub450 \uac1c\ub97c \ubf51\uc544 \ud558\ub098\ub97c \uac74\ub128\ub2e4."
+        background: "ep3/s20 \ud559\uad50 \ubcf5\ub3c4 \ud574\uc9c8\ub158"
+        portrait: ""
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc9c0\ud6c8"
+        dialogue: "\uc57c\u2026 \ub098 \uc0ac\uc2e4 \uc774\ubc88 \ud559\uae30 \uc9c4\uc9dc \uc704\ud5d8\ud574. \uc774\uac70 \ub9dd\ud558\uba74 \ud55c \ud559\uae30 \ubc00\ub824."
+        background: "ep3/s20 \ud559\uad50 \ubcf5\ub3c4 \ud574\uc9c8\ub158"
+        portrait: "S14/1-1"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\u2026\ub108\ub3c4?"
+        background: "ep3/s20 \ud559\uad50 \ubcf5\ub3c4 \ud574\uc9c8\ub158"
+        portrait: "S09/3"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\ub108 \uc870\ubcc4\uacfc\uc81c \ub54c \ub098 \ub3c4\uc640\uc904 \uc2dc\uac04\uc5d0 \ub124 \uacf5\ubd80\ub97c \ud588\uc5b4\uc57c\uc9c0."
+        background: "ep3/s20 \ud559\uad50 \ubcf5\ub3c4 \ud574\uc9c8\ub158"
+        portrait: "S09/3"
+        illustration: ""
+        choiceEpisode: 0
+        choiceIndex: 1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc9c0\ud6c8"
+        dialogue: "\uadf8\ub7ec\uac8c \ub9d0\uc774\ub2e4."
+        background: "ep3/s20 \ud559\uad50 \ubcf5\ub3c4 \ud574\uc9c8\ub158"
+        portrait: "S14/1-1"
+        illustration: ""
+        choiceEpisode: 0
+        choiceIndex: 1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc9c0\ud6c8"
+        dialogue: "\uac19\uc774 \uc878\uc5c5\ud558\uc790. \ud63c\uc790 \ub0a8\uc73c\uba74 \ucabd\ud314\ub9ac\uc796\uc544."
+        background: "ep3/s20 \ud559\uad50 \ubcf5\ub3c4 \ud574\uc9c8\ub158"
+        portrait: "S14/1-1"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: ""
+        dialogue: "\ub760\ub9c1- \uba54\uc77c \uc54c\ub9bc \u2018[\uc878\uc5c5\ub17c\ubb38] \ucd5c\uc885 \uc0c1\ub2f4 \uc77c\uc815 \uc548\ub0b4 \u2013 \uae08\uc694\uc77c \uc624\ud6c4 2\uc2dc, \uad50\uc218 \uc5f0\uad6c\uc2e4\u2019"
+        background: "ep3/s20 \ud578\ub4dc\ud3f0 \ud654\uba74"
+        portrait: ""
+        illustration: "S20/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\ub9c8\uc9c0\ub9c9\u2026 \uad00\ubb38\uc774\ub2e4."
+        background: "ep3/s20 \ud559\uad50 \ubcf5\ub3c4 \ud574\uc9c8\ub158"
+        portrait: "S20/2"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: ""
+        dialogue: "EP.3 \ud074\ub9ac\uc5b4!"
+        background: "ep3/s20 \ud559\uad50 \ubcf5\ub3c4 \ud574\uc9c8\ub158"
+        portrait: ""
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+    - episodeName: "EP.4 \uc878\uc5c5\uc0c1\ub2f4/\uc878\uc5c5\ub17c\ubb38"
       introLines:
-      - speaker: 
-        dialogue: "\uAE08\uC694\uC77C \uC624\uD6C4 2\uC2DC / \uAD50\uC218 \uC5F0\uAD6C\uC2E4"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uAD50\uC218\uB2D8, OO\uC785\uB2C8\uB2E4. \uC878\uC5C5\uB17C\uBB38
-          \uC0C1\uB2F4 \uBC1B\uC73C\uB7EC \uC654\uC2B5\uB2C8\uB2E4."
-      - speaker: "\uAD50\uC218\uB2D8"
-        dialogue: "(\uB17C\uBB38\uC744 \uB118\uAE30\uBA70) \uC74C\u2026 \uC8FC\uC81C\uB294
-          \uC88B\uB124. \uADF8\uB7F0\uB370 3\uC7A5 \uBD84\uC11D\uC758 \uADFC\uAC70\uAC00
-          \uC57D\uD574. \uC120\uD589\uC5F0\uAD6C \uBE44\uAD50\uB3C4 \uBE60\uC838
-          \uC788\uACE0."
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uC544\u2026 \uB124\u2026"
-      - speaker: "\uAD50\uC218\uB2D8"
-        dialogue: "\uB2E4\uC74C \uC8FC \uCD5C\uC885 \uC2EC\uC0AC \uC804\uAE4C\uC9C0
-          \uBCF4\uC644\uD574 \uC624\uAC8C. \uC774\uBC88\uC774 \uB9C8\uC9C0\uB9C9
-          \uAE30\uD68C\uC77C\uC138."
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uC77C\uC8FC\uC77C \uC548\uC5D0 \uC774\uAC78 \uB2E4 \uACE0\uCE60
-          \uC218 \uC788\uC744\uAE4C\u2026"
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uD63C\uC790 \uD53C\uB4DC\uBC31\uC744 \uBD84\uC11D\uD574\uC11C
-          \uACE0\uCCD0\uBCFC\uAE4C, \uC544\uB2C8\uBA74 \uAD50\uC218\uB2D8\uAED8 \uD55C
-          \uBC88 \uB354 \uC5EC\uCB64\uBCFC\uAE4C?"
+      - speaker: ""
+        dialogue: "\uae08\uc694\uc77c \uc624\ud6c4 2\uc2dc / \uad50\uc218 \uc5f0\uad6c\uc2e4"
+        background: "ep4/s21 \uad50\uc218 \uc5f0\uad6c\uc2e4 \uc55e \ubcf5\ub3c4(\ub178\ud06c \uc7a5\uba74)"
+        portrait: ""
+        illustration: "S21/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uad50\uc218\ub2d8, OO\uc785\ub2c8\ub2e4. \uc878\uc5c5\ub17c\ubb38 \uc0c1\ub2f4 \ubc1b\uc73c\ub7ec \uc654\uc2b5\ub2c8\ub2e4."
+        background: "ep4/s21 \uad50\uc218 \uc5f0\uad6c\uc2e4"
+        portrait: "S21/4"
+        illustration: "S21/2"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uad50\uc218\ub2d8"
+        dialogue: "(\uc11c\ub958\uc5d0\uc11c \ub208\uc744 \ub4e4\uba70) \uc544, \uc790\ub124. 1\uad50\uc2dc\uc5d0 \uc9c0\uac01\ud55c\ub2e4\uace0 \ubbf8\ub9ac \uc804\ud654\ud588\ub358 \uadf8 \ud559\uc0dd\uc774\uad70."
+        background: "ep4/s21 \uad50\uc218 \uc5f0\uad6c\uc2e4"
+        portrait: "S21/5-1"
+        illustration: ""
+        choiceEpisode: 0
+        choiceIndex: 2
+        gradeEpisode: 0
+        gradeState: 1
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uadf8, \uadf8\uac78 \uae30\uc5b5\ud558\uc138\uc694\u2026?"
+        background: "ep4/s21 \uad50\uc218 \uc5f0\uad6c\uc2e4"
+        portrait: "S09/3"
+        illustration: ""
+        choiceEpisode: 0
+        choiceIndex: 2
+        gradeEpisode: 0
+        gradeState: 1
+      - speaker: "\uad50\uc218\ub2d8"
+        dialogue: "\uadf8\ub7f0 \ud559\uc0dd\uc740 \ub4dc\ubb3c\uac70\ub4e0. \uc549\uac8c."
+        background: "ep4/s21 \uad50\uc218 \uc5f0\uad6c\uc2e4"
+        portrait: "S21/5-1"
+        illustration: ""
+        choiceEpisode: 0
+        choiceIndex: 2
+        gradeEpisode: 0
+        gradeState: 1
+      - speaker: "\uad50\uc218\ub2d8"
+        dialogue: "(\uc11c\ub958\uc5d0\uc11c \ub208\uc744 \ub4e4\uba70) \u20261\uad50\uc2dc\uc5d0 \uc9c0\uac01\ud55c\ub2e4\uace0 \uc804\ud654\ud574 \ub193\uace0, \uacb0\uad6d \ub2a6\uc5c8\ub358 \uadf8 \ud559\uc0dd\uc774\uad70."
+        background: "ep4/s21 \uad50\uc218 \uc5f0\uad6c\uc2e4"
+        portrait: "S21/5-1"
+        illustration: ""
+        choiceEpisode: 0
+        choiceIndex: 2
+        gradeEpisode: 0
+        gradeState: 2
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uadf8, \uadf8\uac74\u2026 \uc8c4\uc1a1\ud569\ub2c8\ub2e4\u2026"
+        background: "ep4/s21 \uad50\uc218 \uc5f0\uad6c\uc2e4"
+        portrait: "S09/3"
+        illustration: ""
+        choiceEpisode: 0
+        choiceIndex: 2
+        gradeEpisode: 0
+        gradeState: 2
+      - speaker: "\uad50\uc218\ub2d8"
+        dialogue: "\uadf8\ub798\ub3c4 \uc5f0\ub77d\uc740 \ud588\uc73c\ub2c8\uae4c. \uc624\ub298\uc740 \uc81c\uc2dc\uac04\uc5d0 \uc654\uad70. \uc549\uac8c."
+        background: "ep4/s21 \uad50\uc218 \uc5f0\uad6c\uc2e4"
+        portrait: "S21/5-1"
+        illustration: ""
+        choiceEpisode: 0
+        choiceIndex: 2
+        gradeEpisode: 0
+        gradeState: 2
+      - speaker: "\uad50\uc218\ub2d8"
+        dialogue: "(\ub17c\ubb38\uc744 \ub118\uae30\uba70) \uc74c\u2026 \uc8fc\uc81c\ub294 \uc88b\ub124. \uadf8\ub7f0\ub370 3\uc7a5 \ubd84\uc11d\uc758 \uadfc\uac70\uac00 \uc57d\ud574. \uc120\ud589\uc5f0\uad6c \ube44\uad50\ub3c4 \ube60\uc838 \uc788\uace0."
+        background: "ep4/s21 \ube68\uac04 \ud39c \ud074\ub85c\uc988\uc5c5 \uc5f0\uad6c\uc2e4"
+        portrait: "S21/5-1"
+        illustration: "S21/3"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uc544\u2026 \ub124\u2026"
+        background: "ep4/s21 \uad50\uc218 \uc5f0\uad6c\uc2e4"
+        portrait: "S21/4"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uad50\uc218\ub2d8"
+        dialogue: "\ub2e4\uc74c \uc8fc \ucd5c\uc885 \uc2ec\uc0ac \uc804\uae4c\uc9c0 \ubcf4\uc644\ud574 \uc624\uac8c. \uc774\ubc88\uc774 \ub9c8\uc9c0\ub9c9 \uae30\ud68c\uc77c\uc138."
+        background: "ep4/s21 \uad50\uc218 \uc5f0\uad6c\uc2e4"
+        portrait: "S21/5-2"
+        illustration: "S21/3"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uc77c\uc8fc\uc77c \uc548\uc5d0 \uc774\uac78 \ub2e4 \uace0\uce60 \uc218 \uc788\uc744\uae4c\u2026"
+        background: "ep4/s22 \uc5f0\uad6c\uc2e4 \uc55e \ubcf5\ub3c4"
+        portrait: "S22/1"
+        illustration: "S21/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\ud63c\uc790 \ud53c\ub4dc\ubc31\uc744 \ubd84\uc11d\ud574\uc11c \uace0\uccd0\ubcfc\uae4c, \uc544\ub2c8\uba74 \uad50\uc218\ub2d8\uaed8 \ud55c \ubc88 \ub354 \uc5ec\ucb64\ubcfc\uae4c?"
+        background: "ep4/s22 \uc5f0\uad6c\uc2e4 \uc55e \ubcf5\ub3c4"
+        portrait: "S22/2"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       choices:
-      - text: "A. \uD53C\uB4DC\uBC31\uC744 \uC9C1\uC811 \uBD84\uC11D\uD574 \uC218\uC815\uD55C\uB2E4."
+      - text: "A. \ud53c\ub4dc\ubc31\uc744 \uc9c1\uc811 \ubd84\uc11d\ud574 \uc218\uc815\ud55c\ub2e4."
         lines:
-        - speaker: "\uC8FC\uC778\uACF5"
-          dialogue: "\u2018\uADFC\uAC70\uAC00 \uC57D\uD558\uB2E4\u2019\uB294 \uAC74\u2026
-            \uB370\uC774\uD130\uAC00 \uBD80\uC871\uD558\uB2E4\uB294 \uB73B\uC774\uACA0\uC9C0?
-            \uC77C\uB2E8 \uB0B4\uAC00 \uD574\uBCF4\uC790."
-      - text: "B. \uAD50\uC218\uB2D8\uC5D0\uAC8C \uCD94\uAC00 \uC0C1\uB2F4\uC744
-          \uC694\uCCAD\uD55C\uB2E4."
+        - speaker: "\uc8fc\uc778\uacf5"
+          dialogue: "\u2018\uadfc\uac70\uac00 \uc57d\ud558\ub2e4\u2019\ub294 \uac74\u2026 \ub370\uc774\ud130\uac00 \ubd80\uc871\ud558\ub2e4\ub294 \ub73b\uc774\uaca0\uc9c0? \uc77c\ub2e8 \ub0b4\uac00 \ud574\ubcf4\uc790."
+          background: "ep4/s23 a\uacb0\uacfc \ud3ec\uc2a4\ud2b8\uc787 \uc790\ucde8\ubc29"
+          portrait: "S22/2"
+          illustration: "S23/1"
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
+      - text: "B. \uad50\uc218\ub2d8\uc5d0\uac8c \ucd94\uac00 \uc0c1\ub2f4\uc744 \uc694\uccad\ud55c\ub2e4."
         lines:
-        - speaker: "\uC8FC\uC778\uACF5"
-          dialogue: "\uAD50\uC218\uB2D8, \uD53C\uB4DC\uBC31 \uC8FC\uC2E0 3\uC7A5
-            \uAD00\uB828\uD574\uC11C 10\uBD84\uB9CC \uB354 \uC5EC\uCB64\uBD10\uB3C4
-            \uB420\uAE4C\uC694?"
-        - speaker: "\uAD50\uC218\uB2D8"
-          dialogue: "\uBB3C\uB860\uC774\uC9C0. \uC774\uB807\uAC8C \uB2E4\uC2DC \uCC3E\uC544\uC624\uB294
-            \uD559\uC0DD\uC774 \uC624\uD788\uB824 \uBC18\uAC11\uB124. \uC774 \uB17C\uBB38
-            \uB450 \uD3B8\uC744 \uCC38\uACE0\uD574 \uBCF4\uAC8C."
+        - speaker: "\uc8fc\uc778\uacf5"
+          dialogue: "\uad50\uc218\ub2d8, \ud53c\ub4dc\ubc31 \uc8fc\uc2e0 3\uc7a5 \uad00\ub828\ud574\uc11c 10\ubd84\ub9cc \ub354 \uc5ec\ucb64\ubd10\ub3c4 \ub420\uae4c\uc694?"
+          background: "ep4/s23 b\uacb0\uacfc \uc5f0\uad6c\uc2e4"
+          portrait: "S21/4"
+          illustration: "S23/2"
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
+        - speaker: "\uad50\uc218\ub2d8"
+          dialogue: "\ubb3c\ub860\uc774\uc9c0. \uc774\ub807\uac8c \ub2e4\uc2dc \ucc3e\uc544\uc624\ub294 \ud559\uc0dd\uc774 \uc624\ud788\ub824 \ubc18\uac11\ub124. \uc774 \ub17c\ubb38 \ub450 \ud3b8\uc744 \ucc38\uace0\ud574 \ubcf4\uac8c."
+          background: "ep4/s23 b\uacb0\uacfc \uc5f0\uad6c\uc2e4"
+          portrait: "S23/3"
+          illustration: "S21/2"
+          choiceEpisode: -1
+          choiceIndex: -1
+          gradeEpisode: -1
+          gradeState: 0
       afterChoiceLines:
-      - speaker: 
-        dialogue: "\uC77C\uC8FC\uC77C \uD6C4 / \uC878\uC5C5\uB17C\uBB38 \uCD5C\uC885
-          \uC2EC\uC0AC\uC7A5"
-      - speaker: "\uAD50\uC218\uB2D8"
-        dialogue: "\uADF8\uB7FC \uBC1C\uD45C \uC2DC\uC791\uD558\uC9C0. \uC9C8\uBB38\uC740
-          \uBC1C\uD45C \uD6C4\uC5D0 \uBC1B\uACA0\uB124."
-      - speaker: 
-        dialogue: "\uC3DF\uC544\uC9C0\uB294 \uC9C8\uBB38\uC744 \uD53C\uD558\uBA70
-          \uB05D\uAE4C\uC9C0 \uBC84\uD168\uB77C!"
+      - speaker: ""
+        dialogue: "\uc77c\uc8fc\uc77c \ud6c4 / \uc878\uc5c5\ub17c\ubb38 \ucd5c\uc885 \uc2ec\uc0ac\uc7a5"
+        background: "ep4/s24 \uc2ec\uc0ac\uc7a5 \uc138\ubbf8\ub098\uc2e4"
+        portrait: ""
+        illustration: "S24/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uad50\uc218\ub2d8"
+        dialogue: "\uadf8\ub7fc \ubc1c\ud45c \uc2dc\uc791\ud558\uc9c0. \uc9c8\ubb38\uc740 \ubc1c\ud45c \ud6c4\uc5d0 \ubc1b\uaca0\ub124."
+        background: "ep4/s24 \uc2ec\uc0ac\uc7a5 \uc138\ubbf8\ub098\uc2e4"
+        portrait: "S23/3"
+        illustration: "S24/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: ""
+        dialogue: "\uc3df\uc544\uc9c0\ub294 \uc9c8\ubb38\uc744 \ud53c\ud558\uba70 \ub05d\uae4c\uc9c0 \ubc84\ud168\ub77c!"
+        background: "ep4/s24 \uc2ec\uc0ac\uc7a5 \uc138\ubbf8\ub098\uc2e4"
+        portrait: ""
+        illustration: "S24/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       hasMinigame: 1
-      gradeName: "\uC878\uC5C5\uB17C\uBB38"
+      gradeName: "\uc878\uc5c5\ub17c\ubb38"
       resultIntroLines:
-      - speaker: 
-        dialogue: "\uACB0\uACFC \uD654\uBA74 \u2013 \uC878\uC5C5\uB17C\uBB38 \uB4F1\uAE09:
-          {grade}"
+      - speaker: ""
+        dialogue: "\uacb0\uacfc \ud654\uba74 \u2013 \uc878\uc5c5\ub17c\ubb38 \ub4f1\uae09: {grade}"
+        background: "ep4/s24 \uc2ec\uc0ac\uc7a5 \uc138\ubbf8\ub098\uc2e4"
+        portrait: ""
+        illustration: "S24/1"
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       resultA:
-      - speaker: "\uAD50\uC218\uB2D8"
-        dialogue: "\uC9C8\uBB38\uC5D0 \uB9C9\uD798\uC774 \uC5C6\uAD70. \uC9C0\uB09C\uBC88\uACFC\uB294
-          \uC644\uC804\uD788 \uB2E4\uB978 \uB17C\uBB38\uC774\uC57C."
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uAC00, \uAC10\uC0AC\uD569\uB2C8\uB2E4!!"
+      - speaker: "\uad50\uc218\ub2d8"
+        dialogue: "\uc9c8\ubb38\uc5d0 \ub9c9\ud798\uc774 \uc5c6\uad70. \uc9c0\ub09c\ubc88\uacfc\ub294 \uc644\uc804\ud788 \ub2e4\ub978 \ub17c\ubb38\uc774\uc57c."
+        background: "ep4/s25 a\uacb0\uacfc \uc2ec\uc0ac\uc7a5 \uc138\ubbf8\ub098\uc2e4"
+        portrait: "S23/3"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\uac00, \uac10\uc0ac\ud569\ub2c8\ub2e4!!"
+        background: "ep4/s25 a\uacb0\uacfc \uc2ec\uc0ac\uc7a5 \uc138\ubbf8\ub098\uc2e4"
+        portrait: "S07/3"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       resultB:
-      - speaker: "\uAD50\uC218\uB2D8"
-        dialogue: "\uBA87 \uAD70\uB370 \uC544\uC27D\uC9C0\uB9CC\u2026 \uD1B5\uACFC\uB85C
-          \uD558\uC9C0. \uC218\uACE0\uD588\uB124."
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "(\uC18D\uB9C8\uC74C) \uD734\u2026 \uC0B4\uC558\uB2E4."
+      - speaker: "\uad50\uc218\ub2d8"
+        dialogue: "\uba87 \uad70\ub370 \uc544\uc27d\uc9c0\ub9cc\u2026 \ud1b5\uacfc\ub85c \ud558\uc9c0. \uc218\uace0\ud588\ub124."
+        background: "ep4/s25 b\uacb0\uacfc \uc2ec\uc0ac\uc7a5 \uc138\ubbf8\ub098\uc2e4"
+        portrait: "S23/3"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "(\uc18d\ub9c8\uc74c) \ud734\u2026 \uc0b4\uc558\ub2e4."
+        background: "ep4/s25 b\uacb0\uacfc \uc2ec\uc0ac\uc7a5 \uc138\ubbf8\ub098\uc2e4"
+        portrait: "S08/2"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       resultF:
-      - speaker: "\uAD50\uC218\uB2D8"
-        dialogue: "\u2026\uC544\uC9C1 \uBCF4\uC644\uD560 \uBD80\uBD84\uC774 \uB9CE\uAD70.
-          \uC774\uB300\uB85C\uB294 \uD1B5\uACFC\uAC00 \uC5B4\uB835\uACA0\uB124."
-      - speaker: "\uC8FC\uC778\uACF5"
+      - speaker: "\uad50\uc218\ub2d8"
+        dialogue: "\u2026\uc544\uc9c1 \ubcf4\uc644\ud560 \ubd80\ubd84\uc774 \ub9ce\uad70. \uc774\ub300\ub85c\ub294 \ud1b5\uacfc\uac00 \uc5b4\ub835\uaca0\ub124."
+        background: "ep4/s25 f\uacb0\uacfc \uc2ec\uc0ac\uc7a5 \uc138\ubbf8\ub098\uc2e4"
+        portrait: "S21/5-2"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
+      - speaker: "\uc8fc\uc778\uacf5"
         dialogue: "\u2026\u2026"
+        background: "ep4/s25 f\uacb0\uacfc \uc2ec\uc0ac\uc7a5 \uc138\ubbf8\ub098\uc2e4"
+        portrait: "S19/3"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
       failEndsGame: 0
       failEndingLines: []
       outroLines:
-      - speaker: "\uC8FC\uC778\uACF5"
-        dialogue: "\uCD9C\uC11D, \uD300\uD50C, \uC2DC\uD5D8, \uB17C\uBB38\u2026 \uD560
-          \uC218 \uC788\uB294 \uAC74 \uB2E4 \uD588\uC5B4. \uC774\uC81C \uACB0\uACFC\uB9CC
-          \uB0A8\uC558\uB2E4."
+      - speaker: "\uc8fc\uc778\uacf5"
+        dialogue: "\ucd9c\uc11d, \ud300\ud50c, \uc2dc\ud5d8, \ub17c\ubb38\u2026 \ud560 \uc218 \uc788\ub294 \uac74 \ub2e4 \ud588\uc5b4. \uc774\uc81c \uacb0\uacfc\ub9cc \ub0a8\uc558\ub2e4."
+        background: "ep4/s26 \ud559\uc0ac\uad00\ub9ac\ucc98 \ubcf5\ub3c4"
+        portrait: "S20/2"
+        illustration: ""
+        choiceEpisode: -1
+        choiceIndex: -1
+        gradeEpisode: -1
+        gradeState: 0
     finalIntroLines:
-    - speaker: "\uD559\uC0AC\uAD00\uB9AC\uCC98 \uC9C1\uC6D0"
-      dialogue: "OO \uD559\uC0DD, \uCD5C\uC885 \uC131\uC801 \uD655\uC778\uB410\uC2B5\uB2C8\uB2E4."
-    - speaker: 
-      dialogue: "\uCD5C\uC885 \uC131\uC801\uD45C \u2013 {report}"
+    - speaker: "\ud559\uc0ac\uad00\ub9ac\ucc98 \uc9c1\uc6d0"
+      dialogue: "OO \ud559\uc0dd, \ucd5c\uc885 \uc131\uc801 \ud655\uc778\ub410\uc2b5\ub2c8\ub2e4."
+      background: "ep4/s27 \ud559\uc0ac\uad00\ub9ac\ucc98 \ub0b4\ubd80"
+      portrait: ""
+      illustration: "S21/2"
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: ""
+      dialogue: "\ucd5c\uc885 \uc131\uc801\ud45c \u2013 {report}"
+      background: "ep4/s27 \ud559\uc0ac\uad00\ub9ac\ucc98 \ub0b4\ubd80"
+      portrait: ""
+      illustration: "S21/2"
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
     endingGraduate:
-    - speaker: "\uD559\uC0AC\uAD00\uB9AC\uCC98 \uC9C1\uC6D0"
-      dialogue: "\uCD95\uD558\uD569\uB2C8\uB2E4. \uC878\uC5C5 \uC694\uAC74 \uBAA8\uB450
-        \uCDA9\uC871\uC785\uB2C8\uB2E4."
-    - speaker: "\uC8FC\uC778\uACF5"
-      dialogue: "\u2026\uC9C4\uC9DC\uC694? \uC9C4\uC9DC\uB85C\uC694?!"
-    - speaker: "\uC8FC\uC778\uACF5"
-      dialogue: "\uBB34\uC0AC\uD788\u2026 \uC878\uC5C5\uD588\uB2E4!!!"
-    - speaker: 
-      dialogue: "ENDING 01 \u2013 \uBB34\uC0AC\uD788 \uC878\uC5C5"
+    - speaker: "\ud559\uc0ac\uad00\ub9ac\ucc98 \uc9c1\uc6d0"
+      dialogue: "\ucd95\ud558\ud569\ub2c8\ub2e4. \uc878\uc5c5 \uc694\uac74 \ubaa8\ub450 \ucda9\uc871\uc785\ub2c8\ub2e4."
+      background: "ep4/s28 end01 \ud559\uc0ac\uad00\ub9ac\ucc98 \ub0b4\ubd80"
+      portrait: ""
+      illustration: "S21/2"
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: "\uc8fc\uc778\uacf5"
+      dialogue: "\u2026\uc9c4\uc9dc\uc694? \uc9c4\uc9dc\ub85c\uc694?!"
+      background: "ep4/s28 end01 \ud559\uc0ac\uad00\ub9ac\ucc98 \ub0b4\ubd80"
+      portrait: "S04/3"
+      illustration: ""
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: ""
+      dialogue: "\uc878\uc5c5\uc2dd \ub0a0. \ud559\uc0ac\ubaa8\ub97c \uc090\ub531\ud558\uac8c \uc4f4 \uc9c0\ud6c8\uc774 \ub2e4\uac00\uc628\ub2e4."
+      background: "ep4/s28 end01 \uc878\uc5c5\uc2dd\uc7a5"
+      portrait: ""
+      illustration: ""
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: "\uc9c0\ud6c8"
+      dialogue: "\uac19\uc774 \uc878\uc5c5\ud558\uc790\uba70. \uc9c4\uc9dc \ud588\ub124."
+      background: "ep4/s28 end01 \uc878\uc5c5\uc2dd\uc7a5"
+      portrait: "S14/1-1"
+      illustration: ""
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: "\uc8fc\uc778\uacf5"
+      dialogue: "\ub124\uac00 \ud55c \ub9d0\uc774\uc796\uc544."
+      background: "ep4/s28 end01 \uc878\uc5c5\uc2dd\uc7a5"
+      portrait: "S09/3"
+      illustration: ""
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: "\uc8fc\uc778\uacf5"
+      dialogue: "\ubb34\uc0ac\ud788\u2026 \uc878\uc5c5\ud588\ub2e4!!!"
+      background: "ep4/s28 end01 \uc878\uc5c5\uc2dd\uc7a5"
+      portrait: "S07/3"
+      illustration: ""
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: ""
+      dialogue: "ENDING 01 \u2013 \ubb34\uc0ac\ud788 \uc878\uc5c5"
+      background: "ep4/s28 end01 \uc878\uc5c5\uc2dd\uc7a5"
+      portrait: ""
+      illustration: ""
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
     endingRepeat:
-    - speaker: "\uD559\uC0AC\uAD00\uB9AC\uCC98 \uC9C1\uC6D0"
-      dialogue: "\u2026\uC544\uC27D\uC9C0\uB9CC \uC878\uC5C5 \uAE30\uC900\uC5D0 \uBBF8\uB2EC\uC785\uB2C8\uB2E4.
-        \uB2E4\uC74C \uD559\uAE30\uC5D0 \uCD94\uAC00 \uB4F1\uB85D\uD558\uC154\uC57C
-        \uD574\uC694."
-    - speaker: "\uC8FC\uC778\uACF5"
-      dialogue: "\uD55C \uD559\uAE30\uB9CC\u2026 \uB354\u2026"
-    - speaker: "\uC8FC\uC778\uACF5"
-      dialogue: "(\uC8FC\uBA39\uC744 \uBD88\uB048 \uC950\uBA70) \u2026\uB2E4\uC74C
-        \uD559\uAE30\uC5D4, \uC9C4\uC9DC\uB85C \uBB34\uC0AC\uD788 \uC878\uC5C5\uD55C\uB2E4!!!"
-    - speaker: 
-      dialogue: "ENDING 02 \u2013 \uD55C \uD559\uAE30\uB9CC \uB354..."
+    - speaker: "\ud559\uc0ac\uad00\ub9ac\ucc98 \uc9c1\uc6d0"
+      dialogue: "\u2026\uc544\uc27d\uc9c0\ub9cc \uc878\uc5c5 \uae30\uc900\uc5d0 \ubbf8\ub2ec\uc785\ub2c8\ub2e4. \ub2e4\uc74c \ud559\uae30\uc5d0 \ucd94\uac00 \ub4f1\ub85d\ud558\uc154\uc57c \ud574\uc694."
+      background: "ep4/s29 end02 \ud559\uc0ac\uad00\ub9ac\ucc98 \ub0b4\ubd80"
+      portrait: ""
+      illustration: "S21/2"
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: "\uc8fc\uc778\uacf5"
+      dialogue: "\ud55c \ud559\uae30\ub9cc\u2026 \ub354\u2026"
+      background: "ep4/s29 end02 \ud559\uc0ac\uad00\ub9ac\ucc98 \ubcf5\ub3c4"
+      portrait: "S19/3"
+      illustration: ""
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: "\uc9c0\ud6c8"
+      dialogue: "\u2026\uc57c. \ub098\ub3c4 \ud55c \ud559\uae30 \ub354 \ub0a8\uc558\uc5b4."
+      background: "ep4/s29 end02 \ud559\uc0ac\uad00\ub9ac\ucc98 \ubcf5\ub3c4"
+      portrait: "S14/1-1"
+      illustration: ""
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: "\uc9c0\ud6c8"
+      dialogue: "\uac19\uc774 \uc878\uc5c5\ud558\uc790\uace0 \ud588\uc796\uc544. \ub2e4\uc74c \ud559\uae30\uc5d0 \uac19\uc774 \ub4e3\uc790."
+      background: "ep4/s29 end02 \ud559\uc0ac\uad00\ub9ac\ucc98 \ubcf5\ub3c4"
+      portrait: "S14/1-1"
+      illustration: ""
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: "\uc8fc\uc778\uacf5"
+      dialogue: "(\uc8fc\uba39\uc744 \ubd88\ub048 \uc950\uba70) \u2026\ub2e4\uc74c \ud559\uae30\uc5d4, \uc9c4\uc9dc\ub85c \ubb34\uc0ac\ud788 \uc878\uc5c5\ud55c\ub2e4!!!"
+      background: "ep4/s29 end02 \ud559\uc0ac\uad00\ub9ac\ucc98 \ubcf5\ub3c4"
+      portrait: "S09/3"
+      illustration: ""
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: ""
+      dialogue: "ENDING 02 \u2013 \ud55c \ud559\uae30\ub9cc \ub354..."
+      background: "ep4/s29 end02 \ud559\uc0ac\uad00\ub9ac\ucc98 \ubcf5\ub3c4"
+      portrait: ""
+      illustration: ""
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
     endingExcellent:
-    - speaker: "\uD559\uC0AC\uAD00\uB9AC\uCC98 \uC9C1\uC6D0"
-      dialogue: "\uCD95\uD558\uD569\uB2C8\uB2E4. \uC131\uC801\uC774 \uC544\uC8FC
-        \uC6B0\uC218\uD558\uB124\uC694. \uC878\uC5C5\uC785\uB2C8\uB2E4."
-    - speaker: "\uAD50\uC218\uB2D8"
-      dialogue: "\uC798 \uBC84\uD17C\uB124, OO. \uD639\uC2DC \uB300\uD559\uC6D0 \uC0DD\uAC01
-        \uC788\uC73C\uBA74 \uC5F0\uB77D\uD558\uAC8C. \uC790\uB124 \uAC19\uC740 \uD559\uC0DD\uC774
-        \uD544\uC694\uD558\uAC70\uB4E0."
-    - speaker: "\uC8FC\uC778\uACF5"
-      dialogue: "\uB124\u2026? \uB300, \uB300\uD559\uC6D0\uC774\uC694\u2026?"
-    - speaker: 
-      dialogue: "1\uB144 \uD6C4 / \uC5F0\uAD6C\uC2E4, \uC0C8\uBCBD 2\uC2DC. \uB17C\uBB38
-        \uB354\uBBF8 \uC0AC\uC774\uC5D0\uC11C \uC878\uACE0 \uC788\uB294 \uC8FC\uC778\uACF5"
-    - speaker: 
-      dialogue: "ENDING 03 \u2013 \uB05D\uB098\uC9C0 \uC54A\uC740 \uB300\uD559 \uC0DD\uD65C"
+    - speaker: "\ud559\uc0ac\uad00\ub9ac\ucc98 \uc9c1\uc6d0"
+      dialogue: "\ucd95\ud558\ud569\ub2c8\ub2e4. \uc131\uc801\uc774 \uc544\uc8fc \uc6b0\uc218\ud558\ub124\uc694. \uc878\uc5c5\uc785\ub2c8\ub2e4."
+      background: "ep4/s30 end03 \ud559\uc0ac\uad00\ub9ac\ucc98 \ub0b4\ubd80"
+      portrait: ""
+      illustration: "S21/2"
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: "\uad50\uc218\ub2d8"
+      dialogue: "\uc798 \ubc84\ud17c\ub124, OO. \ud639\uc2dc \ub300\ud559\uc6d0 \uc0dd\uac01 \uc788\uc73c\uba74 \uc5f0\ub77d\ud558\uac8c. \uc790\ub124 \uac19\uc740 \ud559\uc0dd\uc774 \ud544\uc694\ud558\uac70\ub4e0."
+      background: "ep4/s30 end03 \uc878\uc5c5\uc2dd\uc7a5"
+      portrait: "S23/3"
+      illustration: ""
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: "\uc8fc\uc778\uacf5"
+      dialogue: "\ub124\u2026? \ub300, \ub300\ud559\uc6d0\uc774\uc694\u2026?"
+      background: "ep4/s30 end03 \uc878\uc5c5\uc2dd\uc7a5"
+      portrait: "S04/3"
+      illustration: ""
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: "\uc9c0\ud6c8"
+      dialogue: "\ub108 \ub300\ud559\uc6d0 \uac04\ub2e4\uba70? \uac19\uc774 \uc878\uc5c5\ud558\uc790\uace0 \ud588\ub354\ub2c8, \ub10c \uc544\uc608 \uc548 \ub098\uac00\ub124."
+      background: "ep4/s30 end03 \uc878\uc5c5\uc2dd\uc7a5"
+      portrait: "S14/1-1"
+      illustration: ""
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: "\uc8fc\uc778\uacf5"
+      dialogue: "\uc544, \uc544\uc9c1 \uac04\ub2e4\uace0\ub294 \uc548 \ud588\uc5b4!!"
+      background: "ep4/s30 end03 \uc878\uc5c5\uc2dd\uc7a5"
+      portrait: "S09/3"
+      illustration: ""
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: ""
+      dialogue: "1\ub144 \ud6c4 / \uc5f0\uad6c\uc2e4, \uc0c8\ubcbd 2\uc2dc. \ub17c\ubb38 \ub354\ubbf8 \uc0ac\uc774\uc5d0\uc11c \uc878\uace0 \uc788\ub294 \uc8fc\uc778\uacf5"
+      background: "ep4/s30 end03 \uad50\uc218 \uc5f0\uad6c\uc2e4"
+      portrait: "S17/2"
+      illustration: ""
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+    - speaker: ""
+      dialogue: "ENDING 03 \u2013 \ub05d\ub098\uc9c0 \uc54a\uc740 \ub300\ud559 \uc0dd\ud65c"
+      background: "ep4/s30 end03 \uad50\uc218 \uc5f0\uad6c\uc2e4"
+      portrait: ""
+      illustration: ""
+      choiceEpisode: -1
+      choiceIndex: -1
+      gradeEpisode: -1
+      gradeState: 0
+  foregroundImages:
+  - id: "S03/1"
+    texture: {fileID: 2800000, guid: e201483471a04474e9d0381dbfce2c80, type: 3}
+  - id: "S03/2"
+    texture: {fileID: 2800000, guid: cfc28726c340ce44cb2fc7c81687fde1, type: 3}
+  - id: "S03/3"
+    texture: {fileID: 2800000, guid: 80408c88716f9cd4597caf0e0e180688, type: 3}
+  - id: "S03/4-2"
+    texture: {fileID: 2800000, guid: 8c603edc358354e418ab568507854e9c, type: 3}
+  - id: "S03/4-1"
+    texture: {fileID: 2800000, guid: fd2fbbbb5083e2c4f823a25ec720ebeb, type: 3}
+  - id: "S04/1"
+    texture: {fileID: 2800000, guid: 426c42caa319f3d47906bf66a174bd58, type: 3}
+  - id: "S04/2"
+    texture: {fileID: 2800000, guid: 2a0e0495328977a47aa9c8c7c2f82445, type: 3}
+  - id: "S04/3"
+    texture: {fileID: 2800000, guid: 84d52ead0905d1f44b0cefe68520b286, type: 3}
+  - id: "S03/5"
+    texture: {fileID: 2800000, guid: 77072d42475a9ad48ba582581ad559ea, type: 3}
+  - id: "S05/2-2"
+    texture: {fileID: 2800000, guid: ebf14c893f5c665438b05078315fe231, type: 3}
+  - id: "S05/1"
+    texture: {fileID: 2800000, guid: c8fb7c7c0b9d8a845a3ce7dc18355032, type: 3}
+  - id: "S05/2-1"
+    texture: {fileID: 2800000, guid: 251d67b4420b10e4da2c104913e758e8, type: 3}
+  - id: "S05/3-2"
+    texture: {fileID: 2800000, guid: 90f2c75e698f51845b468adceb070477, type: 3}
+  - id: "S05/3-1"
+    texture: {fileID: 2800000, guid: 3b36d555d96b0cd429af90eb78f88e24, type: 3}
+  - id: "S21/5-1"
+    texture: {fileID: 2800000, guid: 4324b570bd0d98247937c3ac30a62ba3, type: 3}
+  - id: "S07/1"
+    texture: {fileID: 2800000, guid: 3a4d4c77304ff6a4ea1060b0e8d2fac1, type: 3}
+  - id: "S07/2"
+    texture: {fileID: 2800000, guid: 88762c1a3b9edd44c86cc83fcca59df8, type: 3}
+  - id: "S07/3"
+    texture: {fileID: 2800000, guid: f46d678465380ec45b30dfdecf6fd8d8, type: 3}
+  - id: "S07/4"
+    texture: {fileID: 2800000, guid: 574c9bc500788ee4485caed4cfb4163a, type: 3}
+  - id: "S07/5"
+    texture: {fileID: 2800000, guid: 60f85d6286275ec44bc8a63f29c7b155, type: 3}
+  - id: "S07/6"
+    texture: {fileID: 2800000, guid: 08b7e34fd9ff8ce4090e34b9311cb074, type: 3}
+  - id: "S08/2"
+    texture: {fileID: 2800000, guid: 21cb69681ea24664d98c9d3aa7aeb7ba, type: 3}
+  - id: "S08/1"
+    texture: {fileID: 2800000, guid: 4e47fae3e7cf5fd47bce4d28d6b5487e, type: 3}
+  - id: "S09/1"
+    texture: {fileID: 2800000, guid: 958cabe6c40353e479325408d87237b3, type: 3}
+  - id: "S09/3"
+    texture: {fileID: 2800000, guid: d14fbb1a5b97f0148a0b2161ea5651df, type: 3}
+  - id: "S09/2"
+    texture: {fileID: 2800000, guid: 6a0cd9661eb00894fa893a6debc1e703, type: 3}
+  - id: "S11/1-1"
+    texture: {fileID: 2800000, guid: 7ccf88b3baa2a384db3111fb29ca29f5, type: 3}
+  - id: "S11/1-2"
+    texture: {fileID: 2800000, guid: 145df1bf74a687547afdd973d6f9f543, type: 3}
+  - id: "S11/2-3"
+    texture: {fileID: 2800000, guid: e59edcd8567255946987296876cf762a, type: 3}
+  - id: "S11/4"
+    texture: {fileID: 2800000, guid: a27bf6d5dc9f6c24f845f4999f1465ab, type: 3}
+  - id: "S11/5"
+    texture: {fileID: 2800000, guid: 4bbad41d1a1d03a40ad22daeab47c936, type: 3}
+  - id: "S13/1"
+    texture: {fileID: 2800000, guid: 6671be14fab3fc944a1bed383122b193, type: 3}
+  - id: "S13/2"
+    texture: {fileID: 2800000, guid: 08e947834887fc846a91d020423b89c4, type: 3}
+  - id: "S13/3"
+    texture: {fileID: 2800000, guid: 486d97c09cb578e4a9045a5809ad3e5a, type: 3}
+  - id: "S13/4"
+    texture: {fileID: 2800000, guid: 24a439acfa9830f4bbfb60c8445c873a, type: 3}
+  - id: "S13/5"
+    texture: {fileID: 2800000, guid: 32d340a87bc97ed40aff10a09b51ca60, type: 3}
+  - id: "S14/1-2"
+    texture: {fileID: 2800000, guid: d7a2b21dfb0bb614cab15178c8543401, type: 3}
+  - id: "S14/2"
+    texture: {fileID: 2800000, guid: e1accf5901f595140812da8641f8a831, type: 3}
+  - id: "S14/1-1"
+    texture: {fileID: 2800000, guid: 03224e17476c48443a5f96a93fe52441, type: 3}
+  - id: "S15/1"
+    texture: {fileID: 2800000, guid: 0e5de63646930b2458ba830a85e3cbc3, type: 3}
+  - id: "S15/5"
+    texture: {fileID: 2800000, guid: f4bd4dcc4a91b134ca8ae4fecf871fef, type: 3}
+  - id: "S15/2"
+    texture: {fileID: 2800000, guid: 0327bb858fc1d95419d3245d86d2f9f7, type: 3}
+  - id: "S15/3"
+    texture: {fileID: 2800000, guid: 3856d943cb306d84098b48e42e5b5aa5, type: 3}
+  - id: "S15/4"
+    texture: {fileID: 2800000, guid: 47ed2455ff6eaa04d848424981159536, type: 3}
+  - id: "S17/1-1"
+    texture: {fileID: 2800000, guid: 2885595588c75044bb89d5091eb444d5, type: 3}
+  - id: "S17/2"
+    texture: {fileID: 2800000, guid: feda8073a14ff4f4bba6386e51ead56f, type: 3}
+  - id: "S17/1-2"
+    texture: {fileID: 2800000, guid: 4771cdc79e998a64fbcf34c225a38e0f, type: 3}
+  - id: "S17/3-2"
+    texture: {fileID: 2800000, guid: 59d68b6470ecff24899a68d8bf7889f7, type: 3}
+  - id: "S17/4"
+    texture: {fileID: 2800000, guid: d7ea5b571ec40464e8106748010cf14f, type: 3}
+  - id: "S18/1"
+    texture: {fileID: 2800000, guid: fc17e9af9d6c3c640988fe639c83e33c, type: 3}
+  - id: "S18/2"
+    texture: {fileID: 2800000, guid: 1043e17e6e72c08408195022759497db, type: 3}
+  - id: "S19/1-1"
+    texture: {fileID: 2800000, guid: f7d7f5de54d63824184e117701969a8d, type: 3}
+  - id: "S19/1-2"
+    texture: {fileID: 2800000, guid: f3eb0d1a9d977c3489d4fed80e1ef406, type: 3}
+  - id: "S19/2"
+    texture: {fileID: 2800000, guid: 009325c018f022a4ca6e30c6519f256d, type: 3}
+  - id: "S19/3"
+    texture: {fileID: 2800000, guid: fa3b7ff7bdc29f746a8b1aa437e28b70, type: 3}
+  - id: "S20/1"
+    texture: {fileID: 2800000, guid: bcf13e406dc467f42bb31fe5ec91152b, type: 3}
+  - id: "S20/2"
+    texture: {fileID: 2800000, guid: f12a1d529af539649964fcf88b14b84d, type: 3}
+  - id: "S21/1"
+    texture: {fileID: 2800000, guid: 7b2cd8c93fd5022428bccb676c8a4a8b, type: 3}
+  - id: "S21/4"
+    texture: {fileID: 2800000, guid: 3e85794f951e0674fa255d1f7b551d70, type: 3}
+  - id: "S21/2"
+    texture: {fileID: 2800000, guid: 445d6628a95c14e478152c243ed88044, type: 3}
+  - id: "S21/3"
+    texture: {fileID: 2800000, guid: 2fa3cf2773cb8824297fe7e5e0496629, type: 3}
+  - id: "S21/5-2"
+    texture: {fileID: 2800000, guid: 994db2bb21b97c5479b4c2db57437770, type: 3}
+  - id: "S22/1"
+    texture: {fileID: 2800000, guid: 54a039b1028c982459f72c88c9544eb6, type: 3}
+  - id: "S22/2"
+    texture: {fileID: 2800000, guid: 7f5debaeb25295547b0d0149e563c889, type: 3}
+  - id: "S23/1"
+    texture: {fileID: 2800000, guid: 84ed3a6ae82b7454ebfe240ad9f1d49c, type: 3}
+  - id: "S23/2"
+    texture: {fileID: 2800000, guid: 0d5f36e7ac32cf7419b7b9bf70abf114, type: 3}
+  - id: "S23/3"
+    texture: {fileID: 2800000, guid: 4200443410d9a0349b002eca32528be3, type: 3}
+  - id: "S24/1"
+    texture: {fileID: 2800000, guid: eb7b4fb9fd8bec64b820b2dab583de5a, type: 3}
+  - id: "Final/Serious"
+    texture: {fileID: 2800000, guid: e5b47476a85eec140a1dcbdc1057dd61, type: 3}
+  - id: "Final/Staff"
+    texture: {fileID: 2800000, guid: 6ceb42444a1f3cb4aa5af48b913279df, type: 3}
+  - id: "Final/Happy"
+    texture: {fileID: 2800000, guid: bd927d2617c138d41aba9c95dd485aea, type: 3}
+  - id: "Final/Graduate"
+    texture: {fileID: 2800000, guid: b007f7377fdeeff4289aa9db607324e2, type: 3}
+  - id: "Final/CapLaugh"
+    texture: {fileID: 2800000, guid: f8ddcc94a04a1fa498a633dd8eab2a37, type: 3}
+  - id: "Final/Hat"
+    texture: {fileID: 2800000, guid: 41c6b3448d9856949bc19b34e40a09cb, type: 3}
+  - id: "Final/Rejected"
+    texture: {fileID: 2800000, guid: 7037b8021d1921141ae30ed0ffe1c312, type: 3}
+  - id: "Final/Crying"
+    texture: {fileID: 2800000, guid: 5ff9171b55c752a45afc72cb92f277e6, type: 3}
+  - id: "Final/Fist"
+    texture: {fileID: 2800000, guid: 1579270e095d82e4086a7c97d648012b, type: 3}
+  - id: "Final/SadBack"
+    texture: {fileID: 2800000, guid: ebee0fad2b03377489ce1bb164e6926e, type: 3}
+  - id: "Final/Bouquet"
+    texture: {fileID: 2800000, guid: 09050dbeef035824b973b6a81aa50d61, type: 3}
+  - id: "Final/Surprised"
+    texture: {fileID: 2800000, guid: 3cdaa99909fe1fa4792019ca5c23f0be, type: 3}
+  - id: "Final/Report"
+    texture: {fileID: 2800000, guid: 23153dc14e6566d4095827beace2faa9, type: 3}
+  - id: "Final/Professor"
+    texture: {fileID: 2800000, guid: f5d42a58a3d3fcb41926730228954f80, type: 3}
+  - id: "Final/Sleep"
+    texture: {fileID: 2800000, guid: b52ff8b93bc24f641ab7a248dc6e8e82, type: 3}
+  - id: "Final/PhoneSad"
+    texture: {fileID: 2800000, guid: 8b9a3d19049c9ec4e83e47042f13cdba, type: 3}
+  - id: "Final/Phone"
+    texture: {fileID: 2800000, guid: 557c4a24d6186d14ea5689301adfaa13, type: 3}
+  - id: "Final/Shocked"
+    texture: {fileID: 2800000, guid: 9fe1ce2343036374887c78a0f24c8303, type: 3}
+  - id: "Final/Back"
+    texture: {fileID: 2800000, guid: 573784ce71192d342b7d337f40277b6e, type: 3}
+  backgroundImage: {fileID: 1517851830}
+  backgrounds:
+  - id: "ep1/s03 \uC790\uCDE8\uBC29 \uCE68\uB300"
+    texture: {fileID: 2800000, guid: c921f095fbe1e8c43b2ec3d00990ad60, type: 3}
+  - id: "ep1/s03 \uCC45\uC0C1 \uC704 \uD578\uB4DC\uD3F0"
+    texture: {fileID: 2800000, guid: ae053908a3123f944bedbe8ad78b84b9, type: 3}
+  - id: "ep1/s03 \uC790\uCDE8\uBC29"
+    texture: {fileID: 2800000, guid: 815265b121d1c0245ad28aea9a483551, type: 3}
+  - id: "ep1/s04 \uD559\uAD50 \uC815\uBB38"
+    texture: {fileID: 2800000, guid: 2b3e41b94d6b5e04e85768d76c8ca12b, type: 3}
+  - id: "ep1/s05 a\uC120\uD0DD \uD559\uAD50 \uC815\uBB38"
+    texture: {fileID: 2800000, guid: 1a6cba9d0ddb82742a25782dae20bc02, type: 3}
+  - id: "ep1/s05 b\uC120\uD0DD \uD559\uAD50 \uC815\uBB38"
+    texture: {fileID: 2800000, guid: 6166597e6f21d744895bb288cbb967c3, type: 3}
+  - id: "ep1/s05 b\uC120\uD0DD \uAC15\uC758\uC2E4"
+    texture: {fileID: 2800000, guid: d1af60cde5cf6ab499c3c4ec51cb50b1, type: 3}
+  - id: "ep1/s05 c\uC120\uD0DD \uD559\uAD50 \uC815\uBB38"
+    texture: {fileID: 2800000, guid: a6bd0cfec5f07b14bba1598ab8358f18, type: 3}
+  - id: "ep1/s05 c\uC120\uD0DD \uAD50\uC218 \uC5F0\uAD6C\uC2E4"
+    texture: {fileID: 2800000, guid: 0b4dd36bf05e79d4a832e0aaca794b4e, type: 3}
+  - id: "ep1/s06 \uCEA0\uD37C\uC2A4 \uAE38"
+    texture: {fileID: 2800000, guid: b3d491317a6374344b56c1cf93e7301c, type: 3}
+  - id: "ep1/s08 \uAC15\uC758\uC2E4"
+    texture: {fileID: 2800000, guid: 1af7ce1e30dd9244aa7f27698fd30586, type: 3}
+  - id: "ep1/s07 a\uACB0\uACFC \uAC15\uC758\uC2E4"
+    texture: {fileID: 2800000, guid: ac6af4a96913f3c4ba07934ce11f9f05, type: 3}
+  - id: "ep1/s07 b\uACB0\uACFC \uAC15\uC758\uC2E4 \uB4B7\uBB38"
+    texture: {fileID: 2800000, guid: 1d368769de6bd594dbd96de0d2f34cd4, type: 3}
+  - id: "ep1/s07 b\uACB0\uACFC \uAC15\uC758\uC2E4"
+    texture: {fileID: 2800000, guid: f9cc3e769822a494ea1c027c2023efbd, type: 3}
+  - id: "ep1/s07 f\uACB0\uACFC \uAC15\uC758\uC2E4"
+    texture: {fileID: 2800000, guid: 703c77716595d1347adb3f182281dfa1, type: 3}
+  - id: "ep2/s09 \uC790\uCDE8\uBC29"
+    texture: {fileID: 2800000, guid: 11f2df9c7a453774a9b269a32fbd74f5, type: 3}
+  - id: "ep2/s09 \uD578\uB4DC\uD3F0 \uD654\uBA74"
+    texture: {fileID: 2800000, guid: 9bd5bc3218368ab47b0cbf2ae9c0a22e, type: 3}
+  - id: "ep2/s10 \uC790\uCDE8\uBC29"
+    texture: {fileID: 2800000, guid: 8f4de72d70b4b314f9ddbb31f355bef2, type: 3}
+  - id: "ep2/s11 a\uACB0\uACFC \uC790\uCDE8\uBC29"
+    texture: {fileID: 2800000, guid: 0989de7ab19546d4a90b3bd58f6ae108, type: 3}
+  - id: "ep2/s11 b\uACB0\uACFC \uD578\uB4DC\uD3F0 \uD654\uBA74"
+    texture: {fileID: 2800000, guid: fb6a40cab6bfc624893ec3bcd771bb4a, type: 3}
+  - id: "ep2/s11 b\uACB0\uACFC \uC790\uCDE8\uBC29"
+    texture: {fileID: 2800000, guid: da00430692d2f8141a0d8b5ba1f3c197, type: 3}
+  - id: "ep2/s12 \uB178\uD2B8\uBD81 \uD654\uBA74"
+    texture: {fileID: 2800000, guid: 72f68b9b413679a4d86ccfe3783f7e58, type: 3}
+  - id: "ep2/s13 a\uACB0\uACFC \uB178\uD2B8\uBD81 \uD654\uBA74"
+    texture: {fileID: 2800000, guid: e604b04d2d2704d4f913ae4b73003f34, type: 3}
+  - id: "ep2/s13 a\uACB0\uACFC \uD578\uB4DC\uD3F0 \uD654\uBA74"
+    texture: {fileID: 2800000, guid: f0c712e8e4bd45a4c9ebc8be60d11956, type: 3}
+  - id: "ep2/s13 a\uACB0\uACFC \uC790\uCDE8\uBC29"
+    texture: {fileID: 2800000, guid: a88bd993ff424e040b221dac3c5f5e95, type: 3}
+  - id: "ep2/s13 b\uACB0\uACFC \uB178\uD2B8\uBD81 \uD654\uBA74"
+    texture: {fileID: 2800000, guid: 22359d56ced199b4f9d90cc4dfafe6b1, type: 3}
+  - id: "ep2/s13 b\uACB0\uACFC \uC790\uCDE8\uBC29"
+    texture: {fileID: 2800000, guid: b14312ade801c2f439beffa587f99d4f, type: 3}
+  - id: "ep2/s13 f\uACB0\uACFC \uB178\uD2B8\uBD81 \uD654\uBA74"
+    texture: {fileID: 2800000, guid: a6762fb3c263af249b974b5576393a0f, type: 3}
+  - id: "ep2/s13 f\uACB0\uACFC \uC790\uCDE8\uBC29"
+    texture: {fileID: 2800000, guid: d7f531868fbce29429a97843ec05cebc, type: 3}
+  - id: "ep2/end000 \uC790\uCDE8\uBC29"
+    texture: {fileID: 2800000, guid: 1b3daf33ebbaf874da36ca267d3ce4f0, type: 3}
+  - id: "ep2/s14 \uD559\uAD50 \uCE74\uD398"
+    texture: {fileID: 2800000, guid: d4ca9043f7f757e4e8e703b4dcce2ea5, type: 3}
+  - id: "ep3/s15 \uB3C4\uC11C\uAD00 \uC5F4\uB78C\uC2E4"
+    texture: {fileID: 2800000, guid: d83b84f9487d8c5479c1f4f8ebb5d3d5, type: 3}
+  - id: "ep3/s16 \uB3C4\uC11C\uAD00 \uC5F4\uB78C\uC2E4"
+    texture: {fileID: 2800000, guid: ae37606664121264bbe11910c0c489a0, type: 3}
+  - id: "ep3/s17 \uC790\uCDE8\uBC29 \uBC24"
+    texture: {fileID: 2800000, guid: cb0f8423ac6275648b5dca96e285cf4e, type: 3}
+  - id: "ep3/s17 \uC790\uCDE8\uBC29 \uC0C8\uBCBD"
+    texture: {fileID: 2800000, guid: 4da40d3c4bfd6cb4a8a3acda48f5f01b, type: 3}
+  - id: "ep3/s17 \uC790\uCDE8\uBC29 \uC544\uCE68"
+    texture: {fileID: 2800000, guid: 6fb7618e46f31dc4a9cba68e5f26c871, type: 3}
+  - id: "ep3/s18 \uC2DC\uD5D8\uC7A5"
+    texture: {fileID: 2800000, guid: d0b5346d1439c7149b1c8934773d0baf, type: 3}
+  - id: "ep3/s18 \uC2DC\uD5D8\uC9C0 \uD654\uBA74"
+    texture: {fileID: 2800000, guid: 47d971786195a0644b2c7c254dd68f2d, type: 3}
+  - id: "ep3/s19 a\uACB0\uACFC \uC2DC\uD5D8\uC7A5"
+    texture: {fileID: 2800000, guid: bc87ce853fd9d3a4abee62fb2f0e8aab, type: 3}
+  - id: "ep3/s19 a\uACB0\uACFC \uC2DC\uD5D8\uC7A5 \uC55E \uBCF5\uB3C4"
+    texture: {fileID: 2800000, guid: 7250c60bbe2ed8f4cb0ed3ef8aa631af, type: 3}
+  - id: "ep3/s19 b\uACB0\uACFC \uC2DC\uD5D8\uC7A5"
+    texture: {fileID: 2800000, guid: 1cd1d763c877e364986af19f5ef473ab, type: 3}
+  - id: "ep3/s19 f\uACB0\uACFC \uC2DC\uD5D8\uC7A5"
+    texture: {fileID: 2800000, guid: 9c714c4058f210041ac31646b009b665, type: 3}
+  - id: "ep3/s20 \uD578\uB4DC\uD3F0 \uD654\uBA74"
+    texture: {fileID: 2800000, guid: 5786b86c95f44d548ad68b3f4b302526, type: 3}
+  - id: "ep3/s20 \uD559\uAD50 \uBCF5\uB3C4 \uD574\uC9C8\uB158"
+    texture: {fileID: 2800000, guid: 587af4ebadb6a544ea258020d9bb0492, type: 3}
+  - id: "ep4/s21 \uAD50\uC218 \uC5F0\uAD6C\uC2E4 \uC55E \uBCF5\uB3C4(\uB178\uD06C
+      \uC7A5\uBA74)"
+    texture: {fileID: 2800000, guid: 3d5b34bc0211ee04db578886cc790640, type: 3}
+  - id: "ep4/s21 \uAD50\uC218 \uC5F0\uAD6C\uC2E4"
+    texture: {fileID: 2800000, guid: e50ced85ac2d6e347818ef2400601cee, type: 3}
+  - id: "ep4/s21 \uBE68\uAC04 \uD39C \uD074\uB85C\uC988\uC5C5 \uC5F0\uAD6C\uC2E4"
+    texture: {fileID: 2800000, guid: 39fae1a6f1d6af6469f8ae4d30734f5a, type: 3}
+  - id: "ep4/s22 \uC5F0\uAD6C\uC2E4 \uC55E \uBCF5\uB3C4"
+    texture: {fileID: 2800000, guid: c7482d69c0acb5840bbb2460b538f057, type: 3}
+  - id: "ep4/s23 a\uACB0\uACFC \uD3EC\uC2A4\uD2B8\uC787 \uC790\uCDE8\uBC29"
+    texture: {fileID: 2800000, guid: 05e6e4112d657ac46bd5795bcb7a0dc2, type: 3}
+  - id: "ep4/s23 b\uACB0\uACFC \uC5F0\uAD6C\uC2E4"
+    texture: {fileID: 2800000, guid: 76733d5ee1eaa2c4d86cdf30f03d48ea, type: 3}
+  - id: "ep4/s24 \uC2EC\uC0AC\uC7A5 \uC138\uBBF8\uB098\uC2E4"
+    texture: {fileID: 2800000, guid: fd3a946db349bd94fa2d41587090e9c1, type: 3}
+  - id: "ep4/s25 a\uACB0\uACFC \uC2EC\uC0AC\uC7A5 \uC138\uBBF8\uB098\uC2E4"
+    texture: {fileID: 2800000, guid: 1852135d6ac2fb44189829c8c4671cd6, type: 3}
+  - id: "ep4/s25 b\uACB0\uACFC \uC2EC\uC0AC\uC7A5 \uC138\uBBF8\uB098\uC2E4"
+    texture: {fileID: 2800000, guid: cc18af7858931b3478a590c4b9d57af2, type: 3}
+  - id: "ep4/s25 f\uACB0\uACFC \uC2EC\uC0AC\uC7A5 \uC138\uBBF8\uB098\uC2E4"
+    texture: {fileID: 2800000, guid: e3c6aebb2e5fee24f849537ec8557aec, type: 3}
+  - id: "ep4/s26 \uD559\uC0AC\uAD00\uB9AC\uCC98 \uBCF5\uB3C4"
+    texture: {fileID: 2800000, guid: 094356c9870877e4abdb9fafe95254ec, type: 3}
+  - id: "ep4/s27 \uD559\uC0AC\uAD00\uB9AC\uCC98 \uB0B4\uBD80"
+    texture: {fileID: 2800000, guid: 5b84d775cd17467409b7eb3802d11a00, type: 3}
+  - id: "ep4/s28 end01 \uD559\uC0AC\uAD00\uB9AC\uCC98 \uB0B4\uBD80"
+    texture: {fileID: 2800000, guid: 6b0f509837b21ce42ad52ffc00fb8651, type: 3}
+  - id: "ep4/s28 end01 \uC878\uC5C5\uC2DD\uC7A5"
+    texture: {fileID: 2800000, guid: e9469a1761c763d40825af385f91d90a, type: 3}
+  - id: "ep4/s29 end02 \uD559\uC0AC\uAD00\uB9AC\uCC98 \uB0B4\uBD80"
+    texture: {fileID: 2800000, guid: 3477569ea898c86429f17f14df53de61, type: 3}
+  - id: "ep4/s29 end02 \uD559\uC0AC\uAD00\uB9AC\uCC98 \uBCF5\uB3C4"
+    texture: {fileID: 2800000, guid: c73182f9a517f2c4681858845df45360, type: 3}
+  - id: "ep4/s30 end03 \uD559\uC0AC\uAD00\uB9AC\uCC98 \uB0B4\uBD80"
+    texture: {fileID: 2800000, guid: afd266690ae76f24cbb286495345ceee, type: 3}
+  - id: "ep4/s30 end03 \uC878\uC5C5\uC2DD\uC7A5"
+    texture: {fileID: 2800000, guid: 19fcbde381451d34b9fe17f777e6d1af, type: 3}
+  - id: "ep4/s30 end03 \uAD50\uC218 \uC5F0\uAD6C\uC2E4"
+    texture: {fileID: 2800000, guid: eedf97b083366d94082ffc3fc9e5927a, type: 3}
+  hardMashDecayMultiplier: 1.15
+  hardTypingSpeedMultiplier: 1.25
+  resultDisplayTime: 3
   playerName: OO
   italicNarration: 1
   startEpisodeIndex: 0
@@ -1660,8 +3020,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -695, y: 131}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: -617, y: 137}
+  m_SizeDelta: {x: 260, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1377118084
 CanvasRenderer:
@@ -1725,7 +3085,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -1829,8 +3189,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1847,7 +3207,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
+  m_fontSize: 32
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -2011,8 +3371,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 71}
-  m_SizeDelta: {x: 650, y: 64}
+  m_AnchoredPosition: {x: 0, y: 10}
+  m_SizeDelta: {x: 650, y: 112}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2000100012
 MonoBehaviour:
@@ -2024,7 +3384,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
     m_Mode: 0
@@ -2033,7 +3393,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -2043,10 +3403,10 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: -1286251752, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
+    m_PressedSprite: {fileID: -343458798, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
+    m_SelectedSprite: {fileID: -1286251752, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
+    m_DisabledSprite: {fileID: -829681009, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -2067,7 +3427,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 2
           m_FloatArgument: 0
-          m_StringArgument:
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &2000100013
@@ -2080,7 +3440,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2090,7 +3450,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: -261433898, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2099,7 +3459,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.5
 --- !u!222 &2000100014
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2155,7 +3515,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2174,8 +3534,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2192,7 +3552,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
+  m_fontSize: 32
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1

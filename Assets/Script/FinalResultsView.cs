@@ -1,0 +1,154 @@
+﻿using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public static class FinalResultsView
+{
+    private static RectTransform Place(Transform parent, string name, float x, float y, float width, float height)
+    {
+        Transform existing = parent.Find(name);
+        RectTransform rect = existing != null ? (RectTransform)existing : new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+        if (existing == null) rect.SetParent(parent, false);
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.sizeDelta = new Vector2(width, height);
+        rect.anchoredPosition = new Vector2(x + width * 0.5f - 500f, 320f - y - height * 0.5f);
+        return rect;
+    }
+
+    private static Image Picture(Transform parent, string name, Sprite sprite, float x, float y, float w, float h, bool aspect = false, bool fillCenter = true)
+    {
+        RectTransform rect = Place(parent, name, x, y, w, h);
+        Image image = rect.GetComponent<Image>();
+        if (image == null) image = rect.gameObject.AddComponent<Image>();
+        image.sprite = sprite;
+        image.raycastTarget = false;
+        image.color = Color.white;
+        image.type = sprite != null && sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+        image.pixelsPerUnitMultiplier = 1.5f;
+        image.fillCenter = fillCenter;
+        image.preserveAspect = aspect;
+        return image;
+    }
+
+    private static TMP_Text Label(Transform parent, string name, string value, TMP_FontAsset font, float x, float y, float w, float h, float size, Color color)
+    {
+        RectTransform rect = Place(parent, name, x, y, w, h);
+        TMP_Text text = rect.GetComponent<TMP_Text>();
+        if (text == null) text = rect.gameObject.AddComponent<TextMeshProUGUI>();
+        text.font = font;
+        text.text = value;
+        text.fontStyle = FontStyles.Bold;
+        text.alignment = TextAlignmentOptions.Midline;
+        text.color = color;
+        text.raycastTarget = false;
+        text.enableAutoSizing = true;
+        text.fontSize = size;
+        text.fontSizeMin = size * 0.85f;
+        text.fontSizeMax = size;
+        text.textWrappingMode = TextWrappingModes.NoWrap;
+        return text;
+    }
+
+    public static void Show(GameObject panel, TMP_Text original, Grade grade, int hearts, MiniGameSceneFlow context, int episode, GameUISkin skin,
+        int[] finalPoints = null, Grade[] finalGrades = null, int finalAffinity = 0)
+    {
+        if (skin == null) return;
+        ResultsSpriteSet art = skin.resultsParts;
+        if (art == null) return;
+        RectTransform rect = (RectTransform)panel.transform;
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = Vector2.zero;
+        rect.sizeDelta = new Vector2(1500f, 960f);
+        Image oldBackground = panel.GetComponent<Image>();
+        if (oldBackground != null) { oldBackground.sprite = null; oldBackground.color = Color.clear; }
+        Transform existing = panel.transform.Find("Result Layout");
+        RectTransform layout = existing != null ? (RectTransform)existing : new GameObject("Result Layout", typeof(RectTransform)).GetComponent<RectTransform>();
+        if (existing == null) layout.SetParent(panel.transform, false);
+        layout.anchorMin = layout.anchorMax = new Vector2(0.5f,0.5f);
+        layout.anchoredPosition = Vector2.zero;
+        layout.sizeDelta = new Vector2(1000f,640f);
+        layout.localScale = Vector3.one * 1.5f;
+        TMP_FontAsset font = original != null ? original.font : TMP_Settings.defaultFontAsset;
+        bool final = finalPoints != null;
+        int affinity = final ? finalAffinity : context != null ? context.professorAffinity : 0;
+        int earned = StoryRules.PointsForHearts(hearts, episode);
+        int total = (context != null ? context.scoreBefore : 0) + earned;
+        if (final)
+        {
+            total = 0;
+            for (int i = 0; i < finalPoints.Length; i++) total += finalPoints[i];
+        }
+        int completed = Mathf.Clamp(episode + 1,1,4);
+        int maximum = episode == 2 ? StoryRules.MemoryFullHearts : StoryRules.FullHearts;
+        float average = (float)total / completed;
+        string combined = average >= 81f ? "A" : average >= 50f ? "B" : "F";
+        bool failed = !final && hearts <= 0 && (episode == 1 || episode == 3);
+        int attainment = failed ? 0 : Mathf.Clamp(Mathf.RoundToInt(total / 220f * 100f),0,100);
+        Color navy = new Color32(9,20,68,255);
+        string[] titles = {"출석", "조별과제", "기말고사", "졸업논문"};
+
+        Picture(layout,"Body Fill",null,12,60,976,564).color = new Color32(247,252,255,255);
+        Picture(layout,"Outer Frame",art.frame,0,0,1000,640,false,false);
+        Picture(layout,"Title Bar",art.header,0,0,1000,80);
+        Label(layout,"Result Header",final ? "최종 성적표 · 미니게임 1~4 누적 결과" : titles[Mathf.Clamp(episode,0,3)]+" 결과 · "+grade+" / "+earned+"점",font,45,10,final ? 590 : 760,50,26,Color.white);
+        Picture(layout,"Left Group",art.leftPanel,25,90,630,370,false,false);
+        Picture(layout,"Right Group",art.rightPanel,675,90,300,370);
+        float[] rowY={119f,226f,333f};
+        Sprite[] icons={art.professor,art.gradeIcon,final ? art.gradeIcon : art.heart};
+        string[] captions={"교수님 호감도","종합 등급",final ? "누적 점수" : "체력"};
+        string[] values={affinity+" / 2",combined,final ? total+" / 400" : hearts+" / "+maximum};
+        for(int i=0;i<3;i++)
+        {
+            float y=rowY[i];
+            Picture(layout,"Row "+i,art.row,48,y,585,95);
+            Picture(layout,"Row Icon "+i,icons[i],68,y+11,100,73,true);
+            Picture(layout,"Row Divider "+i,art.divider,184,y+16,4,64);
+            Label(layout,"Row Name "+i,captions[i],font,200,y+8,210,80,31,navy);
+            Picture(layout,"Value Box "+i,i==1?art.goldValue:art.blueValue,425,y+18,190,59);
+            Label(layout,"Row Value "+i,values[i],font,430,y+20,180,55,36,navy);
+        }
+        Picture(layout,"Progress Caption Box",art.caption,692,105,266,58);
+        Label(layout,"Progress Caption","졸업 기준 달성률",font,696,109,258,50,24,navy);
+        Picture(layout,"Ring Track",art.ring,704,185,242,242,true).color=new Color32(190,205,225,160);
+        Image ring=Picture(layout,"Graduation Ring",art.ring,704,185,242,242,true);
+        ring.type=Image.Type.Filled;ring.fillMethod=Image.FillMethod.Radial360;ring.fillOrigin=2;ring.fillClockwise=true;ring.fillAmount=attainment/100f;
+        Picture(layout,"Ring Accent Left",art.sparkLeft,686,197,48,60,true);
+        Picture(layout,"Ring Accent Right",art.sparkRight,928,197,48,60,true);
+        Label(layout,"Graduation Percent",attainment+"%",font,720,251,210,110,59,navy);
+        Picture(layout,"Footer Frame",art.footer,25,480,950,140);
+        Picture(layout,"Calendar",art.calendar,51,508,91,91,true);
+        Picture(layout,"Footer Divider",art.divider,158,499,4,100);
+        Label(layout,"Episode Caption","에피소드 진행도",font,178,490,220,58,27,navy);
+        Picture(layout,"Episode Value Box",art.blueValue,410,497,190,50);
+        Label(layout,"Episode Value","EP "+completed.ToString("00")+" / 04",font,415,499,180,46,30,navy);
+        Picture(layout,"Remaining Divider",art.divider,634,497,4,56);
+        Label(layout,"Remaining Caption",failed?"진행 상태":"남은 과제",font,657,493,146,55,26,navy);
+        Picture(layout,"Remaining Box",art.goldValue,820,497,130,50);
+        Label(layout,"Remaining",failed?"재도전":(4-completed)+"개",font,824,499,122,46,30,navy);
+        Picture(layout,"Episode Track",art.progress,178,562,774,28);
+        Image fill=Picture(layout,"Episode Fill",null,184,568,762f*completed/4f,16);
+        fill.color=new Color32(0,177,244,255);
+        if (final)
+        {
+            Label(layout,"Episode Caption","최종 성적",font,178,490,220,58,27,navy);
+            Label(layout,"Episode Value","400점 만점",font,415,499,180,46,27,navy);
+            Label(layout,"Remaining Caption","최종 판정",font,657,493,146,55,26,navy);
+            int ending = StoryRules.FinalEnding(total, affinity);
+            if (finalGrades != null && finalGrades.Length > 3 && finalGrades[3] == Grade.F) ending = 2;
+            Label(layout,"Remaining",ending == 2 ? "재수강" : ending == 3 ? "대학원" : "졸업",font,824,499,122,46,27,navy);
+            layout.Find("Episode Track").gameObject.SetActive(false);
+            layout.Find("Episode Fill").gameObject.SetActive(false);
+            for (int i = 0; i < 4; i++)
+            {
+                string value = i < finalPoints.Length && finalGrades != null && i < finalGrades.Length
+                    ? "EP"+(i+1)+"  "+finalGrades[i]+" · "+finalPoints[i]+"점" : "EP"+(i+1)+"  미완료";
+                Label(layout,"Episode Score "+i,value,font,178+i*195,557,190,44,21,navy);
+            }
+            Label(layout,"Continue Hint","SPACE · 엔딩으로",font,650,16,290,44,20,Color.white);
+        }
+        if(original!=null)original.gameObject.SetActive(false);
+        UIPresentation.Enter(panel);
+        UIPresentation.Enter(layout.Find("Row Value 1").gameObject,0.2f,true);
+    }
+}

@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -22,10 +22,9 @@ public class SettingsMenu : MonoBehaviour
     private static SettingsMenu instance;
     private Page page;
     private Canvas canvas;
+    private GameUISkin skin;
     private GameObject overlay;
     private RectTransform content;
-    private Button titleButton;
-    private bool titleButtonAvailable;
     private TMP_FontAsset font;
     private float previousTimeScale;
     private bool previousAudioPause;
@@ -54,26 +53,19 @@ public class SettingsMenu : MonoBehaviour
         instance.BuildCanvas();
         AudioListener.volume = GamePreferences.Master;
         GamePreferences.ApplyDisplay();
+        WarmTypingWords();
     }
 
-    public static void ShowTitleButton(TMP_FontAsset titleFont)
+    public static void WarmTypingWords()
     {
-        if (instance == null)
-            return;
+        if (instance != null) instance.StartCoroutine(TypingGameManager.PreloadWords());
+    }
 
+    public static void OpenTitleSettings(TMP_FontAsset titleFont)
+    {
+        if (instance == null || BlocksGameplay) return;
         instance.font = titleFont;
-        instance.titleButtonAvailable = true;
-        if (instance.titleButton == null)
-        {
-            instance.titleButton = instance.CreateButton(instance.canvas.transform, "환경설정",
-                () => instance.Open(Page.Settings));
-            RectTransform rect = (RectTransform)instance.titleButton.transform;
-            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0f);
-            rect.anchoredPosition = new Vector2(0f, 85f);
-            rect.sizeDelta = new Vector2(280f, 66f);
-        }
-
-        instance.titleButton.gameObject.SetActive(instance.page == Page.Closed);
+        instance.Open(Page.Settings);
     }
 
     private void OnEnable()
@@ -94,12 +86,9 @@ public class SettingsMenu : MonoBehaviour
             return;
 
         loadingTitle = false;
-        titleButtonAvailable = false;
         if (page != Page.Closed)
             Close(restoreFocus: false);
 
-        if (titleButton != null)
-            titleButton.gameObject.SetActive(false);
     }
 
     private void Update()
@@ -164,8 +153,6 @@ public class SettingsMenu : MonoBehaviour
         RestoreGame();
         page = Page.Closed;
         overlay.SetActive(false);
-        if (titleButton != null)
-            titleButton.gameObject.SetActive(IsTitle && titleButtonAvailable);
         blockedThroughFrame = Time.frameCount + 1;
         PlayerPrefs.Save();
 
@@ -210,6 +197,7 @@ public class SettingsMenu : MonoBehaviour
 
     private void BuildCanvas()
     {
+        skin = Resources.Load<GameUISkin>("GameUISkin");
         canvas = gameObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 1000;
@@ -231,8 +219,11 @@ public class SettingsMenu : MonoBehaviour
         RectTransform panel = CreateRect("Panel", shade);
         panel.anchorMin = new Vector2(0.5f, 0.5f);
         panel.anchorMax = panel.anchorMin;
-        panel.sizeDelta = new Vector2(740f, 810f);
-        panel.gameObject.AddComponent<Image>().color = PanelColor;
+        panel.sizeDelta = new Vector2(740f, 960f);
+        Image panelImage = panel.gameObject.AddComponent<Image>();
+        panelImage.color = PanelColor;
+        if (skin != null)
+            skin.ApplyPanel(panelImage);
 
         content = CreateRect("Content", panel);
         content.anchorMin = Vector2.zero;
@@ -240,7 +231,7 @@ public class SettingsMenu : MonoBehaviour
         content.offsetMin = new Vector2(38f, 32f);
         content.offsetMax = new Vector2(-38f, -32f);
         VerticalLayoutGroup layout = content.gameObject.AddComponent<VerticalLayoutGroup>();
-        layout.spacing = 12f;
+        layout.spacing = 10f;
         layout.childControlWidth = true;
         layout.childControlHeight = true;
         layout.childForceExpandWidth = true;
@@ -251,8 +242,6 @@ public class SettingsMenu : MonoBehaviour
     private void Render(Page nextPage)
     {
         page = nextPage;
-        if (titleButton != null)
-            titleButton.gameObject.SetActive(false);
 
         if (preview != null)
         {
@@ -297,7 +286,7 @@ public class SettingsMenu : MonoBehaviour
 
             case Page.Controls:
                 AddHeading("조작 안내");
-                AddLabel("대사 진행   Space 또는 대사창 클릭", 50f);
+                AddLabel("대사 진행   Space", 50f);
                 AddLabel("EP.1 점프   Space", 50f);
                 AddLabel("EP.2 연타   Space", 50f);
                 AddLabel("EP.3 카드 뒤집기   마우스 클릭", 50f);
@@ -308,7 +297,7 @@ public class SettingsMenu : MonoBehaviour
 
             default:
                 AddHeading("타이틀로 돌아갈까요?");
-                AddLabel("현재 플레이 진행 상황이 사라집니다.", 65f);
+                AddLabel("자동 저장한 위치에서 이어할 수 있습니다.", 65f);
                 first = CreateButton(content, "취소", () => Render(Page.Pause));
                 CreateButton(content, "타이틀로 돌아가기", ReturnToTitle);
                 break;
@@ -367,6 +356,17 @@ public class SettingsMenu : MonoBehaviour
         });
         screenCaption = screen.GetComponentInChildren<TMP_Text>();
         screen.interactable = !Application.isEditor;
+
+        Vector2Int[] resolutions = GamePreferences.GetResolutions();
+        int resolutionIndex = GamePreferences.GetResolutionIndex(resolutions);
+        TMP_Text resolutionCaption = null;
+        Button resolution = CreateButton(content, ResolutionLabel(resolutions[resolutionIndex]), () =>
+        {
+            resolutionIndex = (resolutionIndex + 1) % resolutions.Length;
+            GamePreferences.SetResolution(resolutions[resolutionIndex]);
+            resolutionCaption.text = ResolutionLabel(resolutions[resolutionIndex]);
+        });
+        resolutionCaption = resolution.GetComponentInChildren<TMP_Text>();
         CreateButton(content, "조작 안내", () => Render(Page.Controls));
         CreateButton(content, "뒤로", () =>
         {
@@ -382,6 +382,8 @@ public class SettingsMenu : MonoBehaviour
         if (Application.isEditor) return "화면 모드 · 빌드에서 변경 가능";
         return GamePreferences.Fullscreen ? "화면 모드 · 전체 화면" : "화면 모드 · 창 모드";
     }
+
+    private static string ResolutionLabel(Vector2Int size) => $"해상도 · {size.x} × {size.y}";
 
     private void PlayPreview(TMP_Text sample)
     {
@@ -445,6 +447,16 @@ public class SettingsMenu : MonoBehaviour
         handle.sizeDelta = new Vector2(24f, 0f);
         Image knob = handle.gameObject.AddComponent<Image>();
         knob.color = AccentColor;
+        if (skin != null && skin.sliderHandle != null)
+        {
+            handle.sizeDelta = new Vector2(32f, 10f);
+            handleArea.offsetMin = new Vector2(16f, 0f);
+            handleArea.offsetMax = new Vector2(-16f, 0f);
+            knob.sprite = skin.sliderHandle;
+            knob.type = Image.Type.Simple;
+            knob.preserveAspect = true;
+            knob.color = Color.white;
+        }
 
         Slider slider = bar.gameObject.AddComponent<Slider>();
         slider.targetGraphic = knob;
@@ -471,7 +483,9 @@ public class SettingsMenu : MonoBehaviour
     private Button CreateButton(Transform parent, string label, UnityEngine.Events.UnityAction click)
     {
         RectTransform rect = CreateRect(label, parent);
-        rect.gameObject.AddComponent<LayoutElement>().preferredHeight = 56f;
+        LayoutElement buttonLayout = rect.gameObject.AddComponent<LayoutElement>();
+        buttonLayout.minHeight = 88f;
+        buttonLayout.preferredHeight = 88f;
         Image background = rect.gameObject.AddComponent<Image>();
         background.color = ButtonColor;
 
@@ -482,6 +496,8 @@ public class SettingsMenu : MonoBehaviour
         colors.selectedColor = new Color(1.35f, 1.35f, 1.35f);
         colors.colorMultiplier = 1.2f;
         button.colors = colors;
+        if (skin != null)
+            skin.ApplyButton(button);
         button.onClick.AddListener(click);
 
         RectTransform textRect = CreateText(rect, label, 30f).rectTransform;

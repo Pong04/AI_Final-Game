@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
@@ -13,6 +13,16 @@ public class MashGameManager : MonoBehaviour
     public TMP_Text percentText;
     public TMP_Text countText;
     public TMP_Text timerText;
+
+    [Header("경고 이미지")]
+    public Image warningImage;
+    public RectTransform mashVisual;
+    private RectTransform warningRect;
+    private Vector2 warningPosition;
+    private Vector3 warningScale;
+    private Quaternion warningRotation;
+    private Color warningColor;
+    private float warningElapsed;
 
     [Header("결과창")]
     public GameObject resultPanel;
@@ -31,6 +41,9 @@ public class MashGameManager : MonoBehaviour
     [Header("하트 판정")]
     [Range(0f, 100f)] public float checkpointPercent = 50f;
 
+    public UnityEngine.UI.Image heartsImage;
+    public Sprite[] heartSprites;
+    private HeartBeatUI heartBeat;
     public MiniGameSceneFlow sceneFlow;
 
     private float currentGauge;
@@ -46,6 +59,7 @@ public class MashGameManager : MonoBehaviour
         remainingTime = timeLimit;
         pressCount = 0;
         hearts = StoryRules.FullHearts;
+        heartBeat = HeartBeatUI.Attach(heartsImage, hearts);
         nextCheckpoint = 1;
         isFinished = false;
 
@@ -64,6 +78,14 @@ public class MashGameManager : MonoBehaviour
             resultText.gameObject.SetActive(true);
         }
 
+        if (warningImage != null)
+        {
+            warningRect = warningImage.rectTransform;
+            warningPosition = warningRect.anchoredPosition;
+            warningScale = warningRect.localScale;
+            warningRotation = warningRect.localRotation;
+            warningColor = warningImage.color;
+        }
         UpdateUI();
     }
 
@@ -85,6 +107,8 @@ public class MashGameManager : MonoBehaviour
         if (isFinished)
             return;
 
+        AnimateWarning();
+
         remainingTime = Mathf.Max(
             0f,
             remainingTime - Time.deltaTime
@@ -100,6 +124,7 @@ public class MashGameManager : MonoBehaviour
         if (spacePressed)
         {
             pressCount++;
+            if (mashVisual != null) UIPresentation.Pulse(mashVisual.gameObject, 0.018f);
 
             currentGauge = Mathf.Clamp(
                 currentGauge + increasePerPress,
@@ -127,25 +152,66 @@ public class MashGameManager : MonoBehaviour
         UpdateUI();
     }
 
+    private void AnimateWarning()
+    {
+        if (warningRect == null) return;
+        warningElapsed += Time.deltaTime;
+        // Two soft warning pulses per second, with a small rocking motion.
+        float wave = Mathf.Sin(warningElapsed * Mathf.PI * 4f);
+        Color color = warningColor;
+        color.a *= 0.7f + 0.3f * wave;
+        warningImage.color = color;
+        warningRect.localScale = warningScale * (1f + 0.05f * wave);
+        warningRect.anchoredPosition = warningPosition + Vector2.up * (4f * wave);
+        warningRect.localRotation = warningRotation * Quaternion.Euler(0f, 0f,
+            Mathf.Sin(warningElapsed * Mathf.PI * 6f) * 3f);
+    }
+
+    private void ResetWarning()
+    {
+        if (warningRect == null || warningImage == null) return;
+        warningImage.color = warningColor;
+        warningRect.anchoredPosition = warningPosition;
+        warningRect.localScale = warningScale;
+        warningRect.localRotation = warningRotation;
+    }
+
+    private void OnDisable() => ResetWarning();
+
+    private int shownHearts = -1, shownCount = -1, shownPercent = -1, shownTenths = -1;
+    private float shownTarget = -1f;
+
     private void UpdateUI()
     {
+        if (heartBeat != null) heartBeat.SetHearts(hearts);
         powerGauge.value = currentGauge;
+        int percent = Mathf.FloorToInt(currentGauge);
+        int tenths = Mathf.RoundToInt(remainingTime * 10f);
+        if (shownHearts == hearts && shownCount == pressCount && shownPercent == percent &&
+            shownTenths == tenths && shownTarget == checkpointPercent)
+            return;
+        shownHearts = hearts;
+        shownCount = pressCount;
+        shownPercent = percent;
+        shownTenths = tenths;
+        shownTarget = checkpointPercent;
+
+        if (heartsImage != null && heartSprites != null && heartSprites.Length == 4)
+            heartsImage.sprite = heartSprites[Mathf.Clamp(hearts, 0, 3)];
 
         if (percentText != null)
         {
-            percentText.text =
-                Mathf.FloorToInt(currentGauge) + "% / 목표 " + checkpointPercent + "%";
+            percentText.SetText("{0}% / 목표 {1}%", Mathf.FloorToInt(currentGauge), checkpointPercent);
         }
 
         if (countText != null)
         {
-            countText.text = "연타 ×" + pressCount + " / 하트 " + hearts;
+            countText.SetText("연타 ×{0} / 하트 {1}", pressCount, hearts);
         }
 
         if (timerText != null)
         {
-            timerText.text =
-                "TIME : " + remainingTime.ToString("F1");
+            timerText.SetText("TIME : {0:1}", remainingTime);
         }
     }
 
@@ -155,6 +221,8 @@ public class MashGameManager : MonoBehaviour
             return;
 
         isFinished = true;
+        if (heartBeat != null) heartBeat.Stop();
+        ResetWarning();
         UpdateUI();
 
         Grade grade = StoryRules.GradeForHearts(hearts);
@@ -176,6 +244,7 @@ public class MashGameManager : MonoBehaviour
                 "연타 횟수 : " + pressCount + "회\n\n";
         }
 
+        UIPresentation.ShowResult(resultPanel, resultText, grade, hearts, sceneFlow, 1);
         if (sceneFlow != null)
         {
             sceneFlow.OnGameFinished(hearts);

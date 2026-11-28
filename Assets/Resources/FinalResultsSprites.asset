@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 990b219740ce44fc93d6464bcefb6ff7, type: 3}
+  m_Name: FinalResultsSprites
+  m_EditorClassIdentifier: Assembly-CSharp::ResultsSpriteSet
+  frame: {fileID: 21300000, guid: 7a0ebb42a9bb4d7db57b45954f6798ac, type: 3}
+  header: {fileID: 21300000, guid: f9ae2e82d7fb4e1ea351aafbf68f578d, type: 3}
+  leftPanel: {fileID: 21300000, guid: 254fb88d1e7f41d7b580e7e5b254993f, type: 3}
+  row: {fileID: 21300000, guid: f6807aa2420e4a7eaf5aee549644ac6a, type: 3}
+  rightPanel: {fileID: 21300000, guid: f23e923b5d294cbbb649b8e6b6899388, type: 3}
+  footer: {fileID: 21300000, guid: a12fc512cc374223816cdf012f4b9464, type: 3}
+  blueValue: {fileID: 21300000, guid: f56c98abe2e14339b64a30933defb974, type: 3}
+  goldValue: {fileID: 21300000, guid: b365b5a96a4246ee991bd930e22e6543, type: 3}
+  caption: {fileID: 21300000, guid: 6b4e89bc4e364281bb82b438c58a6c1c, type: 3}
+  professor: {fileID: 21300000, guid: ade35c61d39f462a8d9e30848ee8cc4d, type: 3}
+  heart: {fileID: 21300000, guid: a17359efe5e140d1b8b0f72339c22d74, type: 3}
+  calendar: {fileID: 21300000, guid: 1e1b8416f2d340b69ccf002e6ffdfe7b, type: 3}
+  ring: {fileID: 21300000, guid: eb04f834369b48bfb7d53dcb16bed19c, type: 3}
+  sparkLeft: {fileID: 21300000, guid: 5b3eb64cce66437aa23c806cc43d4bb2, type: 3}
+  sparkRight: {fileID: 21300000, guid: 06a3bca8b1d54cafb0eabfe278681099, type: 3}
+  progress: {fileID: 21300000, guid: b5bbb9a06f3943178e0a99a01662c8c9, type: 3}
+  divider: {fileID: 21300000, guid: 62fd34d3b127437e847b67c263ac4183, type: 3}
+  gradeIcon: {fileID: 21300000, guid: 29ef0422047f46408a72dec39d7017da, type: 3}

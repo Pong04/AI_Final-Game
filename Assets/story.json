@@ -5,47 +5,124 @@
       "introLines": [
         {
           "speaker": "",
-          "dialogue": "주인공의 자취방 / 오전 8시 45분"
+          "dialogue": "주인공의 자취방 / 오전 8시 45분",
+          "background": "ep1/s03 자취방 침대",
+          "portrait": "",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "",
-          "dialogue": "삐비빅- 삐비빅-"
+          "dialogue": "삐비빅- 삐비빅-",
+          "background": "ep1/s03 책상 위 핸드폰",
+          "portrait": "",
+          "illustration": "S03/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "으음… 조금만 더…"
+          "dialogue": "으음… 조금만 더…",
+          "background": "ep1/s03 자취방 침대",
+          "portrait": "S03/2",
+          "illustration": "S03/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "……어? 잠깐만."
+          "dialogue": "……어? 잠깐만.",
+          "background": "ep1/s03 자취방 침대",
+          "portrait": "S03/3",
+          "illustration": "S03/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "지금 몇 시야?!?!"
+          "dialogue": "지금 몇 시야?!?!",
+          "background": "ep1/s03 책상 위 핸드폰",
+          "portrait": "S03/3",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "망했다아아아!!!"
+          "dialogue": "망했다아아아!!!",
+          "background": "ep1/s03 자취방",
+          "portrait": "S03/3",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "어제 출석 조심하라고 그렇게 들었는데!!!"
+          "dialogue": "어제 출석 조심하라고 그렇게 들었는데!!!",
+          "background": "ep1/s03 자취방",
+          "portrait": "S03/4-2",
+          "illustration": "S03/4-1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "일단 학교부터 가야 해!!!"
+          "dialogue": "일단 학교부터 가야 해!!!",
+          "background": "ep1/s03 자취방",
+          "portrait": "S03/4-2",
+          "illustration": "S03/4-1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "헉헉… 어찌저찌 정문까진 왔는데 인문대까지 왜 이렇게 먼 거야…"
+          "dialogue": "헉헉… 어찌저찌 정문까진 왔는데 인문대까지 왜 이렇게 먼 거야…",
+          "background": "ep1/s04 학교 정문",
+          "portrait": "S04/1",
+          "illustration": "S04/2",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "9시 1교시 전공필수… 출석 부르기까지 5분."
+          "dialogue": "9시 1교시 전공필수… 출석 부르기까지 5분.",
+          "background": "ep1/s04 학교 정문",
+          "portrait": "S04/3",
+          "illustration": "S04/2",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "이대로면 지각 확정인데 어떡하지…?! 누구한테라도 연락을 해둘까?"
+          "dialogue": "이대로면 지각 확정인데 어떡하지…?! 누구한테라도 연락을 해둘까?",
+          "background": "ep1/s04 학교 정문",
+          "portrait": "S04/3",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "choices": [
@@ -54,7 +131,14 @@
           "lines": [
             {
               "speaker": "주인공",
-              "dialogue": "연락할 시간에 한 걸음이라도 더 뛰자!"
+              "dialogue": "연락할 시간에 한 걸음이라도 더 뛰자!",
+              "background": "ep1/s05 a선택 학교 정문",
+              "portrait": "S03/5",
+              "illustration": "",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             }
           ]
         },
@@ -63,15 +147,36 @@
           "lines": [
             {
               "speaker": "주인공",
-              "dialogue": "(전화) 지훈아! 나 지금 정문인데 교수님 들어오셨어?"
+              "dialogue": "(전화) 지훈아! 나 지금 정문인데 교수님 들어오셨어?",
+              "background": "ep1/s05 b선택 학교 정문",
+              "portrait": "S05/2-2",
+              "illustration": "S05/1",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             },
             {
               "speaker": "지훈",
-              "dialogue": "아직! 근데 복도에서 목소리 들려. 3분 안에 와라!"
+              "dialogue": "아직! 근데 복도에서 목소리 들려. 3분 안에 와라!",
+              "background": "ep1/s05 b선택 강의실",
+              "portrait": "S05/2-1",
+              "illustration": "",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             },
             {
               "speaker": "주인공",
-              "dialogue": "으아아 알았어!!"
+              "dialogue": "으아아 알았어!!",
+              "background": "ep1/s05 b선택 학교 정문",
+              "portrait": "S05/2-2",
+              "illustration": "",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             }
           ]
         },
@@ -80,15 +185,36 @@
           "lines": [
             {
               "speaker": "주인공",
-              "dialogue": "(전화) 교수님, 안녕하세요. 저 OO입니다. 죄송하지만 오늘 조금 늦을 것 같습니다…"
+              "dialogue": "(전화) 교수님, 안녕하세요. 저 OO입니다. 죄송하지만 오늘 조금 늦을 것 같습니다…",
+              "background": "ep1/s05 c선택 학교 정문",
+              "portrait": "S05/3-2",
+              "illustration": "S05/3-1",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             },
             {
               "speaker": "교수님",
-              "dialogue": "미리 연락해줘서 고맙네. 출석 부르기 전까지만 오면 인정해주지. 서두르게."
+              "dialogue": "미리 연락해줘서 고맙네. 출석 부르기 전까지만 오면 인정해주지. 서두르게.",
+              "background": "ep1/s05 c선택 교수 연구실",
+              "portrait": "S21/5-1",
+              "illustration": "S05/3-1",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             },
             {
               "speaker": "주인공",
-              "dialogue": "네! 최대한 빨리 가겠습니다!"
+              "dialogue": "네! 최대한 빨리 가겠습니다!",
+              "background": "ep1/s05 c선택 학교 정문",
+              "portrait": "S05/3-2",
+              "illustration": "S05/3-1",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             }
           ]
         }
@@ -96,7 +222,14 @@
       "afterChoiceLines": [
         {
           "speaker": "",
-          "dialogue": "캠퍼스를 가로질러 강의실까지 도착하라!"
+          "dialogue": "캠퍼스를 가로질러 강의실까지 도착하라!",
+          "background": "ep1/s06 캠퍼스 길",
+          "portrait": "",
+          "illustration": "S03/5",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "hasMinigame": true,
@@ -104,49 +237,119 @@
       "resultIntroLines": [
         {
           "speaker": "",
-          "dialogue": "결과 화면 – 출석 등급: {grade}"
+          "dialogue": "결과 화면 – 출석 등급: {grade}",
+          "background": "ep1/s08 강의실",
+          "portrait": "",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "resultA": [
         {
           "speaker": "",
-          "dialogue": "출석 부르기 전, 여유 있게 자리에 앉는 주인공"
+          "dialogue": "출석 부르기 전, 여유 있게 자리에 앉는 주인공",
+          "background": "ep1/s07 a결과 강의실",
+          "portrait": "S07/1",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "지훈",
-          "dialogue": "(속삭이며) 오, 생각보다 빨리 왔네?"
+          "dialogue": "(속삭이며) 오, 생각보다 빨리 왔네?",
+          "background": "ep1/s07 a결과 강의실",
+          "portrait": "S07/2",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "후… 이 정도면 선방이지."
+          "dialogue": "후… 이 정도면 선방이지.",
+          "background": "ep1/s07 a결과 강의실",
+          "portrait": "S07/3",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "resultB": [
         {
           "speaker": "",
-          "dialogue": "출석을 부르는 도중, 강의실 뒷문을 살며시 여는 주인공"
+          "dialogue": "출석을 부르는 도중, 강의실 뒷문을 살며시 여는 주인공",
+          "background": "ep1/s07 b결과 강의실 뒷문",
+          "portrait": "S07/1",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "교수님",
-          "dialogue": "…OO?"
+          "dialogue": "…OO?",
+          "background": "ep1/s07 b결과 강의실",
+          "portrait": "S07/4",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "네! 여기 있습니다!"
+          "dialogue": "네! 여기 있습니다!",
+          "background": "ep1/s07 b결과 강의실",
+          "portrait": "S07/5",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "지훈",
-          "dialogue": "(속삭이며) 와… 진짜 간당간당했다."
+          "dialogue": "(속삭이며) 와… 진짜 간당간당했다.",
+          "background": "ep1/s07 b결과 강의실",
+          "portrait": "S07/6",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "resultF": [
         {
           "speaker": "교수님",
-          "dialogue": "OO… 출석은 이미 다 불렀네. 오늘은 지각 처리하겠네."
+          "dialogue": "OO… 출석은 이미 다 불렀네. 오늘은 지각 처리하겠네.",
+          "background": "ep1/s07 f결과 강의실",
+          "portrait": "S07/4",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "(속마음) 첫 수업부터 이러면 안 되는데…"
+          "dialogue": "(속마음) 첫 수업부터 이러면 안 되는데…",
+          "background": "ep1/s07 f결과 강의실",
+          "portrait": "S07/5",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "failEndsGame": false,
@@ -154,15 +357,36 @@
       "outroLines": [
         {
           "speaker": "교수님",
-          "dialogue": "아, 그리고 다음 주부터 조별과제 시작이네. 조 편성은 오늘 저녁에 공지하겠네."
+          "dialogue": "아, 그리고 다음 주부터 조별과제 시작이네. 조 편성은 오늘 저녁에 공지하겠네.",
+          "background": "ep1/s08 강의실",
+          "portrait": "S07/4",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "조별과제… 출석 하나 넘기니까 산이 또 하나 있네…"
+          "dialogue": "조별과제… 출석 하나 넘기니까 산이 또 하나 있네…",
+          "background": "ep1/s08 강의실",
+          "portrait": "S08/2",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "",
-          "dialogue": "EP.1 클리어!"
+          "dialogue": "EP.1 클리어!",
+          "background": "ep1/s08 강의실",
+          "portrait": "",
+          "illustration": "S08/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ]
     },
@@ -171,27 +395,146 @@
       "introLines": [
         {
           "speaker": "",
-          "dialogue": "일주일 후 / 주인공의 자취방, 밤 11시"
+          "dialogue": "일주일 후 / 주인공의 자취방, 밤 11시",
+          "background": "ep2/s09 자취방",
+          "portrait": "",
+          "illustration": "S09/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "(단톡방) 자료조사 각자 맡은 부분, 내일까지 올려주실 수 있을까요?"
+          "dialogue": "(단톡방) 자료조사 각자 맡은 부분, 내일까지 올려주실 수 있을까요?",
+          "background": "ep2/s09 핸드폰 화면",
+          "portrait": "S09/3",
+          "illustration": "S09/2",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "조원A",
-          "dialogue": "(단톡방) 앗 죄송해요ㅠㅠ 이번 주 다른 과목 시험이 있어서…"
+          "dialogue": "(단톡방) 앗 죄송해요ㅠㅠ 이번 주 다른 과목 시험이 있어서…",
+          "background": "ep2/s09 핸드폰 화면",
+          "portrait": "",
+          "illustration": "S09/2",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "",
-          "dialogue": "조원B, 조원C는 읽고 답이 없다."
+          "dialogue": "조원B, 조원C는 읽고 답이 없다.",
+          "background": "ep2/s09 핸드폰 화면",
+          "portrait": "",
+          "illustration": "S09/2",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "공지 올린 지 사흘째인데… 마감은 금요일이고, 기말고사도 코앞이고."
+          "dialogue": "공지 올린 지 사흘째인데… 마감은 금요일이고, 기말고사도 코앞이고.",
+          "background": "ep2/s10 자취방",
+          "portrait": "S09/3",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "이걸… 어떻게 해야 하지?"
+          "dialogue": "이걸… 어떻게 해야 하지?",
+          "background": "ep2/s10 자취방",
+          "portrait": "S09/3",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "",
+          "dialogue": "지이잉- 핸드폰 진동. 화면에 ‘지훈’이 뜬다.",
+          "background": "ep2/s09 자취방",
+          "portrait": "",
+          "illustration": "S05/3-1",
+          "choiceEpisode": 0,
+          "choiceIndex": 1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "지훈",
+          "dialogue": "(전화) 조원들 잠수 탔다며? 과방에 소문 다 났어.",
+          "background": "ep2/s09 자취방",
+          "portrait": "S14/1-1",
+          "illustration": "",
+          "choiceEpisode": 0,
+          "choiceIndex": 1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "주인공",
+          "dialogue": "…그걸 어떻게 알았어?",
+          "background": "ep2/s09 자취방",
+          "portrait": "S09/3",
+          "illustration": "",
+          "choiceEpisode": 0,
+          "choiceIndex": 1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "지훈",
+          "dialogue": "아침에 너 지각할 때 전화 받아준 게 누군데. 내가 아는 선배 작년 자료 있거든. 보내줄까?",
+          "background": "ep2/s09 자취방",
+          "portrait": "S14/1-1",
+          "illustration": "",
+          "choiceEpisode": 0,
+          "choiceIndex": 1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "주인공",
+          "dialogue": "…진짜? 살았다.",
+          "background": "ep2/s09 자취방",
+          "portrait": "S09/3",
+          "illustration": "",
+          "choiceEpisode": 0,
+          "choiceIndex": 1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "",
+          "dialogue": "카톡으로 파일이 도착한다. ‘선배_조별과제_최종_진짜최종.hwp’",
+          "background": "ep2/s09 핸드폰 화면",
+          "portrait": "",
+          "illustration": "S11/4",
+          "choiceEpisode": 0,
+          "choiceIndex": 1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "주인공",
+          "dialogue": "자료는 생겼는데… 조원들은 어쩌지?",
+          "background": "ep2/s09 자취방",
+          "portrait": "S09/3",
+          "illustration": "",
+          "choiceEpisode": 0,
+          "choiceIndex": 1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "choices": [
@@ -200,11 +543,25 @@
           "lines": [
             {
               "speaker": "주인공",
-              "dialogue": "…그냥 내가 다 하는 게 빠르겠다. 기다리다간 마감 놓쳐."
+              "dialogue": "…그냥 내가 다 하는 게 빠르겠다. 기다리다간 마감 놓쳐.",
+              "background": "ep2/s11 a결과 자취방",
+              "portrait": "S11/1-1",
+              "illustration": "S11/1-2",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             },
             {
               "speaker": "",
-              "dialogue": "쌓여가는 에너지드링크 캔, 밤이 새도록 꺼지지 않는 노트북 불빛"
+              "dialogue": "쌓여가는 에너지드링크 캔, 밤이 새도록 꺼지지 않는 노트북 불빛",
+              "background": "ep2/s11 a결과 자취방",
+              "portrait": "",
+              "illustration": "S11/2-3",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             }
           ]
         },
@@ -213,19 +570,47 @@
           "lines": [
             {
               "speaker": "주인공",
-              "dialogue": "(단톡방) 다들 바쁘신 거 알아요! 대신 역할을 작게 나눠볼게요. A님은 자료 2개만, B님은 표지랑 목차, C님은 결론 정리 부탁드려요. 내일 밤 9시에 10분만 줌으로 확인해요!"
+              "dialogue": "(단톡방) 다들 바쁘신 거 알아요! 대신 역할을 작게 나눠볼게요. A님은 자료 2개만, B님은 표지랑 목차, C님은 결론 정리 부탁드려요. 내일 밤 9시에 10분만 줌으로 확인해요!",
+              "background": "ep2/s11 b결과 핸드폰 화면",
+              "portrait": "S09/3",
+              "illustration": "S11/4",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             },
             {
               "speaker": "조원A",
-              "dialogue": "헉 그 정도면 할 수 있어요! 내일까지 올릴게요!"
+              "dialogue": "헉 그 정도면 할 수 있어요! 내일까지 올릴게요!",
+              "background": "ep2/s11 b결과 핸드폰 화면",
+              "portrait": "",
+              "illustration": "S11/4",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             },
             {
               "speaker": "조원B",
-              "dialogue": "답 늦어서 죄송해요… 목차 제가 할게요!"
+              "dialogue": "답 늦어서 죄송해요… 목차 제가 할게요!",
+              "background": "ep2/s11 b결과 핸드폰 화면",
+              "portrait": "",
+              "illustration": "S11/4",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             },
             {
               "speaker": "주인공",
-              "dialogue": "휴… 진작 이렇게 말할걸."
+              "dialogue": "휴… 진작 이렇게 말할걸.",
+              "background": "ep2/s11 b결과 자취방",
+              "portrait": "S11/5",
+              "illustration": "S11/4",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             }
           ]
         }
@@ -233,7 +618,14 @@
       "afterChoiceLines": [
         {
           "speaker": "",
-          "dialogue": "마감 전까지 보고서를 완성하라!"
+          "dialogue": "스페이스 연타로 과제를 완성하라!",
+          "background": "ep2/s09 자취방",
+          "portrait": "",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "hasMinigame": true,
@@ -241,86 +633,289 @@
       "resultIntroLines": [
         {
           "speaker": "",
-          "dialogue": "결과 화면 – 조별과제 등급: {grade}"
+          "dialogue": "결과 화면 – 조별과제 등급: {grade}",
+          "background": "ep2/s12 노트북 화면",
+          "portrait": "",
+          "illustration": "S13/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "resultA": [
         {
           "speaker": "",
-          "dialogue": "‘과제 제출이 완료되었습니다.’"
+          "dialogue": "‘과제 제출이 완료되었습니다.’",
+          "background": "ep2/s13 b결과 노트북 화면",
+          "portrait": "",
+          "illustration": "S13/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "조원A",
-          "dialogue": "(단톡방) 와 보고서 퀄리티 미쳤다… 고생 많으셨어요!!"
+          "dialogue": "(단톡방) 와 보고서 퀄리티 미쳤다… 고생 많으셨어요!!",
+          "background": "ep2/s13 a결과 핸드폰 화면",
+          "portrait": "",
+          "illustration": "S13/2",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "제출 완료…! 이건 진짜 잘 썼다."
+          "dialogue": "제출 완료…! 이건 진짜 잘 썼다.",
+          "background": "ep2/s13 a결과 자취방",
+          "portrait": "S13/3",
+          "illustration": "S13/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "resultB": [
         {
           "speaker": "",
-          "dialogue": "‘과제 제출이 완료되었습니다.’"
+          "dialogue": "‘과제 제출이 완료되었습니다.’",
+          "background": "ep2/s13 b결과 노트북 화면",
+          "portrait": "",
+          "illustration": "S13/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "오타가 좀 있었던 것 같은데… 그래도 냈다!"
+          "dialogue": "오타가 좀 있었던 것 같은데… 그래도 냈다!",
+          "background": "ep2/s13 b결과 자취방",
+          "portrait": "S11/5",
+          "illustration": "S13/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "resultF": [
         {
           "speaker": "",
-          "dialogue": "‘제출 기한이 지났습니다.’"
+          "dialogue": "‘제출 기한이 지났습니다.’",
+          "background": "ep2/s13 f결과 노트북 화면",
+          "portrait": "",
+          "illustration": "S13/4",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "1분… 딱 1분 늦었는데…!"
+          "dialogue": "1분… 딱 1분 늦었는데…!",
+          "background": "ep2/s13 f결과 자취방",
+          "portrait": "S13/5",
+          "illustration": "S13/4",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "failEndsGame": true,
       "failEndingLines": [
         {
           "speaker": "",
-          "dialogue": "사흘 후 / 주인공의 자취방"
+          "dialogue": "사흘 후 / 주인공의 자취방",
+          "background": "ep2/end000 자취방",
+          "portrait": "",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "학사관리처 직원",
-          "dialogue": "(전화) OO 학생, 전공필수 과목 조별과제 미제출로 F가 확정됐습니다."
+          "dialogue": "(전화) OO 학생, 전공필수 과목 조별과제 미제출로 F가 확정됐습니다.",
+          "background": "ep2/end000 자취방",
+          "portrait": "",
+          "illustration": "S05/3-1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "학사관리처 직원",
-          "dialogue": "지난 학기 학사경고까지 누적돼서… 이번 학기 제적 대상입니다."
+          "dialogue": "지난 학기 학사경고까지 누적돼서… 이번 학기 제적 대상입니다.",
+          "background": "ep2/end000 자취방",
+          "portrait": "",
+          "illustration": "S05/3-1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "제, 제적이요…? 졸업이 아니라… 제적…?"
+          "dialogue": "제, 제적이요…? 졸업이 아니라… 제적…?",
+          "background": "ep2/end000 자취방",
+          "portrait": "S13/5",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "(멍하니) 조별과제 하나 때문에… 4년이…"
+          "dialogue": "(멍하니) 조별과제 하나 때문에… 4년이…",
+          "background": "ep2/end000 자취방",
+          "portrait": "S13/5",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "",
-          "dialogue": "ENDING 00 – 제적은 내 운명..."
+          "dialogue": "ENDING 04 – 제적은 내 운명...",
+          "background": "ep2/end000 자취방",
+          "portrait": "",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "outroLines": [
         {
-          "speaker": "지훈",
-          "dialogue": "야, 조별과제 끝났다며? 고생했다. 근데 너 기말 범위 어디까지 봤어?"
+          "speaker": "",
+          "dialogue": "학교 카페 앞. 커피를 들고 나오던 학사관리처 직원과 눈이 마주친다.",
+          "background": "ep2/s14 학교 카페",
+          "portrait": "",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "학사관리처 직원",
+          "dialogue": "어, OO 학생? 요즘은 출석 잘 하고 있어요?",
+          "background": "ep2/s14 학교 카페",
+          "portrait": "",
+          "illustration": "",
+          "gradeEpisode": 0,
+          "gradeState": 1,
+          "choiceEpisode": -1,
+          "choiceIndex": -1
         },
         {
           "speaker": "주인공",
-          "dialogue": "…기말? 벌써?"
+          "dialogue": "네! …아마도요.",
+          "background": "ep2/s14 학교 카페",
+          "portrait": "S09/3",
+          "illustration": "",
+          "gradeEpisode": 0,
+          "gradeState": 1,
+          "choiceEpisode": -1,
+          "choiceIndex": -1
+        },
+        {
+          "speaker": "학사관리처 직원",
+          "dialogue": "첫 수업부터 지각했다면서요? 조심하라고 했잖아요.",
+          "background": "ep2/s14 학교 카페",
+          "portrait": "",
+          "illustration": "",
+          "gradeEpisode": 0,
+          "gradeState": 2,
+          "choiceEpisode": -1,
+          "choiceIndex": -1
+        },
+        {
+          "speaker": "주인공",
+          "dialogue": "…그걸 어떻게 아세요?",
+          "background": "ep2/s14 학교 카페",
+          "portrait": "S09/3",
+          "illustration": "",
+          "gradeEpisode": 0,
+          "gradeState": 2,
+          "choiceEpisode": -1,
+          "choiceIndex": -1
+        },
+        {
+          "speaker": "학사관리처 직원",
+          "dialogue": "학사관리처는 다 알아요.",
+          "background": "ep2/s14 학교 카페",
+          "portrait": "",
+          "illustration": "",
+          "gradeEpisode": 0,
+          "gradeState": 2,
+          "choiceEpisode": -1,
+          "choiceIndex": -1
+        },
+        {
+          "speaker": "학사관리처 직원",
+          "dialogue": "졸업 요건 꼭 챙기고요. 졸업하는 날엔 웃으면서 봬야죠.",
+          "background": "ep2/s14 학교 카페",
+          "portrait": "",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "지훈",
-          "dialogue": "모레야."
+          "dialogue": "야, 조별과제 끝났다며? 고생했다. 근데 너 기말 범위 어디까지 봤어?",
+          "background": "ep2/s14 학교 카페",
+          "portrait": "S14/1-2",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "주인공",
+          "dialogue": "…기말? 벌써?",
+          "background": "ep2/s14 학교 카페",
+          "portrait": "S14/2",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "지훈",
+          "dialogue": "모레야.",
+          "background": "ep2/s14 학교 카페",
+          "portrait": "S14/1-1",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "",
-          "dialogue": "EP.2 클리어!"
+          "dialogue": "EP.2 클리어!",
+          "background": "ep2/s14 학교 카페",
+          "portrait": "",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ]
     },
@@ -329,23 +924,102 @@
       "introLines": [
         {
           "speaker": "",
-          "dialogue": "기말고사 D-1 / 도서관 열람실, 밤 10시"
-        },
-        {
-          "speaker": "주인공",
-          "dialogue": "(책장을 넘기며) 아직 범위가 반이나 남았는데… 이거 다 볼 수 있나?"
-        },
-        {
-          "speaker": "지훈",
-          "dialogue": "난 먼저 간다. 무리하지 마라. 내일 시험 보다가 졸면 끝이야."
+          "dialogue": "기말고사 D-1 / 도서관 열람실, 밤 10시",
+          "background": "ep3/s15 도서관 열람실",
+          "portrait": "",
+          "illustration": "S15/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "",
-          "dialogue": "안내방송: “열람실 이용 시간이 30분 남았습니다.”"
+          "dialogue": "전공책 위에 엎드려 있던 주인공이 화들짝 깬다. 볼에 형광펜 자국이 찍혀 있다.",
+          "background": "ep3/s15 도서관 열람실",
+          "portrait": "",
+          "illustration": "",
+          "choiceEpisode": 1,
+          "choiceIndex": 0,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "끝까지 다 보고 갈 거냐, 핵심만 보고 컨디션을 챙길 거냐…"
+          "dialogue": "조별과제 때 밤새운 게 아직도 안 풀렸나…",
+          "background": "ep3/s15 도서관 열람실",
+          "portrait": "S17/2",
+          "illustration": "",
+          "choiceEpisode": 1,
+          "choiceIndex": 0,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "",
+          "dialogue": "노트 필기는 세 줄에서 멈춰 있다.",
+          "background": "ep3/s15 도서관 열람실",
+          "portrait": "",
+          "illustration": "",
+          "choiceEpisode": 1,
+          "choiceIndex": 0,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "주인공",
+          "dialogue": "…정신 차리자. 시간 없어.",
+          "background": "ep3/s15 도서관 열람실",
+          "portrait": "S17/2",
+          "illustration": "",
+          "choiceEpisode": 1,
+          "choiceIndex": 0,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "주인공",
+          "dialogue": "(책장을 넘기며) 아직 범위가 반이나 남았는데… 이거 다 볼 수 있나?",
+          "background": "ep3/s15 도서관 열람실",
+          "portrait": "S15/5",
+          "illustration": "S15/2",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "지훈",
+          "dialogue": "난 먼저 간다. 무리하지 마라. 내일 시험 보다가 졸면 끝이야.",
+          "background": "ep3/s15 도서관 열람실",
+          "portrait": "S15/3",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "",
+          "dialogue": "안내방송: “열람실 이용 시간이 30분 남았습니다.”",
+          "background": "ep3/s15 도서관 열람실",
+          "portrait": "",
+          "illustration": "S15/4",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "주인공",
+          "dialogue": "끝까지 다 보고 갈 거냐, 핵심만 보고 컨디션을 챙길 거냐…",
+          "background": "ep3/s16 도서관 열람실",
+          "portrait": "S15/5",
+          "illustration": "S15/2",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "choices": [
@@ -354,11 +1028,25 @@
           "lines": [
             {
               "speaker": "주인공",
-              "dialogue": "오늘 밤은 안 잔다. 범위 끝까지 간다!"
+              "dialogue": "오늘 밤은 안 잔다. 범위 끝까지 간다!",
+              "background": "ep3/s17 자취방 밤",
+              "portrait": "S09/3",
+              "illustration": "S17/1-1",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             },
             {
               "speaker": "주인공",
-              "dialogue": "범위는 다 봤다… 근데 눈이… 안 떠져…"
+              "dialogue": "범위는 다 봤다… 근데 눈이… 안 떠져…",
+              "background": "ep3/s17 자취방 새벽",
+              "portrait": "S17/2",
+              "illustration": "S17/1-2",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             }
           ]
         },
@@ -367,11 +1055,25 @@
           "lines": [
             {
               "speaker": "주인공",
-              "dialogue": "외운 것만이라도 확실하게 하자. 오늘은 자자."
+              "dialogue": "외운 것만이라도 확실하게 하자. 오늘은 자자.",
+              "background": "ep3/s17 자취방 밤",
+              "portrait": "S17/2",
+              "illustration": "S17/3-2",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             },
             {
               "speaker": "주인공",
-              "dialogue": "개운하다! …근데 뒷부분은 거의 못 봤는데, 괜찮겠지?"
+              "dialogue": "개운하다! …근데 뒷부분은 거의 못 봤는데, 괜찮겠지?",
+              "background": "ep3/s17 자취방 아침",
+              "portrait": "S17/4",
+              "illustration": "",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             }
           ]
         }
@@ -379,15 +1081,36 @@
       "afterChoiceLines": [
         {
           "speaker": "교수님",
-          "dialogue": "책상 위에 필기구만 남기게. 시험 시간은 75분, 시작하지."
+          "dialogue": "책상 위에 필기구만 남기게. 시험 시간은 75분, 시작하지.",
+          "background": "ep3/s18 시험장",
+          "portrait": "S21/5-1",
+          "illustration": "S18/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "(속마음) …침착하자. 아는 것부터 맞춰 나가면 돼."
+          "dialogue": "(속마음) …침착하자. 아는 것부터 맞춰 나가면 돼.",
+          "background": "ep3/s18 시험장",
+          "portrait": "S18/2",
+          "illustration": "S18/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "",
-          "dialogue": "개념과 정의를 짝지어 시험을 풀어라!"
+          "dialogue": "기말고사 시험, 암기력을 뽑내 카드 짝을 맞춰라!",
+          "background": "ep3/s20 학교 복도 해질녘",
+          "portrait": "",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "hasMinigame": true,
@@ -395,29 +1118,64 @@
       "resultIntroLines": [
         {
           "speaker": "",
-          "dialogue": "결과 화면 – 기말고사 등급: {grade}"
+          "dialogue": "결과 화면 – 기말고사 등급: {grade}",
+          "background": "ep3/s18 시험장",
+          "portrait": "",
+          "illustration": "S19/1-1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "resultA": [
         {
           "speaker": "주인공",
-          "dialogue": "마지막 문제까지 다 쓰고… 검토까지 끝!"
+          "dialogue": "마지막 문제까지 다 쓰고… 검토까지 끝!",
+          "background": "ep3/s19 a결과 시험장",
+          "portrait": "S07/3",
+          "illustration": "S19/1-2",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "지훈",
-          "dialogue": "표정 보니까 시험 잘 봤네?"
+          "dialogue": "표정 보니까 시험 잘 봤네?",
+          "background": "ep3/s19 a결과 시험장 앞 복도",
+          "portrait": "S19/2",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "resultB": [
         {
           "speaker": "주인공",
-          "dialogue": "다 쓰긴 했는데… 두세 문제는 찍었어."
+          "dialogue": "다 쓰긴 했는데… 두세 문제는 찍었어.",
+          "background": "ep3/s19 b결과 시험장",
+          "portrait": "S19/3",
+          "illustration": "S19/1-1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "resultF": [
         {
           "speaker": "주인공",
-          "dialogue": "아… 마지막 장을 못 넘겼어…"
+          "dialogue": "아… 마지막 장을 못 넘겼어…",
+          "background": "ep3/s19 f결과 시험장",
+          "portrait": "S19/3",
+          "illustration": "S19/1-1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "failEndsGame": false,
@@ -425,15 +1183,102 @@
       "outroLines": [
         {
           "speaker": "",
-          "dialogue": "띠링- 메일 알림 ‘[졸업논문] 최종 상담 일정 안내 – 금요일 오후 2시, 교수 연구실’"
+          "dialogue": "시험이 끝난 뒤, 인문대 자판기 앞. 지훈이 캔커피 두 개를 뽑아 하나를 건넨다.",
+          "background": "ep3/s20 학교 복도 해질녘",
+          "portrait": "",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "지훈",
+          "dialogue": "야… 나 사실 이번 학기 진짜 위험해. 이거 망하면 한 학기 밀려.",
+          "background": "ep3/s20 학교 복도 해질녘",
+          "portrait": "S14/1-1",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "마지막… 관문이다."
+          "dialogue": "…너도?",
+          "background": "ep3/s20 학교 복도 해질녘",
+          "portrait": "S09/3",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "주인공",
+          "dialogue": "너 조별과제 때 나 도와줄 시간에 네 공부를 했어야지.",
+          "background": "ep3/s20 학교 복도 해질녘",
+          "portrait": "S09/3",
+          "illustration": "",
+          "choiceEpisode": 0,
+          "choiceIndex": 1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "지훈",
+          "dialogue": "그러게 말이다.",
+          "background": "ep3/s20 학교 복도 해질녘",
+          "portrait": "S14/1-1",
+          "illustration": "",
+          "choiceEpisode": 0,
+          "choiceIndex": 1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "지훈",
+          "dialogue": "같이 졸업하자. 혼자 남으면 쪽팔리잖아.",
+          "background": "ep3/s20 학교 복도 해질녘",
+          "portrait": "S14/1-1",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "",
-          "dialogue": "EP.3 클리어!"
+          "dialogue": "띠링- 메일 알림 ‘[졸업논문] 최종 상담 일정 안내 – 금요일 오후 2시, 교수 연구실’",
+          "background": "ep3/s20 핸드폰 화면",
+          "portrait": "",
+          "illustration": "S20/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "주인공",
+          "dialogue": "마지막… 관문이다.",
+          "background": "ep3/s20 학교 복도 해질녘",
+          "portrait": "S20/2",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "",
+          "dialogue": "EP.3 클리어!",
+          "background": "ep3/s20 학교 복도 해질녘",
+          "portrait": "",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ]
     },
@@ -442,31 +1287,146 @@
       "introLines": [
         {
           "speaker": "",
-          "dialogue": "금요일 오후 2시 / 교수 연구실"
+          "dialogue": "금요일 오후 2시 / 교수 연구실",
+          "background": "ep4/s21 교수 연구실 앞 복도(노크 장면)",
+          "portrait": "",
+          "illustration": "S21/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "교수님, OO입니다. 졸업논문 상담 받으러 왔습니다."
+          "dialogue": "교수님, OO입니다. 졸업논문 상담 받으러 왔습니다.",
+          "background": "ep4/s21 교수 연구실",
+          "portrait": "S21/4",
+          "illustration": "S21/2",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "교수님",
-          "dialogue": "(논문을 넘기며) 음… 주제는 좋네. 그런데 3장 분석의 근거가 약해. 선행연구 비교도 빠져 있고."
+          "dialogue": "(서류에서 눈을 들며) 아, 자네. 1교시에 지각한다고 미리 전화했던 그 학생이군.",
+          "background": "ep4/s21 교수 연구실",
+          "portrait": "S21/5-1",
+          "illustration": "",
+          "choiceEpisode": 0,
+          "choiceIndex": 2,
+          "gradeEpisode": 0,
+          "gradeState": 1
         },
         {
           "speaker": "주인공",
-          "dialogue": "아… 네…"
+          "dialogue": "그, 그걸 기억하세요…?",
+          "background": "ep4/s21 교수 연구실",
+          "portrait": "S09/3",
+          "illustration": "",
+          "choiceEpisode": 0,
+          "choiceIndex": 2,
+          "gradeEpisode": 0,
+          "gradeState": 1
         },
         {
           "speaker": "교수님",
-          "dialogue": "다음 주 최종 심사 전까지 보완해 오게. 이번이 마지막 기회일세."
+          "dialogue": "그런 학생은 드물거든. 앉게.",
+          "background": "ep4/s21 교수 연구실",
+          "portrait": "S21/5-1",
+          "illustration": "",
+          "choiceEpisode": 0,
+          "choiceIndex": 2,
+          "gradeEpisode": 0,
+          "gradeState": 1
+        },
+        {
+          "speaker": "교수님",
+          "dialogue": "(서류에서 눈을 들며) …1교시에 지각한다고 전화해 놓고, 결국 늦었던 그 학생이군.",
+          "background": "ep4/s21 교수 연구실",
+          "portrait": "S21/5-1",
+          "illustration": "",
+          "choiceEpisode": 0,
+          "choiceIndex": 2,
+          "gradeEpisode": 0,
+          "gradeState": 2
         },
         {
           "speaker": "주인공",
-          "dialogue": "일주일 안에 이걸 다 고칠 수 있을까…"
+          "dialogue": "그, 그건… 죄송합니다…",
+          "background": "ep4/s21 교수 연구실",
+          "portrait": "S09/3",
+          "illustration": "",
+          "choiceEpisode": 0,
+          "choiceIndex": 2,
+          "gradeEpisode": 0,
+          "gradeState": 2
+        },
+        {
+          "speaker": "교수님",
+          "dialogue": "그래도 연락은 했으니까. 오늘은 제시간에 왔군. 앉게.",
+          "background": "ep4/s21 교수 연구실",
+          "portrait": "S21/5-1",
+          "illustration": "",
+          "choiceEpisode": 0,
+          "choiceIndex": 2,
+          "gradeEpisode": 0,
+          "gradeState": 2
+        },
+        {
+          "speaker": "교수님",
+          "dialogue": "(논문을 넘기며) 음… 주제는 좋네. 그런데 3장 분석의 근거가 약해. 선행연구 비교도 빠져 있고.",
+          "background": "ep4/s21 빨간 펜 클로즈업 연구실",
+          "portrait": "S21/5-1",
+          "illustration": "S21/3",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "혼자 피드백을 분석해서 고쳐볼까, 아니면 교수님께 한 번 더 여쭤볼까?"
+          "dialogue": "아… 네…",
+          "background": "ep4/s21 교수 연구실",
+          "portrait": "S21/4",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "교수님",
+          "dialogue": "다음 주 최종 심사 전까지 보완해 오게. 이번이 마지막 기회일세.",
+          "background": "ep4/s21 교수 연구실",
+          "portrait": "S21/5-2",
+          "illustration": "S21/3",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "주인공",
+          "dialogue": "일주일 안에 이걸 다 고칠 수 있을까…",
+          "background": "ep4/s22 연구실 앞 복도",
+          "portrait": "S22/1",
+          "illustration": "S21/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
+        },
+        {
+          "speaker": "주인공",
+          "dialogue": "혼자 피드백을 분석해서 고쳐볼까, 아니면 교수님께 한 번 더 여쭤볼까?",
+          "background": "ep4/s22 연구실 앞 복도",
+          "portrait": "S22/2",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "choices": [
@@ -475,7 +1435,14 @@
           "lines": [
             {
               "speaker": "주인공",
-              "dialogue": "‘근거가 약하다’는 건… 데이터가 부족하다는 뜻이겠지? 일단 내가 해보자."
+              "dialogue": "‘근거가 약하다’는 건… 데이터가 부족하다는 뜻이겠지? 일단 내가 해보자.",
+              "background": "ep4/s23 a결과 포스트잇 자취방",
+              "portrait": "S22/2",
+              "illustration": "S23/1",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             }
           ]
         },
@@ -484,11 +1451,25 @@
           "lines": [
             {
               "speaker": "주인공",
-              "dialogue": "교수님, 피드백 주신 3장 관련해서 10분만 더 여쭤봐도 될까요?"
+              "dialogue": "교수님, 피드백 주신 3장 관련해서 10분만 더 여쭤봐도 될까요?",
+              "background": "ep4/s23 b결과 연구실",
+              "portrait": "S21/4",
+              "illustration": "S23/2",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             },
             {
               "speaker": "교수님",
-              "dialogue": "물론이지. 이렇게 다시 찾아오는 학생이 오히려 반갑네. 이 논문 두 편을 참고해 보게."
+              "dialogue": "물론이지. 이렇게 다시 찾아오는 학생이 오히려 반갑네. 이 논문 두 편을 참고해 보게.",
+              "background": "ep4/s23 b결과 연구실",
+              "portrait": "S23/3",
+              "illustration": "S21/2",
+              "choiceEpisode": -1,
+              "choiceIndex": -1,
+              "gradeEpisode": -1,
+              "gradeState": 0
             }
           ]
         }
@@ -496,15 +1477,36 @@
       "afterChoiceLines": [
         {
           "speaker": "",
-          "dialogue": "일주일 후 / 졸업논문 최종 심사장"
+          "dialogue": "일주일 후 / 졸업논문 최종 심사장",
+          "background": "ep4/s24 심사장 세미나실",
+          "portrait": "",
+          "illustration": "S24/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "교수님",
-          "dialogue": "그럼 발표 시작하지. 질문은 발표 후에 받겠네."
+          "dialogue": "그럼 발표 시작하지. 질문은 발표 후에 받겠네.",
+          "background": "ep4/s24 심사장 세미나실",
+          "portrait": "S23/3",
+          "illustration": "S24/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "",
-          "dialogue": "쏟아지는 질문을 피하며 끝까지 버텨라!"
+          "dialogue": "쏟아지는 질문을 피하며 끝까지 버텨라!",
+          "background": "ep4/s24 심사장 세미나실",
+          "portrait": "",
+          "illustration": "S24/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "hasMinigame": true,
@@ -512,37 +1514,86 @@
       "resultIntroLines": [
         {
           "speaker": "",
-          "dialogue": "결과 화면 – 졸업논문 등급: {grade}"
+          "dialogue": "결과 화면 – 졸업논문 등급: {grade}",
+          "background": "ep4/s24 심사장 세미나실",
+          "portrait": "",
+          "illustration": "S24/1",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "resultA": [
         {
           "speaker": "교수님",
-          "dialogue": "질문에 막힘이 없군. 지난번과는 완전히 다른 논문이야."
+          "dialogue": "질문에 막힘이 없군. 지난번과는 완전히 다른 논문이야.",
+          "background": "ep4/s25 a결과 심사장 세미나실",
+          "portrait": "S23/3",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "가, 감사합니다!!"
+          "dialogue": "가, 감사합니다!!",
+          "background": "ep4/s25 a결과 심사장 세미나실",
+          "portrait": "S07/3",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "resultB": [
         {
           "speaker": "교수님",
-          "dialogue": "몇 군데 아쉽지만… 통과로 하지. 수고했네."
+          "dialogue": "몇 군데 아쉽지만… 통과로 하지. 수고했네.",
+          "background": "ep4/s25 b결과 심사장 세미나실",
+          "portrait": "S23/3",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "(속마음) 휴… 살았다."
+          "dialogue": "(속마음) 휴… 살았다.",
+          "background": "ep4/s25 b결과 심사장 세미나실",
+          "portrait": "S08/2",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "resultF": [
         {
           "speaker": "교수님",
-          "dialogue": "…아직 보완할 부분이 많군. 이대로는 통과가 어렵겠네."
+          "dialogue": "…아직 보완할 부분이 많군. 이대로는 통과가 어렵겠네.",
+          "background": "ep4/s25 f결과 심사장 세미나실",
+          "portrait": "S21/5-2",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         },
         {
           "speaker": "주인공",
-          "dialogue": "……"
+          "dialogue": "……",
+          "background": "ep4/s25 f결과 심사장 세미나실",
+          "portrait": "S19/3",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ],
       "failEndsGame": false,
@@ -550,7 +1601,14 @@
       "outroLines": [
         {
           "speaker": "주인공",
-          "dialogue": "출석, 팀플, 시험, 논문… 할 수 있는 건 다 했어. 이제 결과만 남았다."
+          "dialogue": "출석, 팀플, 시험, 논문… 할 수 있는 건 다 했어. 이제 결과만 남았다.",
+          "background": "ep4/s26 학사관리처 복도",
+          "portrait": "S20/2",
+          "illustration": "",
+          "choiceEpisode": -1,
+          "choiceIndex": -1,
+          "gradeEpisode": -1,
+          "gradeState": 0
         }
       ]
     }
@@ -558,69 +1616,251 @@
   "finalIntroLines": [
     {
       "speaker": "학사관리처 직원",
-      "dialogue": "OO 학생, 최종 성적 확인됐습니다."
+      "dialogue": "OO 학생, 최종 성적 확인됐습니다.",
+      "background": "ep4/s27 학사관리처 내부",
+      "portrait": "",
+      "illustration": "S21/2",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
     },
     {
       "speaker": "",
-      "dialogue": "최종 성적표 – {report}"
+      "dialogue": "최종 성적표 – {report}",
+      "background": "ep4/s27 학사관리처 내부",
+      "portrait": "",
+      "illustration": "S21/2",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
     }
   ],
   "endingGraduate": [
     {
       "speaker": "학사관리처 직원",
-      "dialogue": "축하합니다. 졸업 요건 모두 충족입니다."
+      "dialogue": "축하합니다. 졸업 요건 모두 충족입니다.",
+      "background": "ep4/s28 end01 학사관리처 내부",
+      "portrait": "",
+      "illustration": "S21/2",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
     },
     {
       "speaker": "주인공",
-      "dialogue": "…진짜요? 진짜로요?!"
-    },
-    {
-      "speaker": "주인공",
-      "dialogue": "무사히… 졸업했다!!!"
+      "dialogue": "…진짜요? 진짜로요?!",
+      "background": "ep4/s28 end01 학사관리처 내부",
+      "portrait": "S04/3",
+      "illustration": "",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
     },
     {
       "speaker": "",
-      "dialogue": "ENDING 01 – 무사히 졸업"
+      "dialogue": "졸업식 날. 학사모를 삐딱하게 쓴 지훈이 다가온다.",
+      "background": "ep4/s28 end01 졸업식장",
+      "portrait": "",
+      "illustration": "",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
+    },
+    {
+      "speaker": "지훈",
+      "dialogue": "같이 졸업하자며. 진짜 했네.",
+      "background": "ep4/s28 end01 졸업식장",
+      "portrait": "S14/1-1",
+      "illustration": "",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
+    },
+    {
+      "speaker": "주인공",
+      "dialogue": "네가 한 말이잖아.",
+      "background": "ep4/s28 end01 졸업식장",
+      "portrait": "S09/3",
+      "illustration": "",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
+    },
+    {
+      "speaker": "주인공",
+      "dialogue": "무사히… 졸업했다!!!",
+      "background": "ep4/s28 end01 졸업식장",
+      "portrait": "S07/3",
+      "illustration": "",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
+    },
+    {
+      "speaker": "",
+      "dialogue": "ENDING 01 – 무사히 졸업",
+      "background": "ep4/s28 end01 졸업식장",
+      "portrait": "",
+      "illustration": "",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
     }
   ],
   "endingRepeat": [
     {
       "speaker": "학사관리처 직원",
-      "dialogue": "…아쉽지만 졸업 기준에 미달입니다. 다음 학기에 추가 등록하셔야 해요."
+      "dialogue": "…아쉽지만 졸업 기준에 미달입니다. 다음 학기에 추가 등록하셔야 해요.",
+      "background": "ep4/s29 end02 학사관리처 내부",
+      "portrait": "",
+      "illustration": "S21/2",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
     },
     {
       "speaker": "주인공",
-      "dialogue": "한 학기만… 더…"
+      "dialogue": "한 학기만… 더…",
+      "background": "ep4/s29 end02 학사관리처 복도",
+      "portrait": "S19/3",
+      "illustration": "",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
+    },
+    {
+      "speaker": "지훈",
+      "dialogue": "…야. 나도 한 학기 더 남았어.",
+      "background": "ep4/s29 end02 학사관리처 복도",
+      "portrait": "S14/1-1",
+      "illustration": "",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
+    },
+    {
+      "speaker": "지훈",
+      "dialogue": "같이 졸업하자고 했잖아. 다음 학기에 같이 듣자.",
+      "background": "ep4/s29 end02 학사관리처 복도",
+      "portrait": "S14/1-1",
+      "illustration": "",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
     },
     {
       "speaker": "주인공",
-      "dialogue": "(주먹을 불끈 쥐며) …다음 학기엔, 진짜로 무사히 졸업한다!!!"
+      "dialogue": "(주먹을 불끈 쥐며) …다음 학기엔, 진짜로 무사히 졸업한다!!!",
+      "background": "ep4/s29 end02 학사관리처 복도",
+      "portrait": "S09/3",
+      "illustration": "",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
     },
     {
       "speaker": "",
-      "dialogue": "ENDING 02 – 한 학기만 더..."
+      "dialogue": "ENDING 02 – 한 학기만 더...",
+      "background": "ep4/s29 end02 학사관리처 복도",
+      "portrait": "",
+      "illustration": "",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
     }
   ],
   "endingExcellent": [
     {
       "speaker": "학사관리처 직원",
-      "dialogue": "축하합니다. 성적이 아주 우수하네요. 졸업입니다."
+      "dialogue": "축하합니다. 성적이 아주 우수하네요. 졸업입니다.",
+      "background": "ep4/s30 end03 학사관리처 내부",
+      "portrait": "",
+      "illustration": "S21/2",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
     },
     {
       "speaker": "교수님",
-      "dialogue": "잘 버텼네, OO. 혹시 대학원 생각 있으면 연락하게. 자네 같은 학생이 필요하거든."
+      "dialogue": "잘 버텼네, OO. 혹시 대학원 생각 있으면 연락하게. 자네 같은 학생이 필요하거든.",
+      "background": "ep4/s30 end03 졸업식장",
+      "portrait": "S23/3",
+      "illustration": "",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
     },
     {
       "speaker": "주인공",
-      "dialogue": "네…? 대, 대학원이요…?"
+      "dialogue": "네…? 대, 대학원이요…?",
+      "background": "ep4/s30 end03 졸업식장",
+      "portrait": "S04/3",
+      "illustration": "",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
+    },
+    {
+      "speaker": "지훈",
+      "dialogue": "너 대학원 간다며? 같이 졸업하자고 했더니, 넌 아예 안 나가네.",
+      "background": "ep4/s30 end03 졸업식장",
+      "portrait": "S14/1-1",
+      "illustration": "",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
+    },
+    {
+      "speaker": "주인공",
+      "dialogue": "아, 아직 간다고는 안 했어!!",
+      "background": "ep4/s30 end03 졸업식장",
+      "portrait": "S09/3",
+      "illustration": "",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
     },
     {
       "speaker": "",
-      "dialogue": "1년 후 / 연구실, 새벽 2시. 논문 더미 사이에서 졸고 있는 주인공"
+      "dialogue": "1년 후 / 연구실, 새벽 2시. 논문 더미 사이에서 졸고 있는 주인공",
+      "background": "ep4/s30 end03 교수 연구실",
+      "portrait": "S17/2",
+      "illustration": "",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
     },
     {
       "speaker": "",
-      "dialogue": "ENDING 03 – 끝나지 않은 대학 생활"
+      "dialogue": "ENDING 03 – 끝나지 않은 대학 생활",
+      "background": "ep4/s30 end03 교수 연구실",
+      "portrait": "",
+      "illustration": "",
+      "choiceEpisode": -1,
+      "choiceIndex": -1,
+      "gradeEpisode": -1,
+      "gradeState": 0
     }
   ]
 }

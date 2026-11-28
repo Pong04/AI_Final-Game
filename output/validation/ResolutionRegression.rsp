@@ -1,0 +1,10 @@
+-nologo
+-target:exe
+-out:"output/validation/ResolutionRegression.dll"
+-r:"C:\Program Files\Unity\Hub\Editor\6000.4.2f1\Editor\Data\NetCoreRuntime\shared\Microsoft.NETCore.App\8.0.16\System.Private.CoreLib.dll"
+-r:"C:\Program Files\Unity\Hub\Editor\6000.4.2f1\Editor\Data\NetCoreRuntime\shared\Microsoft.NETCore.App\8.0.16\System.Runtime.dll"
+-r:"C:\Program Files\Unity\Hub\Editor\6000.4.2f1\Editor\Data\NetCoreRuntime\shared\Microsoft.NETCore.App\8.0.16\System.Console.dll"
+-r:"C:\Program Files\Unity\Hub\Editor\6000.4.2f1\Editor\Data\NetCoreRuntime\shared\Microsoft.NETCore.App\8.0.16\System.Linq.dll"
+-r:"C:\Program Files\Unity\Hub\Editor\6000.4.2f1\Editor\Data\NetCoreRuntime\shared\Microsoft.NETCore.App\8.0.16\System.Collections.dll"
+"Assets/Script/GamePreferences.cs"
+"output/validation/ResolutionRegression.cs"

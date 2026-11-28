@@ -1,74 +1,112 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class ObstacleSpawner : MonoBehaviour
 {
     public Transform player;
     public GameObject obstaclePrefab;
-
+    public GameObject[] obstacleVariants;
     public float spawnAheadDistance = 25f;
     public float firstObstacleX = 12f;
-
     public float minGap = 8f;
     public float maxGap = 14f;
+    [Header("ë¶ˆê·œì¹™ ìž¥ì• ë¬¼ íŒ¨í„´")]
+    [Range(1, 3)] public int minPatternCount = 1;
+    [Range(1, 3)] public int maxPatternCount = 3;
+    public float minPatternGap = 5.8f;
+    public float maxPatternGap = 8f;
+    private int remainingInPattern;
+    private float safeJumpGap;
 
     public float obstacleY = -2.5f;
     public float deleteBehindDistance = 15f;
 
+    private sealed class Obstacle
+    {
+        public GameObject gameObject;
+        public Transform transform;
+        public Rigidbody2D body;
+        public Stack<Obstacle> pool;
+    }
+
     private float nextSpawnX;
-    private readonly List<GameObject> obstacles =
-        new List<GameObject>();
+    private readonly List<Obstacle> obstacles = new List<Obstacle>();
+    private readonly Dictionary<GameObject, Stack<Obstacle>> pools = new Dictionary<GameObject, Stack<Obstacle>>();
 
     private void Start()
     {
         nextSpawnX = player.position.x + firstObstacleX;
+        safeJumpGap = 1f;
+        RunnerPlayer runner = player.GetComponent<RunnerPlayer>();
+        Rigidbody2D body = player.GetComponent<Rigidbody2D>();
+        if (runner != null && body != null)
+        {
+            float gravity = Mathf.Abs(Physics2D.gravity.y * body.gravityScale);
+            if (gravity > 0.01f)
+                safeJumpGap = Mathf.Abs(runner.runSpeed) * (2f * runner.jumpPower / gravity + 0.12f);
+        }
     }
 
     private void Update()
     {
-        // ¾ÕÂÊ ±¸°£¿¡ Àå¾Ö¹°À» ¹Ì¸® »ý¼º
-        while (nextSpawnX <=
-               player.position.x + spawnAheadDistance)
-        {
-            Vector3 position = new Vector3(
-                nextSpawnX,
-                obstacleY,
-                0f
-            );
-
-            GameObject obstacle = Instantiate(
-                obstaclePrefab,
-                position,
-                Quaternion.identity
-            );
-
-            obstacles.Add(obstacle);
-
-            // ´ÙÀ½ Àå¾Ö¹°±îÁöÀÇ °£°ÝÀ» ·£´ýÀ¸·Î °áÁ¤
-            nextSpawnX += Random.Range(
-                Mathf.Max(1f, minGap),
-                Mathf.Max(Mathf.Max(1f, minGap), maxGap)
-            );
-        }
-
-        // Áö³ª°¬°Å³ª ºÎµúÇô¼­ »ç¶óÁø Àå¾Ö¹° Á¤¸®
+        if (player == null || SettingsMenu.BlocksGameplay) return;
+        float playerX = player.position.x;
+        // Recycle before spawning so a collision this frame can free an instance immediately.
         for (int i = obstacles.Count - 1; i >= 0; i--)
         {
-            GameObject obstacle = obstacles[i];
-
-            if (obstacle == null)
+            Obstacle obstacle = obstacles[i];
+            if (obstacle.gameObject == null)
             {
                 obstacles.RemoveAt(i);
                 continue;
             }
-
-            if (!obstacle.activeSelf ||
-                obstacle.transform.position.x <
-                player.position.x - deleteBehindDistance)
+            if (!obstacle.gameObject.activeSelf || obstacle.transform.position.x < playerX - deleteBehindDistance)
             {
-                Destroy(obstacle);
+                obstacle.gameObject.SetActive(false);
+                obstacle.pool.Push(obstacle);
                 obstacles.RemoveAt(i);
             }
+        }
+        while (nextSpawnX <= playerX + spawnAheadDistance)
+        {
+            if (remainingInPattern <= 0)
+            {
+                int low = Mathf.Clamp(minPatternCount, 1, 3);
+                int high = Mathf.Clamp(maxPatternCount, low, 3);
+                remainingInPattern = Random.Range(low, high + 1);
+            }
+            GameObject prefab = obstacleVariants != null && obstacleVariants.Length > 0
+                ? obstacleVariants[Random.Range(0, obstacleVariants.Length)] : obstaclePrefab;
+            if (prefab == null) return;
+            if (!pools.TryGetValue(prefab, out Stack<Obstacle> pool))
+            {
+                pool = new Stack<Obstacle>();
+                pools.Add(prefab, pool);
+            }
+            Vector3 position = new Vector3(nextSpawnX, obstacleY, 0f);
+            Obstacle obstacle;
+            if (pool.Count > 0)
+            {
+                obstacle = pool.Pop();
+                obstacle.transform.SetPositionAndRotation(position, Quaternion.identity);
+                if (obstacle.body != null)
+                {
+                    obstacle.body.linearVelocity = Vector2.zero;
+                    obstacle.body.angularVelocity = 0f;
+                }
+                obstacle.gameObject.SetActive(true);
+            }
+            else
+            {
+                GameObject instance = Instantiate(prefab, position, Quaternion.identity, transform);
+                obstacle = new Obstacle { gameObject = instance, transform = instance.transform,
+                    body = instance.GetComponent<Rigidbody2D>(), pool = pool };
+            }
+            obstacles.Add(obstacle);
+            remainingInPattern--;
+            float minimum = Mathf.Max(safeJumpGap, remainingInPattern > 0 ? minPatternGap : minGap);
+            float maximum = Mathf.Max(minimum, remainingInPattern > 0 ? maxPatternGap : maxGap);
+            nextSpawnX += Random.Range(minimum, maximum);
         }
     }
 }

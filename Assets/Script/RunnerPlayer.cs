@@ -22,23 +22,27 @@ public class RunnerPlayer : MonoBehaviour
     public TMP_Text livesText;
     public float invincibleTime = 1f;
 
-    [Header("제한시간")]
-    public float playTime = 60f;
-    public TMP_Text timerText;
-    [Min(0f)] public float finishDistance;
+    [Header("목적지")]
+    public TMP_Text distanceText;
+    [Min(1f)] public float finishDistance = 144f;
     [Min(0f)] public float hitSlowdownTime = 1.5f;
 
     [Header("결과창")]
     public GameObject resultPanel;
     public TMP_Text resultText;
 
+    public UnityEngine.UI.Image heartsImage;
+    public Sprite[] heartSprites;
+    private HeartBeatUI heartBeat;
+    public UnityEngine.UI.Slider progressGauge;
     public MiniGameSceneFlow sceneFlow;
 
     private int currentLives;
-    private float remainingTime;
     private float startX;
     private float resumeRunningAt;
 
+    private SpriteRenderer runnerRenderer;
+    private Color runnerColor;
     private Rigidbody2D rb;
     private bool jumpRequested;
     private bool isFinished;
@@ -47,12 +51,14 @@ public class RunnerPlayer : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        runnerRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (runnerRenderer != null) runnerColor = runnerRenderer.color;
     }
 
     private void Start()
     {
         currentLives = maxLives;
-        remainingTime = playTime;
+        heartBeat = HeartBeatUI.Attach(heartsImage, currentLives);
         startX = transform.position.x;
 
         if (resultPanel != null)
@@ -67,7 +73,7 @@ public class RunnerPlayer : MonoBehaviour
         }
 
         UpdateLivesText();
-        UpdateTimerText();
+        UpdateProgress();
     }
 
     private void Update()
@@ -90,26 +96,17 @@ public class RunnerPlayer : MonoBehaviour
 
         if (transform.position.y < -10f)
         {
-            FinishGame(false);
+            currentLives = 0;
+            UpdateLivesText();
+            FinishGame();
             return;
         }
 
-        remainingTime = Mathf.Max(
-            0f,
-            remainingTime - Time.deltaTime
-        );
-
-        UpdateTimerText();
+        UpdateProgress();
 
         if (finishDistance > 0f && transform.position.x - startX >= finishDistance)
         {
-            FinishGame(true);
-            return;
-        }
-
-        if (remainingTime <= 0f)
-        {
-            FinishGame(finishDistance <= 0f);
+            FinishGame();
             return;
         }
 
@@ -161,7 +158,7 @@ public class RunnerPlayer : MonoBehaviour
 
         if (currentLives <= 0)
         {
-            FinishGame(false);
+            FinishGame();
             return;
         }
 
@@ -172,59 +169,67 @@ public class RunnerPlayer : MonoBehaviour
     {
         isInvincible = true;
 
-        yield return new WaitForSeconds(invincibleTime);
+        float elapsed = 0f;
+        while (elapsed < invincibleTime)
+        {
+            if (!SettingsMenu.BlocksGameplay)
+            {
+                elapsed += Time.deltaTime;
+                if (runnerRenderer != null)
+                {
+                    Color tint = runnerColor;
+                    tint.a *= Mathf.Sin(elapsed * 55f) > 0f ? 1f : 0.25f;
+                    runnerRenderer.color = tint;
+                }
+            }
+            yield return null;
+        }
+        if (runnerRenderer != null) runnerRenderer.color = runnerColor;
 
         isInvincible = false;
     }
 
     private void UpdateLivesText()
     {
+        if (heartBeat != null) heartBeat.SetHearts(currentLives);
+        if (heartsImage != null && heartSprites != null && heartSprites.Length == 4)
+            heartsImage.sprite = heartSprites[Mathf.Clamp(currentLives, 0, 3)];
+
         if (livesText != null)
         {
-            livesText.text = "LIFE : " + currentLives;
+            livesText.SetText("LIFE : {0}", currentLives);
         }
     }
 
-    private void UpdateTimerText()
+    private int shownDistance = -1;
+
+    private void UpdateProgress()
     {
-        if (timerText != null)
-        {
-            timerText.text =
-                "TIME : " + Mathf.CeilToInt(remainingTime);
-            if (finishDistance > 0f)
-            {
-                float distance = Mathf.Max(0f, finishDistance - (transform.position.x - startX));
-                timerText.text += " / 도착까지 " + Mathf.CeilToInt(distance) + "m";
-            }
-        }
+        float traveled = Mathf.Max(0f, transform.position.x - startX);
+        if (progressGauge != null)
+            progressGauge.value = Mathf.Clamp01(traveled / finishDistance);
+        int distance = Mathf.CeilToInt(Mathf.Max(0f, finishDistance - traveled));
+        if (distanceText == null || shownDistance == distance) return;
+        shownDistance = distance;
+        distanceText.SetText("남은 거리 : {0}m", distance);
     }
 
-    private void FinishGame(bool survived)
+    private void FinishGame()
     {
         if (isFinished)
             return;
 
         isFinished = true;
+        if (heartBeat != null) heartBeat.Stop();
         jumpRequested = false;
 
         StopAllCoroutines();
+        if (runnerRenderer != null) runnerRenderer.color = runnerColor;
 
         rb.linearVelocity = Vector2.zero;
         rb.simulated = false;
 
-        if (!survived)
-        {
-            currentLives = 0;
-            UpdateLivesText();
-        }
-
         Grade grade = StoryRules.GradeForHearts(currentLives);
-
-        float elapsedTime = Mathf.Clamp(
-            playTime - remainingTime,
-            0f,
-            playTime
-        );
 
         if (resultPanel != null)
         {
@@ -233,15 +238,15 @@ public class RunnerPlayer : MonoBehaviour
 
         if (resultText != null)
         {
-            string title = survived ? "클리어!" : "실패";
+            string title = currentLives > 0 ? "클리어!" : "실패";
 
             resultText.text =
                 title + "\n\n" +
                 "등급 : " + grade + "\n" +
-                "생존 시간 : " + elapsedTime.ToString("F1") + "초\n" +
                 "남은 목숨 : " + currentLives;
         }
 
+        UIPresentation.ShowResult(resultPanel, resultText, grade, currentLives, sceneFlow, 0);
         if (sceneFlow != null)
         {
             sceneFlow.OnGameFinished(currentLives);

@@ -1,0 +1,1 @@
+PASS: cleaned title scene/font, settings/sliders, new-game/video continuation, story choices, additive runner, result return and score, autosave, split result skin, removed obsolete timer/HUD APIs.

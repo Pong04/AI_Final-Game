@@ -1,0 +1,21 @@
+{
+  "unusedScenes": [
+    "Assets\\Scenes\\ENDING 00.unity",
+    "Assets\\Scenes\\ENDING 01.unity",
+    "Assets\\Scenes\\ENDING 02.unity",
+    "Assets\\Scenes\\ENDING 03.unity"
+  ],
+  "unusedPrefabs": [
+    "Assets\\Prefabs\\FallingWord.prefab",
+    "Assets\\Prefabs\\MemoryCard.prefab",
+    "Assets\\Prefabs\\Obstacle.prefab"
+  ],
+  "activeScenes": [
+    "Assets\\Scenes\\Start_S1.unity",
+    "Assets\\Scenes\\Story_S.unity",
+    "Assets\\Scenes\\MiniGame1.unity",
+    "Assets\\Scenes\\MiniGame2.unity",
+    "Assets\\Scenes\\MiniGame3.unity",
+    "Assets\\Scenes\\MiniGame4.unity"
+  ]
+}

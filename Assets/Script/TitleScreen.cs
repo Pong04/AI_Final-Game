@@ -1,53 +1,84 @@
-using System.Collections;
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class TitleScreen : MonoBehaviour
 {
-    [SerializeField] private TMP_Text titleLabel;
-    [SerializeField] private TMP_Text buttonLabel;
-    [SerializeField, Min(0f)] private float openingDuration = 60f;
+    [SerializeField] private TMP_FontAsset titleFont;
 
-    private static bool openingSeen;
-    private bool showingOpening;
+    [SerializeField] private GameObject titleArtwork;
+    [SerializeField] private UnityEngine.UI.Button newGameButton;
+
+    [SerializeField] private UnityEngine.UI.Button continueButton;
+    [SerializeField] private RectTransform selectionArrow;
+    [SerializeField] private GameObject graduationStamp;
+    private GameObject lastSelection;
+
     private bool loadingStory;
-    private Coroutine opening;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetOpening()
-    {
-        openingSeen = false;
-    }
+    private GameObject nameDialog;
+    private TMP_InputField nameInput;
+    private Button nameConfirm;
 
     private void Start()
     {
-        if (openingSeen || openingDuration <= 0f)
-        {
-            ShowTitle();
-            return;
-        }
-
-        showingOpening = true;
-        titleLabel.text = "EP.0\n학사관리처에서 알립니다.\n졸업까지 3학점이 부족합니다.";
-        buttonLabel.text = "건너뛰기";
-        opening = StartCoroutine(FinishOpening());
-    }
-
-    private IEnumerator FinishOpening()
-    {
-        yield return new WaitForSeconds(openingDuration);
-        opening = null;
         ShowTitle();
     }
 
     private void ShowTitle()
     {
-        openingSeen = true;
-        showingOpening = false;
-        titleLabel.text = "무사히 졸업";
-        buttonLabel.text = "게임 시작";
-        SettingsMenu.ShowTitleButton(titleLabel.font);
+        if (continueButton != null)
+        {
+            bool canContinue = GameSaveStore.HasSave;
+            continueButton.interactable = canContinue;
+            if (continueButton.image != null)
+                continueButton.image.color = new Color(1f, 1f, 1f, canContinue ? 1f : 0.45f);
+        }
+        if (titleArtwork != null)
+        {
+            titleArtwork.SetActive(true);
+            UIPresentation.Enter(graduationStamp, 0.25f, true);
+            if (newGameButton != null) newGameButton.Select();
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (selectionArrow == null || titleArtwork == null || !titleArtwork.activeSelf)
+            return;
+        var events = UnityEngine.EventSystems.EventSystem.current;
+        GameObject selected = events != null ? events.currentSelectedGameObject : null;
+        if (selected == null || selected == lastSelection || selected.transform.parent != titleArtwork.transform)
+            return;
+        if (selected.transform is RectTransform rect)
+        {
+            selectionArrow.anchoredPosition = rect.anchoredPosition +
+                Vector2.left * (rect.rect.width * 0.5f + 30f);
+            lastSelection = selected;
+        }
+    }
+
+    public void ContinueGame()
+    {
+        if (SettingsMenu.BlocksGameplay || loadingStory || nameDialog != null || !GameSaveStore.RequestContinue()) return;
+        loadingStory = true;
+        SceneManager.LoadScene("Story_S");
+    }
+
+    public void OpenSettings()
+    {
+        if (loadingStory || nameDialog != null) return;
+        SettingsMenu.OpenTitleSettings(titleFont);
+    }
+
+    public void QuitGame()
+    {
+        if (SettingsMenu.BlocksGameplay || loadingStory || nameDialog != null) return;
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 
     public void Advance()
@@ -55,20 +86,125 @@ public class TitleScreen : MonoBehaviour
         if (SettingsMenu.BlocksGameplay)
             return;
 
-        if (showingOpening)
-        {
-            if (opening != null)
-                StopCoroutine(opening);
-
-            opening = null;
-            ShowTitle();
-            return;
-        }
-
         if (loadingStory)
             return;
 
+        if (nameDialog != null) return;
+        ShowNameDialog();
+    }
+
+    private void ShowNameDialog()
+    {
+        GameUISkin skin = Resources.Load<GameUISkin>("GameUISkin");
+        nameDialog = new GameObject("Player Name Dialog", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        nameDialog.transform.SetParent(transform, false);
+        Canvas canvas = nameDialog.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.overrideSorting = true;
+        canvas.sortingOrder = 900;
+        CanvasScaler scaler = nameDialog.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920f, 1080f);
+        scaler.matchWidthOrHeight = 0.5f;
+        RectTransform shade = NameRect("Shade", nameDialog.transform, Vector2.zero, Vector2.zero);
+        shade.anchorMin = Vector2.zero;
+        shade.anchorMax = Vector2.one;
+        shade.gameObject.AddComponent<Image>().color = new Color(0.02f, 0.04f, 0.1f, 0.78f);
+        RectTransform panel = NameRect("Name Panel", nameDialog.transform, Vector2.zero, new Vector2(960f, 620f));
+        Image background = panel.gameObject.AddComponent<Image>();
+        background.color = new Color32(25, 31, 46, 255);
+        if (skin != null) skin.ApplyPanel(background);
+        NameLabel(panel, "이름을 넣어주세요", new Vector2(0f, 185f), new Vector2(740f, 70f), 46f);
+        NameLabel(panel, "게임에서 사용할 이름을 입력하세요 (최대 12자)", new Vector2(0f, 110f), new Vector2(780f, 50f), 25f);
+        RectTransform inputRect = NameRect("Player Name", panel, new Vector2(0f, 5f), new Vector2(720f, 100f));
+        Image inputBackground = inputRect.gameObject.AddComponent<Image>();
+        inputBackground.color = new Color32(12, 22, 43, 255);
+        if (skin != null && skin.choiceButton != null)
+        {
+            inputBackground.sprite = skin.choiceButton;
+            inputBackground.type = Image.Type.Sliced;
+            inputBackground.color = Color.white;
+        }
+        RectTransform viewport = NameRect("Viewport", inputRect, Vector2.zero, new Vector2(610f, 74f));
+        viewport.gameObject.AddComponent<RectMask2D>();
+        TMP_Text text = NameLabel(viewport, "", Vector2.zero, new Vector2(600f, 70f), 36f);
+        text.richText = false;
+        TMP_Text placeholder = NameLabel(viewport, "이름 입력", Vector2.zero, new Vector2(600f, 70f), 32f);
+        placeholder.color = new Color32(165, 187, 210, 255);
+        nameInput = inputRect.gameObject.AddComponent<TMP_InputField>();
+        nameInput.targetGraphic = inputBackground;
+        nameInput.textViewport = viewport;
+        nameInput.textComponent = text;
+        nameInput.placeholder = placeholder;
+        nameInput.characterLimit = 12;
+        nameInput.lineType = TMP_InputField.LineType.SingleLine;
+        nameInput.richText = false;
+        nameInput.caretColor = Color.white;
+        nameInput.customCaretColor = true;
+        nameInput.onValidateInput = (value, index, c) => char.IsLetterOrDigit(c) || c == ' ' || c == '-' || c == '_' ? c : '\0';
+        nameConfirm = NameButton(panel, "시작하기", new Vector2(190f, -150f), skin, ConfirmName);
+        nameConfirm.interactable = false;
+        NameButton(panel, "취소", new Vector2(-190f, -150f), skin, CancelName);
+        nameInput.onValueChanged.AddListener(value => nameConfirm.interactable = !string.IsNullOrWhiteSpace(value));
+        nameInput.onSubmit.AddListener(_ => ConfirmName());
+        UIPresentation.Enter(panel.gameObject);
+        nameInput.Select();
+        nameInput.ActivateInputField();
+    }
+
+    private static RectTransform NameRect(string label, Transform parent, Vector2 position, Vector2 size)
+    {
+        RectTransform rect = new GameObject(label, typeof(RectTransform)).GetComponent<RectTransform>();
+        rect.SetParent(parent, false);
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = position;
+        rect.sizeDelta = size;
+        return rect;
+    }
+
+    private TMP_Text NameLabel(Transform parent, string value, Vector2 position, Vector2 size, float fontSize)
+    {
+        TMP_Text text = NameRect("Label", parent, position, size).gameObject.AddComponent<TextMeshProUGUI>();
+        text.font = titleFont != null ? titleFont : TMP_Settings.defaultFontAsset;
+        text.text = value;
+        text.fontSize = fontSize;
+        text.alignment = TextAlignmentOptions.Center;
+        text.color = Color.white;
+        text.raycastTarget = false;
+        return text;
+    }
+
+    private Button NameButton(Transform parent, string label, Vector2 position, GameUISkin skin, UnityEngine.Events.UnityAction action)
+    {
+        RectTransform rect = NameRect(label, parent, position, new Vector2(330f, 100f));
+        Image image = rect.gameObject.AddComponent<Image>();
+        image.color = new Color32(50, 68, 97, 255);
+        Button button = rect.gameObject.AddComponent<Button>();
+        button.targetGraphic = image;
+        NameLabel(rect, label, Vector2.zero, new Vector2(280f, 70f), 32f);
+        if (skin != null) skin.ApplyButton(button);
+        button.onClick.AddListener(action);
+        return button;
+    }
+
+    private void CancelName()
+    {
+        if (loadingStory) return;
+        Destroy(nameDialog);
+        nameDialog = null;
+        nameInput = null;
+        if (newGameButton != null) newGameButton.Select();
+    }
+
+    private void ConfirmName()
+    {
+        if (loadingStory || SettingsMenu.BlocksGameplay || nameInput == null || string.IsNullOrWhiteSpace(nameInput.text)) return;
+        GameSaveStore.NewGame(nameInput.text.Trim());
         loadingStory = true;
-        SceneManager.LoadScene("Story_S");
+        Destroy(nameDialog);
+        nameDialog = null;
+        if (titleArtwork != null) titleArtwork.SetActive(false);
+        UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(null);
+        OpeningVideo.Play(() => SceneManager.LoadScene("Story_S"));
     }
 }

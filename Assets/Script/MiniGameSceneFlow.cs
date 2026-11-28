@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -7,6 +7,9 @@ public class MiniGameSceneFlow : MonoBehaviour
 {
     public string nextSceneName;
     public float delay = 3f;
+    public int episodeIndex;
+    public int professorAffinity;
+    public int scoreBefore;
 
     public Action<int> ReturnToStory { get; set; }
 

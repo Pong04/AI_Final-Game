@@ -8,3 +8,6 @@
 /.vs/
 *.csproj
 *.sln
+.env
+.env.*
+!.env.example

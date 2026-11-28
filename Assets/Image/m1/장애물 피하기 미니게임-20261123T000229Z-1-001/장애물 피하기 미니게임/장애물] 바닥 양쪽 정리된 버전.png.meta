@@ -1,0 +1,323 @@
+fileFormatVersion: 2
+guid: 999b99e0ae8e4b241be9485f297c4631
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1061477718496927446
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_0"
+  - first:
+      213: 6667263606661981559
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_1"
+  - first:
+      213: 6696587679322867037
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_2"
+  - first:
+      213: 9165528204349326667
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_3"
+  - first:
+      213: 7566767732779969905
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_4"
+  - first:
+      213: 3242016238369616180
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_5"
+  - first:
+      213: -4187039382597915401
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_6"
+  - first:
+      213: 2272017930968491735
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_7"
+  - first:
+      213: -1429977045050298833
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_8"
+  - first:
+      213: 1377166946828902905
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_9"
+  - first:
+      213: 6184588997872089687
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_10"
+  - first:
+      213: -6757462325338628332
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_11"
+  - first:
+      213: -8225131021892956720
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_12"
+  - first:
+      213: -1039753099194417556
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_13"
+  - first:
+      213: 8122782645438177950
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_14"
+  - first:
+      213: 9114787114170464070
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_15"
+  - first:
+      213: 3176619863286887112
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_16"
+  - first:
+      213: -2552649584362503551
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_17"
+  - first:
+      213: -7295975201368441587
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_18"
+  - first:
+      213: -6748788460961822616
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_19"
+  - first:
+      213: 2510153983992615889
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_20"
+  - first:
+      213: -1769770050155949821
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_21"
+  - first:
+      213: -4792695164736212662
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_22"
+  - first:
+      213: 2932211923777741245
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_23"
+  - first:
+      213: 5180061440632259904
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_24"
+  - first:
+      213: 1590760179605367095
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_25"
+  - first:
+      213: -428845280389997004
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_26"
+  - first:
+      213: 5627337689631587981
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_27"
+  - first:
+      213: 282452446225779903
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_28"
+  - first:
+      213: 7763992990682761155
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_29"
+  - first:
+      213: 4106413775572128194
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_30"
+  - first:
+      213: -7345950998743662850
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_31"
+  - first:
+      213: -2654613209857482873
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_32"
+  - first:
+      213: -1063212369694411929
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_33"
+  - first:
+      213: 3048475855868337652
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_34"
+  - first:
+      213: -1773315633193480782
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_35"
+  - first:
+      213: -6376587260202457681
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_36"
+  - first:
+      213: 273205103279360963
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_37"
+  - first:
+      213: 7203309053796203553
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_38"
+  - first:
+      213: -5756779947554975549
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_39"
+  - first:
+      213: 7397988849994405349
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_40"
+  - first:
+      213: 7678534289291486546
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_41"
+  - first:
+      213: -4140441439397335828
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_42"
+  - first:
+      213: 779297641008696609
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_43"
+  - first:
+      213: 8935887569507976739
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_44"
+  - first:
+      213: -7470953470422759918
+    second: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_45"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_0"
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 205
+        width: 2171
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6de500c6c502bbe00800000000000000
+      internalID: 1061477718496927446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7978bf8e9a6df654da735038c2a92542
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_0": 1061477718496927446
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_1": 6667263606661981559
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_10": 6184588997872089687
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_11": -6757462325338628332
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_12": -8225131021892956720
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_13": -1039753099194417556
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_14": 8122782645438177950
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_15": 9114787114170464070
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_16": 3176619863286887112
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_17": -2552649584362503551
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_18": -7295975201368441587
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_19": -6748788460961822616
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_2": 6696587679322867037
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_20": 2510153983992615889
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_21": -1769770050155949821
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_22": -4792695164736212662
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_23": 2932211923777741245
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_24": 5180061440632259904
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_25": 1590760179605367095
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_26": -428845280389997004
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_27": 5627337689631587981
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_28": 282452446225779903
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_29": 7763992990682761155
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_3": 9165528204349326667
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_30": 4106413775572128194
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_31": -7345950998743662850
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_32": -2654613209857482873
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_33": -1063212369694411929
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_34": 3048475855868337652
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_35": -1773315633193480782
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_36": -6376587260202457681
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_37": 273205103279360963
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_38": 7203309053796203553
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_39": -5756779947554975549
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_4": 7566767732779969905
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_40": 7397988849994405349
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_41": 7678534289291486546
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_42": -4140441439397335828
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_43": 779297641008696609
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_44": 8935887569507976739
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_45": -7470953470422759918
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_5": 3242016238369616180
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_6": -4187039382597915401
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_7": 2272017930968491735
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_8": -1429977045050298833
+      "\uC7A5\uC560\uBB3C] \uBC14\uB2E5 \uC591\uCABD \uC815\uB9AC\uB41C \uBC84\uC804_9": 1377166946828902905
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
