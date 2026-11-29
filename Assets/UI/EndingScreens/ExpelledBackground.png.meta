@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 4f0dccc6bcaa0274b8ecd73408b8a79b
+guid: 87a7542bfe4547d59b27fe4e07ce2845
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 192142436283575761
-    second: "\uB178\uD2B8\uBD81 \uC54C\uB9BC_0"
+      213: 21300001
+    second: background
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -34,10 +34,10 @@ TextureImporter:
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 1
-  maxTextureSize: 2048
+  maxTextureSize: 4096
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -72,10 +72,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -85,10 +85,10 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "\uB178\uD2B8\uBD81 \uC54C\uB9BC_0"
+      name: background
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 962
-        height: 641
+        width: 1671
+        height: 941
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1dde5fc1780aaa200800000000000000
-      internalID: 192142436283575761
+      spriteID: fa37b0be984844e283e6d5ebebc8632f
+      internalID: 21300001
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "\uB178\uD2B8\uBD81 \uC54C\uB9BC_0": 192142436283575761
+      background: 21300001
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

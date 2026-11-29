@@ -12,6 +12,8 @@ public class HeartBeatUI : MonoBehaviour
     private bool running;
     private float elapsed;
     private float damageRemaining;
+    private AudioSource heartbeatAudio;
+    private bool heartbeatStarted, heartbeatPaused;
 
     public static HeartBeatUI Attach(Image image, int lives)
     {
@@ -36,7 +38,7 @@ public class HeartBeatUI : MonoBehaviour
     public void SetHearts(int lives)
     {
         if (hearts > lives) damageRemaining = 0.28f;
-        if (hearts != lives) elapsed = 0f;
+        if (hearts != lives) { elapsed = 0f; StopHeartbeat(); }
         hearts = lives;
         if (hearts <= 0) Restore();
     }
@@ -44,14 +46,27 @@ public class HeartBeatUI : MonoBehaviour
     public void Stop()
     {
         running = false;
+        StopHeartbeat();
         Restore();
     }
 
     private void LateUpdate()
     {
-        if (rect == null || !running || hearts <= 0 || SettingsMenu.BlocksGameplay) return;
-        elapsed += Time.deltaTime;
+        if (rect == null || !running || hearts <= 0) { StopHeartbeat(); return; }
+        if (SettingsMenu.BlocksGameplay)
+        {
+            if (heartbeatStarted && !heartbeatPaused) { heartbeatAudio.Pause(); heartbeatPaused = true; }
+            return;
+        }
         bool critical = hearts == 1;
+        if (critical && EnsureHeartbeat())
+        {
+            if (!heartbeatStarted) { heartbeatAudio.Play(); heartbeatStarted = true; heartbeatPaused = false; }
+            else if (heartbeatPaused) { heartbeatAudio.UnPause(); heartbeatPaused = false; }
+            // Use the same playback clock for the heart motion and the two audible thumps.
+            elapsed = heartbeatAudio.time;
+        }
+        else elapsed += Time.deltaTime;
         float period = critical ? 0.4f : 1.1f;
         float phase = (elapsed % period) / period;
         // Two distinct beats followed by rest: lub-dub, lub-dub.
@@ -82,5 +97,41 @@ public class HeartBeatUI : MonoBehaviour
         rect.localRotation = restRotation;
     }
 
-    private void OnDisable() => Restore();
+    private bool EnsureHeartbeat()
+    {
+        if (heartbeatAudio != null) return true;
+        GameAudioBank bank = Resources.Load<GameAudioBank>("GameAudioBank");
+        if (bank == null || bank.clips == null) return false;
+        AudioClip clip = null;
+        foreach (GameAudioBank.Entry entry in bank.clips)
+            if (entry != null && entry.id == "heartbeat_critical") { clip = entry.clip; break; }
+        if (clip == null) return false;
+        heartbeatAudio = gameObject.AddComponent<AudioSource>();
+        heartbeatAudio.playOnAwake = false;
+        heartbeatAudio.spatialBlend = 0f;
+        heartbeatAudio.loop = true;
+        heartbeatAudio.clip = clip;
+        ApplyHeartbeatVolume();
+        return true;
+    }
+
+    private void ApplyHeartbeatVolume()
+    {
+        if (heartbeatAudio != null) heartbeatAudio.volume = GamePreferences.Effects * 0.6f;
+    }
+
+    private void StopHeartbeat()
+    {
+        if (heartbeatAudio != null && heartbeatStarted) heartbeatAudio.Stop();
+        heartbeatStarted = heartbeatPaused = false;
+    }
+
+    private void OnEnable() { GamePreferences.AudioChanged += ApplyHeartbeatVolume; ApplyHeartbeatVolume(); }
+    private void OnDisable()
+    {
+        GamePreferences.AudioChanged -= ApplyHeartbeatVolume;
+        StopHeartbeat();
+        Restore();
+    }
+    private void OnDestroy() { if (heartbeatAudio != null) Destroy(heartbeatAudio); }
 }

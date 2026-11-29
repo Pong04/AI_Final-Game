@@ -26,4 +26,9 @@ MonoBehaviour:
   phoneIncomingBubble: {fileID: 5182376770735678656, guid: 185e1578d9bf7b144bdbf8c7a80d445b, type: 3}
   phoneOutgoingBubble: {fileID: -1736022233232028154, guid: 185e1578d9bf7b144bdbf8c7a80d445b, type: 3}
   laptopPanel: {fileID: 8346519022277395044, guid: 0fcc408e44b4ea346acda3af250ffa15, type: 3}
-  laptopNotification: {fileID: 192142436283575761, guid: 4f0dccc6bcaa0274b8ecd73408b8a79b, type: 3}
+  laptopNotification: {fileID: 21300101, guid: bc6b768a9e4f44baa93b173e174c2c1d, type: 3}
+  laptopFailureNotification: {fileID: 21300101, guid: 96889411a9a74b1ea24d437b5411ca0c, type: 3}
+  laptopNotificationBottom: {fileID: 21300102, guid: bc6b768a9e4f44baa93b173e174c2c1d, type: 3}
+  laptopNotificationLeft: {fileID: 21300103, guid: bc6b768a9e4f44baa93b173e174c2c1d, type: 3}
+  laptopNotificationRight: {fileID: 21300104, guid: bc6b768a9e4f44baa93b173e174c2c1d, type: 3}
+  laptopConfirmButton: {fileID: 21300105, guid: bc6b768a9e4f44baa93b173e174c2c1d, type: 3}

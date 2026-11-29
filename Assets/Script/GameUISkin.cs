@@ -16,6 +16,8 @@ public class GameUISkin : ScriptableObject
     public Sprite phonePanel;
     public Sprite laptopPanel;
     public Sprite laptopNotification;
+    public Sprite laptopFailureNotification;
+    public Sprite laptopNotificationBottom, laptopNotificationLeft, laptopNotificationRight, laptopConfirmButton;
     public Sprite phoneIncomingBubble;
     public Sprite phoneOutgoingBubble;
     public Sprite choiceButton;

@@ -5,8 +5,10 @@ using UnityEngine.UI;
 
 public class LaptopStoryView : MonoBehaviour
 {
-    private GameObject popup, warning;
-    private TMP_Text title;
+    private GameObject popup;
+    private Image notification;
+    private Sprite success, failure;
+    private GameObject confirmButton;
     private Material artworkMaterial;
     public static bool Matches(DialogueLine line)
     {
@@ -38,23 +40,24 @@ public class LaptopStoryView : MonoBehaviour
         Shader shader = Resources.Load<Shader>("LaptopUI");
         if (shader != null) view.artworkMaterial = new Material(shader);
         Picture(r,skin.laptopPanel,Color.white).material = view.artworkMaterial;
-        var alert = Rect(r,"Submission Popup",481,290,962,641);
-        alert.pivot = Vector2.one * 0.5f; alert.localScale = Vector3.one * 0.48f;
-        // Back the transparent notification interior with white so the baked caption is readable.
-        Picture(Rect(alert,"Window Paper",86,140,790,435),null,new Color32(248,250,255,255));
-        Picture(Rect(alert,"Notification Art",0,0,962,641),skin.laptopNotification,Color.white).material = view.artworkMaterial;
-        view.title = Label(alert,font,"과제 제출",110,78,550,54,30,new Color32(25,37,60,255));
-        view.warning = Rect(alert,"Late Submission",112,149,730,304).gameObject;
-        Picture((RectTransform)view.warning.transform,null,new Color32(248,250,255,255));
-        Label(view.warning.transform,font,"!",0,0,730,140,106,new Color32(205,67,64,255));
-        Label(view.warning.transform,font,"제출 기한이 지났습니다.",20,160,690,100,42,new Color32(161,45,46,255));
-        Label(r,font,"SPACE · 확인",310,624,342,38,21,new Color32(29,37,55,255));
+        var alert = Rect(r,"Submission Popup",481,290,1291,848);
+        alert.pivot = Vector2.one * 0.5f; alert.localScale = Vector3.one * 0.40f;
+        view.success = skin.laptopNotification;
+        view.failure = skin.laptopFailureNotification;
+        view.notification = Picture(Rect(alert,"Notification Art",0,0,1291,650),view.success,Color.white);
+        Picture(Rect(alert,"Window Interior",18,650,1254,153),null,new Color32(255,255,255,255));
+        Picture(Rect(alert,"Frame Left",0,650,18,153),skin.laptopNotificationLeft,Color.white);
+        Picture(Rect(alert,"Frame Right",1272,650,19,153),skin.laptopNotificationRight,Color.white);
+        Picture(Rect(alert,"Frame Bottom",0,803,1291,45),skin.laptopNotificationBottom,Color.white);
+        view.confirmButton = Rect(alert,"Confirm Button",427,653,435,142).gameObject;
+        Picture((RectTransform)view.confirmButton.transform,skin.laptopConfirmButton,Color.white);
         view.popup = alert.gameObject; root.SetActive(false); return view;
     }
     public void Show(bool late)
     {
-        gameObject.SetActive(true); warning.SetActive(late); title.text = late ? "제출 오류" : "과제 제출";
+        gameObject.SetActive(true); notification.sprite = late && failure != null ? failure : success;
         UIPresentation.Enter(popup);
+        UIPresentation.Prompt(confirmButton);
     }
     private void OnDestroy() { if (artworkMaterial != null) Destroy(artworkMaterial); }
     public void Hide() => gameObject.SetActive(false);

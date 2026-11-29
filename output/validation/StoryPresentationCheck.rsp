@@ -528,3 +528,6 @@
 "Assets/Script/PhoneStoryView.cs"
 
 "Assets/Script/LaptopStoryView.cs"
+
+"Assets/Script/EndingScreenBank.cs"
+"Assets/Script/EndingScreenView.cs"

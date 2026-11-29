@@ -132,6 +132,9 @@ public class DialogueManager : MonoBehaviour
     private bool endingVideoPlaying;
     private PhoneStoryView phoneView;
     private LaptopStoryView laptopView;
+    private readonly List<PhoneStoryView.Message> phoneMessages = new List<PhoneStoryView.Message>(8);
+    private GameUISkin uiSkin;
+    private GameUISkin UISkin => uiSkin != null ? uiSkin : (uiSkin = Resources.Load<GameUISkin>("GameUISkin"));
     private Coroutine backgroundFade;
     private float dialogueFontSize;
     private AspectRatioFitter backgroundFitter;
@@ -190,7 +193,7 @@ public class DialogueManager : MonoBehaviour
             dialogueButton.enabled = false;
         }
 
-        GameUISkin skin = Resources.Load<GameUISkin>("GameUISkin");
+        GameUISkin skin = UISkin;
         if (skin != null)
             skin.ApplyDialogue(this);
 
@@ -463,7 +466,7 @@ public class DialogueManager : MonoBehaviour
     private bool TryShowLaptopLine(DialogueLine line)
     {
         if (!LaptopStoryView.Matches(line)) return false;
-        GameUISkin skin = Resources.Load<GameUISkin>("GameUISkin");
+        GameUISkin skin = UISkin;
         if (skin == null || skin.laptopPanel == null || skin.laptopNotification == null) return false;
         if (laptopView == null) laptopView = LaptopStoryView.Create(dialoguePanel.transform.parent, skin, dialogueText.font);
         if (phoneView != null) phoneView.Hide();
@@ -481,7 +484,7 @@ public class DialogueManager : MonoBehaviour
     {
         string conversation = PhoneStoryView.ConversationFor(line);
         if (conversation == null) return false;
-        GameUISkin skin = Resources.Load<GameUISkin>("GameUISkin");
+        GameUISkin skin = UISkin;
         if (skin == null || skin.phonePanel == null) return false;
         if (phoneView == null) phoneView = PhoneStoryView.Create(dialoguePanel.transform.parent, skin.phonePanel, dialogueText.font);
         CancelForegroundSequence();
@@ -496,7 +499,7 @@ public class DialogueManager : MonoBehaviour
         ShowBackground(room);
         int first = currentIndex;
         while (first > 0 && PhoneStoryView.ConversationFor(currentLines[first - 1]) == conversation) first--;
-        var messages = new List<PhoneStoryView.Message>();
+        phoneMessages.Clear();
         for (int i = first; i <= currentIndex; i++)
         {
             DialogueLine message = currentLines[i];
@@ -518,9 +521,9 @@ public class DialogueManager : MonoBehaviour
                 text = "[졸업논문]\n최종 상담 일정 안내\n\n금요일 오후 2시\n교수 연구실";
                 outgoing = system = false;
             }
-            messages.Add(new PhoneStoryView.Message(sender, text, outgoing, system));
+            phoneMessages.Add(new PhoneStoryView.Message(sender, text, outgoing, system));
         }
-        phoneView.Show(conversation, messages);
+        phoneView.Show(conversation, phoneMessages);
         if (!string.IsNullOrWhiteSpace(line.speaker) || conversation == "file09" || conversation == "mail20")
             GameAudio.Cue(line.speaker == "주인공" ? "key_enter" : "phone_notify",0.3f);
         return true;
@@ -950,7 +953,7 @@ public class DialogueManager : MonoBehaviour
         dialoguePanel.SetActive(false);
         finalReportPanel = new GameObject("Final Report", typeof(RectTransform), typeof(Image));
         finalReportPanel.transform.SetParent(dialoguePanel.transform.parent, false);
-        GameUISkin skin = Resources.Load<GameUISkin>("GameUISkin");
+        GameUISkin skin = UISkin;
         FinalResultsView.Show(finalReportPanel, dialogueText, Grade.A, 0, null, 3, skin, points, grades, professorAffinity);
         dialogueText.gameObject.SetActive(true);
         SaveProgress();
@@ -1059,7 +1062,7 @@ public class DialogueManager : MonoBehaviour
         rect.anchoredPosition = besidePhone ? new Vector2(-65f, 0f) : new Vector2(-35f, 20f);
         rect.sizeDelta = besidePhone ? new Vector2(600f, 130f) : new Vector2(740f, 110f);
         Image image = choiceEffectNotice.GetComponent<Image>();
-        GameUISkin skin = Resources.Load<GameUISkin>("GameUISkin");
+        GameUISkin skin = UISkin;
         image.sprite = skin != null ? skin.choiceButton : null;
         image.type = Image.Type.Sliced;
         image.pixelsPerUnitMultiplier = 1.3f;
@@ -1360,7 +1363,11 @@ public class DialogueManager : MonoBehaviour
         if (choicePanel != null) choicePanel.SetActive(false);
         int ending = phase == Phase.MidEnding ? 4 :
             hasGrade.Length > 3 && hasGrade[3] && grades[3] == Grade.F ? 2 : StoryRules.FinalEnding(TotalScore(), professorAffinity);
-        OpeningVideo.PlayEnding(ending, () => EndGame("엔딩 영상 및 크레딧 완료"), dialogueText.font);
+        OpeningVideo.PlayEnding(ending, () =>
+        {
+            GameSaveStore.NewGame();
+            EndingScreenView.Show(ending, playerName, dialogueText.font, () => onGameEnd?.Invoke());
+        }, dialogueText.font);
     }
 
     private void EndGame(string reason)

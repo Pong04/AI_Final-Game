@@ -183,3 +183,5 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: d89d449c68306ce479158cd5571f50f2, type: 3}
   - id: title_shine
     clip: {fileID: 8300000, guid: 2270574c2315c7940bf5932f7573fd7d, type: 3}
+  - id: heartbeat_critical
+    clip: {fileID: 8300000, guid: 72d6a52c3e374d9ca809f749abd143e9, type: 3}

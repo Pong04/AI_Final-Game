@@ -21,6 +21,9 @@ public class PhoneStoryView : MonoBehaviour
     private Sprite incomingBubble, outgoingBubble;
     private readonly List<GameObject> rows = new List<GameObject>();
     private float contentHeight;
+    private bool centeredMail;
+    private string currentConversation;
+    private readonly List<Message> displayedMessages = new List<Message>(8);
     private static readonly Color Ink = new Color32(29, 37, 55, 255);
 
     public static string ConversationFor(DialogueLine line)
@@ -105,8 +108,8 @@ public class PhoneStoryView : MonoBehaviour
         scroll.vertical = true;
         scroll.movementType = ScrollRect.MovementType.Clamped;
         scroll.scrollSensitivity = 30;
-        TMP_Text hint = Text(frame, "SPACE · 다음 메시지", 145, 1133, 410, 65, 25, Ink);
-        hint.alignment = TextAlignmentOptions.Center;
+        TMP_Text hint = Text(frame, "SPACE · 다음 메시지", 145, 1121, 388, 64, 25, Ink);
+        hint.alignment = TextAlignmentOptions.Midline;
         hint.textWrappingMode = TextWrappingModes.NoWrap;
     }
 
@@ -114,13 +117,30 @@ public class PhoneStoryView : MonoBehaviour
     {
         bool wasHidden = !gameObject.activeSelf;
         gameObject.SetActive(true);
-        foreach (GameObject row in rows) { row.SetActive(false); Destroy(row); }
-        rows.Clear();
-        contentHeight = 18;
-        content.anchoredPosition = Vector2.zero;
+        bool append = currentConversation == conversation && messages.Count >= displayedMessages.Count;
+        if (append)
+            for (int i = 0; i < displayedMessages.Count; i++)
+            {
+                Message previous = displayedMessages[i], next = messages[i];
+                if (previous.sender != next.sender || previous.text != next.text ||
+                    previous.outgoing != next.outgoing || previous.system != next.system) { append = false; break; }
+            }
+        if (!append)
+        {
+            foreach (GameObject row in rows) { row.SetActive(false); Destroy(row); }
+            rows.Clear(); displayedMessages.Clear();
+            contentHeight = 18;
+            content.anchoredPosition = Vector2.zero;
+        }
+        currentConversation = conversation;
         heading.text = conversation == "mail20" ? "교수님 메일" : conversation == "file09" ? "지훈" : "조별과제 단톡방";
+        centeredMail = conversation == "mail20";
         GameObject newest = null;
-        foreach (Message message in messages) newest = AddMessage(message);
+        for (int i = displayedMessages.Count; i < messages.Count; i++)
+        {
+            newest = AddMessage(messages[i]);
+            displayedMessages.Add(messages[i]);
+        }
         content.sizeDelta = new Vector2(0f, Mathf.Max(806f, contentHeight + 18f));
         Canvas.ForceUpdateCanvases();
         scroll.StopMovement();
@@ -143,14 +163,16 @@ public class PhoneStoryView : MonoBehaviour
         }
         float textWidth = Mathf.Min(420f, Mathf.Max(130f, font != null ?
             Measure(message.text, 420f).x : 420f));
+        if (centeredMail) textWidth = 420f;
         Vector2 preferred = Measure(message.text, textWidth);
         float bubbleWidth = textWidth + 56;
         float bubbleHeight = Mathf.Max(64f, preferred.y + 48);
-        float x = message.outgoing ? 556f - bubbleWidth : 18f;
+        float x = centeredMail ? (574f - bubbleWidth) * 0.5f : message.outgoing ? 556f - bubbleWidth : 18f;
         var row = Rect(content, "Message Row", 0, contentHeight, 574, bubbleHeight + 42);
         rows.Add(row.gameObject);
         TMP_Text sender = Text(row, message.sender, x, 0, bubbleWidth, 34, 23, new Color32(94, 100, 110, 255));
-        if (message.outgoing) sender.alignment = TextAlignmentOptions.TopRight;
+        if (centeredMail) sender.alignment = TextAlignmentOptions.Center;
+        else if (message.outgoing) sender.alignment = TextAlignmentOptions.TopRight;
         RectTransform bubble = Rect(row, "Message Bubble", x, 36, bubbleWidth, bubbleHeight);
         Image image = bubble.gameObject.AddComponent<Image>();
         image.color = message.outgoing ? new Color32(255, 226, 72, 255) : new Color32(235, 240, 245, 255);
@@ -163,6 +185,7 @@ public class PhoneStoryView : MonoBehaviour
         }
         image.raycastTarget = false;
         TMP_Text body = Text(bubble, message.text, 28, 24, textWidth, bubbleHeight - 44, 27, Ink);
+        if (centeredMail) body.alignment = TextAlignmentOptions.Center;
         contentHeight += bubbleHeight + 60;
         return row.gameObject;
     }

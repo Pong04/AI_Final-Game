@@ -1508,7 +1508,7 @@ MonoBehaviour:
         gradeEpisode: -1
         gradeState: 0
       - speaker: "\uc870\uc6d0A"
-        dialogue: "(\ub2e8\ud1a1\ubc29) \uc557 \uc8c4\uc1a1\ud574\uc694\u3160\u3160 \uc774\ubc88 \uc8fc \ub2e4\ub978 \uacfc\ubaa9 \uc2dc\ud5d8\uc774 \uc788\uc5b4\uc11c\u2026"
+        dialogue: "(\ub2e8\ud1a1\ubc29) \uc557 \uc8c4\uc1a1\ud574\uc694 \uc774\ubc88 \uc8fc \ub2e4\ub978 \uacfc\ubaa9 \uc2dc\ud5d8\uc774 \uc788\uc5b4\uc11c\u2026"
         background: "ep2/s09 \ud578\ub4dc\ud3f0 \ud654\uba74"
         portrait: ""
         illustration: "S09/2"

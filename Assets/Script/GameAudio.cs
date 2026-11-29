@@ -91,14 +91,18 @@ public class GameAudio : MonoBehaviour
 
     private void Update()
     {
-        if (SettingsMenu.IsPaused) return;
+        if (SettingsMenu.IsPaused || fadeElapsed >= 0.6f) return;
         if (fadeElapsed < 0.6f)
         {
             fadeElapsed += Time.unscaledDeltaTime;
             float t = Mathf.Clamp01(fadeElapsed / 0.6f);
             newMusicGain = music[currentMusic].clip != null ? MusicLevel * t : 0f;
             oldMusicGain = fadeFromGain * (1f - t);
-            if (t >= 1f) music[previousMusic].Stop();
+            if (t >= 1f)
+            {
+                music[previousMusic].Stop();
+                music[previousMusic].clip = null;
+            }
         }
         ApplyMusicVolumes();
     }
