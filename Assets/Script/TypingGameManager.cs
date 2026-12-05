@@ -22,7 +22,10 @@ public class TypingGameManager : MonoBehaviour
     public float playTime = 60f;
 
     [Min(0.1f)]
-    public float spawnInterval = 3f;
+    public float spawnInterval = 2f;
+
+    [Header("회복 단어")]
+    [Range(0f, 1f)] public float recoveryWordChance = 0.15f;
 
     public float fallSpeed = 80f;
 
@@ -98,6 +101,8 @@ public class TypingGameManager : MonoBehaviour
     private HeartBeatUI heartBeat;
     public MiniGameSceneFlow sceneFlow;
 
+    private void Awake() => sceneFlow = MiniGameSceneFlow.Attach(this, sceneFlow);
+
     private class FallingWord
     {
         public RectTransform bubble;
@@ -105,6 +110,9 @@ public class TypingGameManager : MonoBehaviour
         public TMP_Text view;
         public CanvasGroup group;
         public UnityEngine.UI.Image background;
+        public bool restoresLife;
+        public TMP_Text recoveryBadge;
+        public Color normalTextColor;
     }
 
     private readonly List<FallingWord> activeWords =
@@ -166,10 +174,7 @@ public class TypingGameManager : MonoBehaviour
         PrepareWords();
         while (SettingsMenu.BlocksGameplay) yield return null;
         spawnTimer = 0f;
-        yield return new WaitForSeconds(1.5f);
-        while (SettingsMenu.BlocksGameplay) yield return null;
         wordsReady = true;
-        GameAudio.Cue("countdown_go",0.4f);
         typingInput.interactable = true;
         SpawnWord();
 
@@ -276,15 +281,37 @@ public class TypingGameManager : MonoBehaviour
             bubble.anchorMin = bubble.anchorMax = Vector2.zero;
             bubble.pivot = new Vector2(0.5f, 0.5f);
             word = new FallingWord { bubble = bubble, view = view, background = background,
-                group = bubble.gameObject.AddComponent<CanvasGroup>() };
+                group = bubble.gameObject.AddComponent<CanvasGroup>(), normalTextColor = view.color };
         }
 
         word.answer = answer.Trim();
+        word.restoresLife = Random.value < Mathf.Clamp01(recoveryWordChance);
         word.view.text = word.answer;
+        word.view.color = word.restoresLife ? new Color32(20, 85, 55, 255) : word.normalTextColor;
+        if (word.restoresLife && word.recoveryBadge == null)
+        {
+            var badgeObject = new GameObject("Recovery Tag", typeof(RectTransform), typeof(TextMeshProUGUI));
+            RectTransform badgeRect = (RectTransform)badgeObject.transform;
+            badgeRect.SetParent(word.bubble, false);
+            badgeRect.anchorMin = badgeRect.anchorMax = new Vector2(0.5f, 1f);
+            badgeRect.pivot = new Vector2(0.5f, 0f);
+            badgeRect.anchoredPosition = new Vector2(0f, 3f);
+            badgeRect.sizeDelta = new Vector2(word.bubble.sizeDelta.x, 28f);
+            word.recoveryBadge = badgeObject.GetComponent<TMP_Text>();
+            word.recoveryBadge.font = word.view.font;
+            word.recoveryBadge.text = "HP +1";
+            word.recoveryBadge.fontSize = 20f;
+            word.recoveryBadge.alignment = TextAlignmentOptions.Center;
+            word.recoveryBadge.color = new Color32(255, 232, 110, 255);
+            word.recoveryBadge.outlineWidth = 0.15f;
+            word.recoveryBadge.outlineColor = new Color32(15, 25, 65, 255);
+            word.recoveryBadge.raycastTarget = false;
+        }
+        if (word.recoveryBadge != null) word.recoveryBadge.gameObject.SetActive(word.restoresLife);
         word.bubble.localScale = Vector3.one;
         word.bubble.localRotation = Quaternion.identity;
         word.group.alpha = 1f;
-        word.background.color = new Color32(237, 247, 255, 255);
+        word.background.color = word.restoresLife ? new Color32(166, 245, 191, 255) : new Color32(237, 247, 255, 255);
         word.view.gameObject.SetActive(true);
         RectTransform rect = word.bubble;
         rect.gameObject.SetActive(true);
@@ -414,6 +441,7 @@ public class TypingGameManager : MonoBehaviour
 
         if (targetIndex >= 0)
         {
+            bool restoresLife = activeWords[targetIndex].restoresLife;
             RemoveWord(targetIndex, true);
             score++;
             GameAudio.Cue("word_correct",0.45f);
@@ -425,6 +453,7 @@ public class TypingGameManager : MonoBehaviour
                 if (studentAnimation != null) studentAnimation.React(studentHappy, 1.2f);
             }
             else ShowProfessorSpeech(CorrectSpeech[(score - 1) % CorrectSpeech.Length], 0.9f);
+            if (restoresLife) TryRestoreLife();
         }
         else
         {
@@ -437,6 +466,16 @@ public class TypingGameManager : MonoBehaviour
 
         UpdateUI();
         isSubmitting = false;
+    }
+
+    private bool TryRestoreLife()
+    {
+        int limit = Mathf.Min(maxLives, StoryRules.FullHearts);
+        if (currentLives >= limit) return false;
+        currentLives = Mathf.Min(limit, currentLives + 1);
+        GameAudio.Cue("bonus_pickup", 0.5f);
+        ShowProfessorSpeech("체력 회복!", 1.1f, 2);
+        return true;
     }
 
     private void RemoveWord(int index, bool success)
@@ -498,20 +537,23 @@ public class TypingGameManager : MonoBehaviour
         }
         if (shownLives == currentLives && shownScore == score && shownTime == seconds)
             return;
+        bool livesChanged = shownLives != currentLives;
+        bool scoreChanged = shownScore != score;
+        bool timeChanged = shownTime != seconds;
         shownLives = currentLives;
         shownScore = score;
         shownTime = seconds;
 
-        if (heartsImage != null && heartSprites != null && heartSprites.Length == 4)
+        if (livesChanged && heartsImage != null && heartSprites != null && heartSprites.Length == 4)
             heartsImage.sprite = heartSprites[Mathf.Clamp(currentLives, 0, 3)];
 
-        if (livesText != null)
+        if (livesChanged && livesText != null)
             livesText.SetText("LIFE : {0}", currentLives);
 
-        if (timerText != null)
+        if (timeChanged && timerText != null)
             timerText.SetText("TIME : {0}", Mathf.CeilToInt(remainingTime));
 
-        if (scoreText != null)
+        if (scoreChanged && scoreText != null)
             scoreText.SetText("SCORE : {0}", score);
     }
 

@@ -36,6 +36,8 @@ public class MemoryGameManager : MonoBehaviour
     public Sprite[] cardIcons;
     public MiniGameSceneFlow sceneFlow;
 
+    private void Awake() => sceneFlow = MiniGameSceneFlow.Attach(this, sceneFlow);
+
     private MemoryCard firstCard;
     private MemoryCard secondCard;
 
@@ -52,7 +54,9 @@ public class MemoryGameManager : MonoBehaviour
     private bool isFinished;
     private int consecutiveMatches;
 
-    private void Start()
+    private bool awaitingCountdown = true;
+
+    private IEnumerator Start()
     {
         hearts = maxHearts;
         BuildHeartDisplay();
@@ -72,18 +76,26 @@ public class MemoryGameManager : MonoBehaviour
         if (!ValidateWords())
         {
             FinishGame(false);
-            return;
+            yield break;
         }
 
         CreateCards();
-        GameAudio.Cue("card_shuffle",0.45f);
         CreateMemorizationNotice();
+        UpdateUI();
+        foreach (MemoryCard card in cards) card.Hide(false);
+        if (memorizationNotice != null) memorizationNotice.transform.parent.gameObject.SetActive(false);
+        while (SettingsMenu.BlocksGameplay) yield return null;
+        foreach (MemoryCard card in cards) card.Reveal(false);
+        previewRemaining = previewTime;
+        awaitingCountdown = false;
+        shownPreview = -1;
+        GameAudio.Cue("card_shuffle",0.45f);
         UpdateUI();
     }
 
     private void Update()
     {
-        if (SettingsMenu.BlocksGameplay)
+        if (SettingsMenu.BlocksGameplay || awaitingCountdown)
             return;
 
         if (isFinished)

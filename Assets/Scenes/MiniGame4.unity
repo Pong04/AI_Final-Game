@@ -166,7 +166,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -302,7 +302,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
   m_Padding: {x: 0, y: 0, z: 0, w: 0}
   m_Softness: {x: 0, y: 0}
@@ -353,7 +353,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.6, g: 0.85, b: 1, a: 0.12}
@@ -428,7 +428,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -565,7 +565,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.6, g: 0.85, b: 1, a: 0.12}
@@ -622,7 +622,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
   m_IgnoreReversedGraphics: 1
   m_BlockingObjects: 0
@@ -639,7 +639,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
@@ -727,6 +727,9 @@ RectTransform:
   - {fileID: 830547416}
   - {fileID: 1522221168}
   - {fileID: 917221185}
+  - {fileID: 1987000101}
+  - {fileID: 1987000111}
+  - {fileID: 1987000121}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -781,7 +784,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.6, g: 0.85, b: 1, a: 0.12}
@@ -856,7 +859,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -866,7 +869,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1284647483036081791, guid: 9aae903e8adf4a9fb64d0db4e67c8e50, type: 3}
+  m_Sprite: {fileID: 1284647483036081791, guid: b04825a7fb2c4e79be88d5519b90b3ba, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1023,7 +1026,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.05, g: 0.18, b: 0.36, a: 0.3}
@@ -1099,17 +1102,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 54603c9ded70412c8fb7ede78ea480cf, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::MiniGameSpriteAnimation
   frames:
-  - {fileID: 1284647483036081791, guid: 4b174d4b778475042a84aa9b56086668, type: 3}
-  - {fileID: -3826572569901313554, guid: 4b174d4b778475042a84aa9b56086668, type: 3}
-  - {fileID: -6287503803897879949, guid: 4b174d4b778475042a84aa9b56086668, type: 3}
-  - {fileID: -7478735858822295273, guid: 4b174d4b778475042a84aa9b56086668, type: 3}
-  - {fileID: 1156548507724070335, guid: 4b174d4b778475042a84aa9b56086668, type: 3}
-  - {fileID: 6726267277922430994, guid: 4b174d4b778475042a84aa9b56086668, type: 3}
-  - {fileID: 4555850692910757299, guid: 4b174d4b778475042a84aa9b56086668, type: 3}
-  - {fileID: -762531089268122602, guid: 4b174d4b778475042a84aa9b56086668, type: 3}
+  - {fileID: 1284647483036081791, guid: a329a534776741d0a5b72b03f91a3876, type: 3}
+  - {fileID: -3826572569901313554, guid: a329a534776741d0a5b72b03f91a3876, type: 3}
+  - {fileID: -6287503803897879949, guid: a329a534776741d0a5b72b03f91a3876, type: 3}
+  - {fileID: -7478735858822295273, guid: a329a534776741d0a5b72b03f91a3876, type: 3}
+  - {fileID: 1156548507724070335, guid: a329a534776741d0a5b72b03f91a3876, type: 3}
+  - {fileID: 6726267277922430994, guid: a329a534776741d0a5b72b03f91a3876, type: 3}
+  - {fileID: 4555850692910757299, guid: a329a534776741d0a5b72b03f91a3876, type: 3}
+  - {fileID: -762531089268122602, guid: a329a534776741d0a5b72b03f91a3876, type: 3}
   jumpFrames: []
   spriteRenderer: {fileID: 0}
   image: {fileID: 576962270}
@@ -1125,7 +1128,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1135,7 +1138,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1284647483036081791, guid: 4b174d4b778475042a84aa9b56086668, type: 3}
+  m_Sprite: {fileID: 1284647483036081791, guid: a329a534776741d0a5b72b03f91a3876, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1200,7 +1203,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1210,7 +1213,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 429bd7d79665e764bac9978501307c21, type: 2}
   m_sharedMaterial: {fileID: 6960538722796052542, guid: 429bd7d79665e764bac9978501307c21, type: 2}
@@ -1337,7 +1340,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.05882353, g: 0.105882354, b: 0.20784314, a: 1}
@@ -1412,7 +1415,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1549,7 +1552,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1687,7 +1690,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.05882353, g: 0.105882354, b: 0.20784314, a: 1}
@@ -1762,7 +1765,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.6, g: 0.85, b: 1, a: 0.12}
@@ -1818,7 +1821,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.UI.InputSystemUIInputModule
   m_SendPointerHoverToParent: 1
   m_MoveRepeatDelay: 0.5
@@ -1849,7 +1852,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
   m_FirstSelected: {fileID: 0}
   m_sendNavigationEvents: 1
@@ -1916,7 +1919,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2053,7 +2056,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2063,7 +2066,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1284647483036081791, guid: 2e0b380b6a630af4b8f437ffa5c73d64, type: 3}
+  m_Sprite: {fileID: 1284647483036081791, guid: 85c0d9674d3f4edead5b6b82133402d7, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2128,7 +2131,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2138,7 +2141,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1284647483036081791, guid: 60a28981725186147b59479f4a549aed, type: 3}
+  m_Sprite: {fileID: 1284647483036081791, guid: 43235dddd56e4c979a2f329434021e5b, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2203,7 +2206,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.6, g: 0.85, b: 1, a: 0.12}
@@ -2278,7 +2281,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.08627451, g: 0.18431373, b: 0.3019608, a: 1}
@@ -2353,7 +2356,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2477,8 +2480,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 720, y: 335}
-  m_SizeDelta: {x: 390, y: 50}
+  m_AnchoredPosition: {x: 683, y: 335}
+  m_SizeDelta: {x: 210, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &894895139
 MonoBehaviour:
@@ -2490,7 +2493,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2500,7 +2503,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC628\uB77C\uC778 \uC90C\uC218\uC5C5  LIVE"
+  m_text: "\uC628\uB77C\uC778 \uC90C\uC218\uC5C5"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 429bd7d79665e764bac9978501307c21, type: 2}
   m_sharedMaterial: {fileID: 6960538722796052542, guid: 429bd7d79665e764bac9978501307c21, type: 2}
@@ -2527,8 +2530,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 25
-  m_fontSizeBase: 25
+  m_fontSize: 23
+  m_fontSizeBase: 23
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2628,7 +2631,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 0}
@@ -2703,7 +2706,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.6, g: 0.85, b: 1, a: 0.12}
@@ -2778,7 +2781,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.6, g: 0.85, b: 1, a: 0.12}
@@ -2853,7 +2856,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2863,7 +2866,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1284647483036081791, guid: 9796108578030324e84a742dfde1df92, type: 3}
+  m_Sprite: {fileID: 1284647483036081791, guid: e2545e9b39a14aa9b84835164ca980c5, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2928,7 +2931,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2938,7 +2941,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1284647483036081791, guid: 6c48be4194184a538c53917f2b76201c, type: 3}
+  m_Sprite: {fileID: 1284647483036081791, guid: 047b1ebe3d014b089827dbe28c454241, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3003,7 +3006,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3140,7 +3143,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3150,7 +3153,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1284647483036081791, guid: 28d5de40caf0feb41b72f0700f5317a5, type: 3}
+  m_Sprite: {fileID: 1284647483036081791, guid: 8655e2073fd248528780dcac9d231af7, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -3215,7 +3218,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.12156863, g: 0.2901961, b: 0.4627451, a: 1}
@@ -3290,7 +3293,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3300,7 +3303,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1284647483036081791, guid: 5ea6f965869c4e8cb35e038d3c5e9d81, type: 3}
+  m_Sprite: {fileID: 1284647483036081791, guid: a907ac7360ca486885e4d2364c8c3575, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -3365,7 +3368,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.47843137, g: 0.72156864, b: 0.9019608, a: 1}
@@ -3440,7 +3443,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.6, g: 0.85, b: 1, a: 0.12}
@@ -3518,7 +3521,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2da0c512f12947e489f739169773d7ca, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TMP_InputField
   m_Navigation:
     m_Mode: 3
@@ -3564,7 +3567,7 @@ MonoBehaviour:
   m_HideMobileInput: 0
   m_HideSoftKeyboard: 0
   m_CharacterValidation: 0
-  m_RegexValue: 
+  m_RegexValue:
   m_GlobalPointSize: 14
   m_CharacterLimit: 0
   m_OnEndEdit:
@@ -3594,7 +3597,7 @@ MonoBehaviour:
   m_CaretColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
   m_CustomCaretColor: 0
   m_SelectionColor: {r: 0.65882355, g: 0.80784315, b: 1, a: 0.7529412}
-  m_Text: 
+  m_Text:
   m_CaretBlinkRate: 0.85
   m_CaretWidth: 1
   m_ReadOnly: 0
@@ -3619,7 +3622,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.9137255, g: 0.9647059, b: 1, a: 1}
@@ -3674,7 +3677,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 728c87b9aebe50b499f3f8ca51035574, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::TypingGameManager
   wordArea: {fileID: 16083118}
   wordPrefab: {fileID: 2759930741243987105, guid: cb52a008d0e1e3a4791035cade0f349b, type: 3}
@@ -3686,47 +3689,48 @@ MonoBehaviour:
   resultPanel: {fileID: 917221184}
   maxLives: 3
   playTime: 60
-  spawnInterval: 3
+  spawnInterval: 2
+  recoveryWordChance: 0.15
   fallSpeed: 80
   professorAnimation: {fileID: 576962269}
   professorSpeech: {fileID: 825207749}
   studentAnimation: {fileID: 1766243553}
   professorAngry:
-  - {fileID: 2578102388134810754, guid: 8b73d1392fca8944fa53d60ecbd1aea5, type: 3}
-  - {fileID: 1579254315337997232, guid: 8b73d1392fca8944fa53d60ecbd1aea5, type: 3}
-  - {fileID: 3735683553702497537, guid: 8b73d1392fca8944fa53d60ecbd1aea5, type: 3}
-  - {fileID: 3656126285093784401, guid: 8b73d1392fca8944fa53d60ecbd1aea5, type: 3}
-  - {fileID: 220534728504903880, guid: 8b73d1392fca8944fa53d60ecbd1aea5, type: 3}
-  - {fileID: 3970989488761852986, guid: 8b73d1392fca8944fa53d60ecbd1aea5, type: 3}
-  - {fileID: 2531452554023404827, guid: 8b73d1392fca8944fa53d60ecbd1aea5, type: 3}
-  - {fileID: 1629564284524526, guid: 8b73d1392fca8944fa53d60ecbd1aea5, type: 3}
+  - {fileID: 2578102388134810754, guid: f8590e827a654c71bc6a04ce74d0a0b5, type: 3}
+  - {fileID: 1579254315337997232, guid: f8590e827a654c71bc6a04ce74d0a0b5, type: 3}
+  - {fileID: 3735683553702497537, guid: f8590e827a654c71bc6a04ce74d0a0b5, type: 3}
+  - {fileID: 3656126285093784401, guid: f8590e827a654c71bc6a04ce74d0a0b5, type: 3}
+  - {fileID: 220534728504903880, guid: f8590e827a654c71bc6a04ce74d0a0b5, type: 3}
+  - {fileID: 3970989488761852986, guid: f8590e827a654c71bc6a04ce74d0a0b5, type: 3}
+  - {fileID: 2531452554023404827, guid: f8590e827a654c71bc6a04ce74d0a0b5, type: 3}
+  - {fileID: 1629564284524526, guid: f8590e827a654c71bc6a04ce74d0a0b5, type: 3}
   studentSad:
-  - {fileID: 2077404513225146006, guid: cf1c2c0c4bf4dda4dbb367041e7d6292, type: 3}
-  - {fileID: 1022323374349906060, guid: cf1c2c0c4bf4dda4dbb367041e7d6292, type: 3}
-  - {fileID: 755467056508694084, guid: cf1c2c0c4bf4dda4dbb367041e7d6292, type: 3}
-  - {fileID: 3728393443140129110, guid: cf1c2c0c4bf4dda4dbb367041e7d6292, type: 3}
-  - {fileID: 2869688985785378053, guid: cf1c2c0c4bf4dda4dbb367041e7d6292, type: 3}
-  - {fileID: 855166507243398607, guid: cf1c2c0c4bf4dda4dbb367041e7d6292, type: 3}
-  - {fileID: 1625922390506789208, guid: cf1c2c0c4bf4dda4dbb367041e7d6292, type: 3}
-  - {fileID: 959457334380740785, guid: cf1c2c0c4bf4dda4dbb367041e7d6292, type: 3}
+  - {fileID: 2077404513225146006, guid: 953c8c9931fc4bd9a3d209d4131f4e85, type: 3}
+  - {fileID: 1022323374349906060, guid: 953c8c9931fc4bd9a3d209d4131f4e85, type: 3}
+  - {fileID: 755467056508694084, guid: 953c8c9931fc4bd9a3d209d4131f4e85, type: 3}
+  - {fileID: 3728393443140129110, guid: 953c8c9931fc4bd9a3d209d4131f4e85, type: 3}
+  - {fileID: 2869688985785378053, guid: 953c8c9931fc4bd9a3d209d4131f4e85, type: 3}
+  - {fileID: 855166507243398607, guid: 953c8c9931fc4bd9a3d209d4131f4e85, type: 3}
+  - {fileID: 1625922390506789208, guid: 953c8c9931fc4bd9a3d209d4131f4e85, type: 3}
+  - {fileID: 959457334380740785, guid: 953c8c9931fc4bd9a3d209d4131f4e85, type: 3}
   professorHappy:
-  - {fileID: 3129467285686314818, guid: e2d254efc27f4c24fb8177d0700b594e, type: 3}
-  - {fileID: 1648589449023651968, guid: e2d254efc27f4c24fb8177d0700b594e, type: 3}
-  - {fileID: 4008609159706870179, guid: e2d254efc27f4c24fb8177d0700b594e, type: 3}
-  - {fileID: 1984534184916483934, guid: e2d254efc27f4c24fb8177d0700b594e, type: 3}
-  - {fileID: 1433569855350718005, guid: e2d254efc27f4c24fb8177d0700b594e, type: 3}
-  - {fileID: 1348746631419076611, guid: e2d254efc27f4c24fb8177d0700b594e, type: 3}
-  - {fileID: 1280883109566122699, guid: e2d254efc27f4c24fb8177d0700b594e, type: 3}
-  - {fileID: 2087208424317269311, guid: e2d254efc27f4c24fb8177d0700b594e, type: 3}
+  - {fileID: 3129467285686314818, guid: 070bac6ed1054364b5f807f3d626d9e3, type: 3}
+  - {fileID: 1648589449023651968, guid: 070bac6ed1054364b5f807f3d626d9e3, type: 3}
+  - {fileID: 4008609159706870179, guid: 070bac6ed1054364b5f807f3d626d9e3, type: 3}
+  - {fileID: 1984534184916483934, guid: 070bac6ed1054364b5f807f3d626d9e3, type: 3}
+  - {fileID: 1433569855350718005, guid: 070bac6ed1054364b5f807f3d626d9e3, type: 3}
+  - {fileID: 1348746631419076611, guid: 070bac6ed1054364b5f807f3d626d9e3, type: 3}
+  - {fileID: 1280883109566122699, guid: 070bac6ed1054364b5f807f3d626d9e3, type: 3}
+  - {fileID: 2087208424317269311, guid: 070bac6ed1054364b5f807f3d626d9e3, type: 3}
   studentHappy:
-  - {fileID: 2723026245479160184, guid: 8cbea0ff667ee494b8d1c2e3783b59a8, type: 3}
-  - {fileID: 3699007734967412666, guid: 8cbea0ff667ee494b8d1c2e3783b59a8, type: 3}
-  - {fileID: 3496776446916123917, guid: 8cbea0ff667ee494b8d1c2e3783b59a8, type: 3}
-  - {fileID: 1401644109470740592, guid: 8cbea0ff667ee494b8d1c2e3783b59a8, type: 3}
-  - {fileID: 2383444518992243259, guid: 8cbea0ff667ee494b8d1c2e3783b59a8, type: 3}
-  - {fileID: 1380517714671816530, guid: 8cbea0ff667ee494b8d1c2e3783b59a8, type: 3}
-  - {fileID: 340592183670489994, guid: 8cbea0ff667ee494b8d1c2e3783b59a8, type: 3}
-  - {fileID: 605312249819737605, guid: 8cbea0ff667ee494b8d1c2e3783b59a8, type: 3}
+  - {fileID: 2723026245479160184, guid: 32c15a5a0c1f4219bc5df164962ca475, type: 3}
+  - {fileID: 3699007734967412666, guid: 32c15a5a0c1f4219bc5df164962ca475, type: 3}
+  - {fileID: 3496776446916123917, guid: 32c15a5a0c1f4219bc5df164962ca475, type: 3}
+  - {fileID: 1401644109470740592, guid: 32c15a5a0c1f4219bc5df164962ca475, type: 3}
+  - {fileID: 2383444518992243259, guid: 32c15a5a0c1f4219bc5df164962ca475, type: 3}
+  - {fileID: 1380517714671816530, guid: 32c15a5a0c1f4219bc5df164962ca475, type: 3}
+  - {fileID: 340592183670489994, guid: 32c15a5a0c1f4219bc5df164962ca475, type: 3}
+  - {fileID: 605312249819737605, guid: 32c15a5a0c1f4219bc5df164962ca475, type: 3}
   endSpeedMultiplier: 2
   words:
   - "\uac15\uc758\uacc4\ud68d\uc11c"
@@ -3781,10 +3785,10 @@ MonoBehaviour:
   - "\ud604\uc7a5\uc2e4\uc2b5"
   heartsImage: {fileID: 830547417}
   heartSprites:
-  - {fileID: 1284647483036081791, guid: fb6c2b71083163a488e502d97814376b, type: 3}
-  - {fileID: 1284647483036081791, guid: f78ecf4762fe6b04ab4d682cd7af953c, type: 3}
-  - {fileID: 1284647483036081791, guid: 975bfad08c5b14e438aec45192d3d3ed, type: 3}
-  - {fileID: 1284647483036081791, guid: 60a28981725186147b59479f4a549aed, type: 3}
+  - {fileID: 1284647483036081791, guid: ce025df79b8d4c02bcf035d303b7a59a, type: 3}
+  - {fileID: 1284647483036081791, guid: 4a4ef868bea04fa68b68c4dedcf88604, type: 3}
+  - {fileID: 1284647483036081791, guid: 1804274511684a76990937c8aab06adf, type: 3}
+  - {fileID: 1284647483036081791, guid: 43235dddd56e4c979a2f329434021e5b, type: 3}
   sceneFlow: {fileID: 0}
 --- !u!4 &1637013687
 Transform:
@@ -3848,7 +3852,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3858,7 +3862,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1284647483036081791, guid: 1588d16e92b547644b5dca39f2784382, type: 3}
+  m_Sprite: {fileID: 1284647483036081791, guid: 6c17d73189104ea19fda837234062af6, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -3924,17 +3928,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 54603c9ded70412c8fb7ede78ea480cf, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::MiniGameSpriteAnimation
   frames:
-  - {fileID: 1284647483036081791, guid: 3ac764880f90b5141ba18909c579c19f, type: 3}
-  - {fileID: -3826572569901313554, guid: 3ac764880f90b5141ba18909c579c19f, type: 3}
-  - {fileID: -6287503803897879949, guid: 3ac764880f90b5141ba18909c579c19f, type: 3}
-  - {fileID: -7478735858822295273, guid: 3ac764880f90b5141ba18909c579c19f, type: 3}
-  - {fileID: 1156548507724070335, guid: 3ac764880f90b5141ba18909c579c19f, type: 3}
-  - {fileID: 6726267277922430994, guid: 3ac764880f90b5141ba18909c579c19f, type: 3}
-  - {fileID: 4555850692910757299, guid: 3ac764880f90b5141ba18909c579c19f, type: 3}
-  - {fileID: -762531089268122602, guid: 3ac764880f90b5141ba18909c579c19f, type: 3}
+  - {fileID: 1284647483036081791, guid: 53110903b3e941269227dde1ec5dbda9, type: 3}
+  - {fileID: -3826572569901313554, guid: 53110903b3e941269227dde1ec5dbda9, type: 3}
+  - {fileID: -6287503803897879949, guid: 53110903b3e941269227dde1ec5dbda9, type: 3}
+  - {fileID: -7478735858822295273, guid: 53110903b3e941269227dde1ec5dbda9, type: 3}
+  - {fileID: 1156548507724070335, guid: 53110903b3e941269227dde1ec5dbda9, type: 3}
+  - {fileID: 6726267277922430994, guid: 53110903b3e941269227dde1ec5dbda9, type: 3}
+  - {fileID: 4555850692910757299, guid: 53110903b3e941269227dde1ec5dbda9, type: 3}
+  - {fileID: -762531089268122602, guid: 53110903b3e941269227dde1ec5dbda9, type: 3}
   jumpFrames: []
   spriteRenderer: {fileID: 0}
   image: {fileID: 1766243554}
@@ -3950,7 +3954,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3960,7 +3964,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1284647483036081791, guid: 3ac764880f90b5141ba18909c579c19f, type: 3}
+  m_Sprite: {fileID: 1284647483036081791, guid: 53110903b3e941269227dde1ec5dbda9, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -4025,7 +4029,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4162,7 +4166,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4172,7 +4176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1284647483036081791, guid: 547ff48a569441989383d5b8402e81db, type: 3}
+  m_Sprite: {fileID: 1284647483036081791, guid: 85b4713299374abc80c9c8c9b9affb5f, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -4237,7 +4241,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4247,7 +4251,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1284647483036081791, guid: 148ae3a37f244a79a22c4e95b9435353, type: 3}
+  m_Sprite: {fileID: 1284647483036081791, guid: ae1cd4604674457cb8b495ca7e8ab089, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -4312,7 +4316,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4449,7 +4453,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.11372549, g: 0.36078432, b: 0.3137255, a: 1}
@@ -4524,7 +4528,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4622,3 +4626,228 @@ SceneRoots:
   - {fileID: 764036521}
   - {fileID: 1637013687}
   - {fileID: 243385133}
+--- !u!1 &1987000100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1987000101}
+  - component: {fileID: 1987000103}
+  - component: {fileID: 1987000102}
+  m_Layer: 0
+  m_Name: Live Dot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1987000101
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987000100}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 243385133}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 550, y: 335}
+  m_SizeDelta: {x: 88, y: 88}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1987000102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 108f8c2ee0c2436cb07632e8b87d2042, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1987000103
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987000100}
+  m_CullTransparentMesh: 1
+--- !u!1 &1987000110
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1987000111}
+  - component: {fileID: 1987000113}
+  - component: {fileID: 1987000112}
+  m_Layer: 0
+  m_Name: Network Signal
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1987000111
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987000110}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 243385133}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 885, y: 335}
+  m_SizeDelta: {x: 80, y: 80}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1987000112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987000110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: aaab663a7ead4eee8dbcfed0070f83ea, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1987000113
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987000110}
+  m_CullTransparentMesh: 1
+--- !u!1 &1987000120
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1987000121}
+  - component: {fileID: 1987000123}
+  - component: {fileID: 1987000122}
+  m_Layer: 0
+  m_Name: Live Mark
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1987000121
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987000120}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 243385133}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 818, y: 335}
+  m_SizeDelta: {x: 100, y: 67}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1987000122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987000120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 585c66b87d5e4af7b59424fd47507984, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1987000123
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987000120}
+  m_CullTransparentMesh: 1

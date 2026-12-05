@@ -52,6 +52,7 @@ public class RunnerPlayer : MonoBehaviour
 
     private void Awake()
     {
+        sceneFlow = MiniGameSceneFlow.Attach(this, sceneFlow);
         rb = GetComponent<Rigidbody2D>();
         runnerRenderer = GetComponentInChildren<SpriteRenderer>();
         if (runnerRenderer != null) runnerColor = runnerRenderer.color;
@@ -151,7 +152,7 @@ public class RunnerPlayer : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (SettingsMenu.IsPaused || isFinished || !other.CompareTag("Obstacle"))
+        if (SettingsMenu.BlocksGameplay || isFinished || !other.CompareTag("Obstacle"))
             return;
 
         // 장애물을 통과하고 계속 달리기

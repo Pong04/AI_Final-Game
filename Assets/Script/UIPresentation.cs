@@ -179,6 +179,27 @@ public class UIPresentation : MonoBehaviour
 
     private void OnDisable() => ResetVisual();
 
+    public static TMP_Text CreateEpisodeBanner(Transform parent, string caption, TMP_FontAsset font)
+    {
+        var banner = new GameObject("Episode Banner", typeof(RectTransform), typeof(CanvasGroup), typeof(TextMeshProUGUI));
+        banner.transform.SetParent(parent, false);
+        var rect = (RectTransform)banner.transform;
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.sizeDelta = new Vector2(1400f, 240f);
+        rect.anchoredPosition = Vector2.zero;
+        TMP_Text label = banner.GetComponent<TMP_Text>();
+        label.font = font;
+        label.text = caption;
+        label.fontSize = 110f;
+        label.fontStyle = FontStyles.Bold;
+        label.alignment = TextAlignmentOptions.Center;
+        label.color = new Color32(255, 225, 95, 255);
+        label.outlineWidth = 0.18f;
+        label.outlineColor = new Color32(15, 25, 65, 255);
+        label.raycastTarget = false;
+        return label;
+    }
+
     public static void ShowResult(GameObject panel, TMP_Text text, Grade grade, int hearts = 3, MiniGameSceneFlow context = null, int episode = 0)
     {
         if (panel == null) return;

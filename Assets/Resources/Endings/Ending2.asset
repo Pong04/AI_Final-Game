@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Ending2
   m_EditorClassIdentifier: Assembly-CSharp::EndingScreenBank
   repeat:
-    background: {fileID: 2800000, guid: c73182f9a517f2c4681858845df45360, type: 3}
-    panel: {fileID: 21300001, guid: 2195a64c41ae409ca8be31b7637e0564, type: 3}
-    character: {fileID: 21300002, guid: 2195a64c41ae409ca8be31b7637e0564, type: 3}
-    stamp: {fileID: 21300003, guid: 2195a64c41ae409ca8be31b7637e0564, type: 3}
-    item: {fileID: 21300004, guid: 2195a64c41ae409ca8be31b7637e0564, type: 3}
-    ghost: {fileID: 21300008, guid: 2195a64c41ae409ca8be31b7637e0564, type: 3}
-    gloom: {fileID: 21300005, guid: 2195a64c41ae409ca8be31b7637e0564, type: 3}
-    header: {fileID: 21300006, guid: 2195a64c41ae409ca8be31b7637e0564, type: 3}
-    title: {fileID: 21300007, guid: 2195a64c41ae409ca8be31b7637e0564, type: 3}
-    home: {fileID: 21300009, guid: 2195a64c41ae409ca8be31b7637e0564, type: 3}
-    retry: {fileID: 21300010, guid: 2195a64c41ae409ca8be31b7637e0564, type: 3}
+    background: {fileID: 2800000, guid: 687fe737c0424130a1a7962785b1f4dc, type: 3}
+    panel: {fileID: 21300001, guid: 8791b72ccaf54e63b289d5a93a7ddbb9, type: 3}
+    character: {fileID: 21300002, guid: 8791b72ccaf54e63b289d5a93a7ddbb9, type: 3}
+    stamp: {fileID: 21300003, guid: 8791b72ccaf54e63b289d5a93a7ddbb9, type: 3}
+    item: {fileID: 21300004, guid: 8791b72ccaf54e63b289d5a93a7ddbb9, type: 3}
+    ghost: {fileID: 21300008, guid: 8791b72ccaf54e63b289d5a93a7ddbb9, type: 3}
+    gloom: {fileID: 21300005, guid: 8791b72ccaf54e63b289d5a93a7ddbb9, type: 3}
+    header: {fileID: 21300006, guid: 8791b72ccaf54e63b289d5a93a7ddbb9, type: 3}
+    title: {fileID: 21300007, guid: 8791b72ccaf54e63b289d5a93a7ddbb9, type: 3}
+    home: {fileID: 21300009, guid: 8791b72ccaf54e63b289d5a93a7ddbb9, type: 3}
+    retry: {fileID: 21300010, guid: 8791b72ccaf54e63b289d5a93a7ddbb9, type: 3}

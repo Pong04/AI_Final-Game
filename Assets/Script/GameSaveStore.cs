@@ -16,6 +16,7 @@ public class GameSaveData
     public int[] points;
     public int[] choices;
     public int affinity;
+    public int retriesUsed;
     public float examTimeBonus; // Retained only to read version-1 saves.
     public string playerName;
     public string background;

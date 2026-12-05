@@ -8,13 +8,13 @@ public class ObstacleSpawner : MonoBehaviour
     public GameObject[] obstacleVariants;
     public float spawnAheadDistance = 25f;
     public float firstObstacleX = 12f;
-    public float minGap = 8f;
-    public float maxGap = 14f;
+    public float minGap = 5.5f;
+    public float maxGap = 7f;
     [Header("불규칙 장애물 패턴")]
-    [Range(1, 3)] public int minPatternCount = 1;
-    [Range(1, 3)] public int maxPatternCount = 3;
-    public float minPatternGap = 5.8f;
-    public float maxPatternGap = 8f;
+    [Range(1, 2)] public int minPatternCount = 1;
+    [Range(1, 2)] public int maxPatternCount = 2;
+    public float minPatternGap = 1.2f;
+    public float maxPatternGap = 1.5f;
     private int remainingInPattern;
     private float safeJumpGap;
 
@@ -71,8 +71,8 @@ public class ObstacleSpawner : MonoBehaviour
         {
             if (remainingInPattern <= 0)
             {
-                int low = Mathf.Clamp(minPatternCount, 1, 3);
-                int high = Mathf.Clamp(maxPatternCount, low, 3);
+                int low = Mathf.Clamp(minPatternCount, 1, 2);
+                int high = Mathf.Clamp(maxPatternCount, low, 2);
                 remainingInPattern = Random.Range(low, high + 1);
             }
             GameObject prefab = obstacleVariants != null && obstacleVariants.Length > 0
@@ -104,7 +104,8 @@ public class ObstacleSpawner : MonoBehaviour
             }
             obstacles.Add(obstacle);
             remainingInPattern--;
-            float minimum = Mathf.Max(safeJumpGap, remainingInPattern > 0 ? minPatternGap : minGap);
+            // Close obstacles form one jumpable cluster; leave landing space between clusters.
+            float minimum = remainingInPattern > 0 ? Mathf.Max(1.2f, minPatternGap) : Mathf.Max(safeJumpGap, minGap);
             float maximum = Mathf.Max(minimum, remainingInPattern > 0 ? maxPatternGap : maxGap);
             nextSpawnX += Random.Range(minimum, maximum);
         }

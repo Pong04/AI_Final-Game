@@ -68,7 +68,6 @@ public class GameAudio : MonoBehaviour
         else if (scene.name.StartsWith("MiniGame") && int.TryParse(scene.name.Substring(8), out int number) && number >= 1 && number <= 4)
         {
             Music("BGM_" + (number + 4).ToString("00"));
-            if (number <= 2) Cue("countdown_go", 0.55f);
         }
     }
 

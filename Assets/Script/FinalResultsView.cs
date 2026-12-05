@@ -151,6 +151,28 @@ public static class FinalResultsView
         }
         Picture(layout,"Continue Box",art.blueValue,698,396,254,45);
         Label(layout,"Continue Hint",final ? "SPACE · 엔딩으로" : "SPACE · 계속하기",font,706,400,238,37,21,navy);
+        if (!final && grade == Grade.F && context != null)
+        {
+            Picture(layout,"Retry Backing",art.rightPanel,998,190,130,190);
+            Label(layout,"Retry Title","재도전 기회",font,1003,205,120,32,18,navy);
+            TMP_Text remaining = Label(layout,"Retry Remaining",context.retriesRemaining+" / 3",font,1003,244,120,42,29,navy);
+            Image buttonImage = Picture(layout,"Retry Button",skin.buttonNormal,1004,303,118,62);
+            buttonImage.raycastTarget = true;
+            Button retryButton = buttonImage.GetComponent<Button>();
+            if (retryButton == null) retryButton = buttonImage.gameObject.AddComponent<Button>();
+            retryButton.targetGraphic = buttonImage;
+            skin.ApplyButton(retryButton);
+            retryButton.interactable = context.CanRetry;
+            TMP_Text retryCaption = Label(layout,"Retry Button Label",context.CanRetry ? "재도전" : "기회 소진",font,1008,308,110,52,20,Color.white);
+            retryButton.onClick.RemoveAllListeners();
+            retryButton.onClick.AddListener(() => context.RequestRetry(left =>
+            {
+                remaining.text = left+" / 3";
+                retryButton.interactable = false;
+                retryCaption.text = "다시 시작";
+                UIPresentation.Pulse(remaining.gameObject, 0.12f);
+            }));
+        }
         if(original!=null)original.gameObject.SetActive(false);
         UIPresentation.Enter(panel);
         UIPresentation.Stamp(layout.Find("Row Value 1").gameObject);

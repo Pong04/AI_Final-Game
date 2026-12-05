@@ -2660,310 +2660,310 @@ MonoBehaviour:
       gradeState: 0
   foregroundImages:
   - id: "S03/1"
-    texture: {fileID: 2800000, guid: e201483471a04474e9d0381dbfce2c80, type: 3}
+    texture: {fileID: 2800000, guid: c6535663c50e477ab1b0be63f14135e6, type: 3}
   - id: "S03/2"
-    texture: {fileID: 2800000, guid: cfc28726c340ce44cb2fc7c81687fde1, type: 3}
+    texture: {fileID: 2800000, guid: e1b3a9788cab4443800f3f0139b3d35a, type: 3}
   - id: "S03/3"
-    texture: {fileID: 2800000, guid: 80408c88716f9cd4597caf0e0e180688, type: 3}
+    texture: {fileID: 2800000, guid: 297262946e034efc94503e57bbd3f12a, type: 3}
   - id: "S03/4-2"
-    texture: {fileID: 2800000, guid: 8c603edc358354e418ab568507854e9c, type: 3}
+    texture: {fileID: 2800000, guid: 1b49383afdae41c8a99b5a7ea05442c9, type: 3}
   - id: "S03/4-1"
-    texture: {fileID: 2800000, guid: fd2fbbbb5083e2c4f823a25ec720ebeb, type: 3}
+    texture: {fileID: 2800000, guid: d28e2f47341748509885f4d40c725500, type: 3}
   - id: "S04/1"
-    texture: {fileID: 2800000, guid: 426c42caa319f3d47906bf66a174bd58, type: 3}
+    texture: {fileID: 2800000, guid: 53d32bc931674bf5a363285486b53e3e, type: 3}
   - id: "S04/2"
-    texture: {fileID: 2800000, guid: 2a0e0495328977a47aa9c8c7c2f82445, type: 3}
+    texture: {fileID: 2800000, guid: 575a3b4737eb4d538f17434f3d1f6557, type: 3}
   - id: "S04/3"
-    texture: {fileID: 2800000, guid: 84d52ead0905d1f44b0cefe68520b286, type: 3}
+    texture: {fileID: 2800000, guid: 17c2150a4abe400ebf5067942776a477, type: 3}
   - id: "S03/5"
-    texture: {fileID: 2800000, guid: 77072d42475a9ad48ba582581ad559ea, type: 3}
+    texture: {fileID: 2800000, guid: 5dabbceea1224f789f1826b4964dcbc8, type: 3}
   - id: "S05/2-2"
-    texture: {fileID: 2800000, guid: ebf14c893f5c665438b05078315fe231, type: 3}
+    texture: {fileID: 2800000, guid: 3beec56b1bbb4431b264a712c90fbd01, type: 3}
   - id: "S05/1"
-    texture: {fileID: 2800000, guid: c8fb7c7c0b9d8a845a3ce7dc18355032, type: 3}
+    texture: {fileID: 2800000, guid: b2cdaa26cb3a4fe2a3c3efcd8caf69ab, type: 3}
     asDialogueBackground: 1
   - id: "S05/2-1"
-    texture: {fileID: 2800000, guid: 251d67b4420b10e4da2c104913e758e8, type: 3}
+    texture: {fileID: 2800000, guid: b17ba1abbd234aa9b20cdb6c1a483c5d, type: 3}
   - id: "S05/3-2"
-    texture: {fileID: 2800000, guid: 90f2c75e698f51845b468adceb070477, type: 3}
+    texture: {fileID: 2800000, guid: 1885c48071cf41f7930f91779d1f8b88, type: 3}
   - id: "S05/3-1"
-    texture: {fileID: 2800000, guid: 3b36d555d96b0cd429af90eb78f88e24, type: 3}
+    texture: {fileID: 2800000, guid: 54e1b343f186477bb4def35aaa7513fc, type: 3}
   - id: "S21/5-1"
-    texture: {fileID: 2800000, guid: 4324b570bd0d98247937c3ac30a62ba3, type: 3}
+    texture: {fileID: 2800000, guid: 0524d684228b4e019c16be0e012dd979, type: 3}
   - id: "S07/1"
-    texture: {fileID: 2800000, guid: 3a4d4c77304ff6a4ea1060b0e8d2fac1, type: 3}
+    texture: {fileID: 2800000, guid: 8b4aca34853c40218ecf415efa6468b4, type: 3}
   - id: "S07/2"
-    texture: {fileID: 2800000, guid: 88762c1a3b9edd44c86cc83fcca59df8, type: 3}
+    texture: {fileID: 2800000, guid: e0d1c2cdabe347968ad44a1a23662a14, type: 3}
   - id: "S07/3"
-    texture: {fileID: 2800000, guid: f46d678465380ec45b30dfdecf6fd8d8, type: 3}
+    texture: {fileID: 2800000, guid: 39c1c768a1c443faabbf1a40fbbe1101, type: 3}
   - id: "S07/4"
-    texture: {fileID: 2800000, guid: 574c9bc500788ee4485caed4cfb4163a, type: 3}
+    texture: {fileID: 2800000, guid: 627a155612c44160add9a72ed8e3f3b3, type: 3}
   - id: "S07/5"
-    texture: {fileID: 2800000, guid: 60f85d6286275ec44bc8a63f29c7b155, type: 3}
+    texture: {fileID: 2800000, guid: ecef0f628d2146dcbbde5409be7e1890, type: 3}
   - id: "S07/6"
-    texture: {fileID: 2800000, guid: 08b7e34fd9ff8ce4090e34b9311cb074, type: 3}
+    texture: {fileID: 2800000, guid: ece0f8ab6a5c4f01897d22d4abf80d38, type: 3}
   - id: "S08/2"
-    texture: {fileID: 2800000, guid: 21cb69681ea24664d98c9d3aa7aeb7ba, type: 3}
+    texture: {fileID: 2800000, guid: 91f1bd2b5d0a4d2e949c038c3f3ad566, type: 3}
   - id: "S08/1"
-    texture: {fileID: 2800000, guid: 4e47fae3e7cf5fd47bce4d28d6b5487e, type: 3}
+    texture: {fileID: 2800000, guid: 305f39972a494feea4c47c78a702d2e3, type: 3}
   - id: "S09/1"
-    texture: {fileID: 2800000, guid: 958cabe6c40353e479325408d87237b3, type: 3}
+    texture: {fileID: 2800000, guid: 5f24f19eeb8b4261b9d46f5e340b5c7f, type: 3}
   - id: "S09/3"
-    texture: {fileID: 2800000, guid: d14fbb1a5b97f0148a0b2161ea5651df, type: 3}
+    texture: {fileID: 2800000, guid: 0acab6ac8ad64016b90a24d7cad6c25b, type: 3}
   - id: "S09/2"
-    texture: {fileID: 2800000, guid: 6a0cd9661eb00894fa893a6debc1e703, type: 3}
+    texture: {fileID: 2800000, guid: b78a09ed766e433c95dce30a68ef8dfd, type: 3}
   - id: "S11/1-1"
-    texture: {fileID: 2800000, guid: 7ccf88b3baa2a384db3111fb29ca29f5, type: 3}
+    texture: {fileID: 2800000, guid: a8614842b4bf4b7ba3672750bf400d07, type: 3}
   - id: "S11/1-2"
-    texture: {fileID: 2800000, guid: 145df1bf74a687547afdd973d6f9f543, type: 3}
+    texture: {fileID: 2800000, guid: 4e6cc3167ed5442f84d6262b32302e45, type: 3}
   - id: "S11/2-3"
-    texture: {fileID: 2800000, guid: e59edcd8567255946987296876cf762a, type: 3}
+    texture: {fileID: 2800000, guid: 74d8319418e44fdb920e2ea6a83a4c0a, type: 3}
   - id: "S11/4"
-    texture: {fileID: 2800000, guid: a27bf6d5dc9f6c24f845f4999f1465ab, type: 3}
+    texture: {fileID: 2800000, guid: 090fa42fd5da4424bc6916af865efe92, type: 3}
   - id: "S11/5"
-    texture: {fileID: 2800000, guid: 4bbad41d1a1d03a40ad22daeab47c936, type: 3}
+    texture: {fileID: 2800000, guid: 716a79aeab7b4652ac868b0d8206b815, type: 3}
   - id: "S13/1"
-    texture: {fileID: 2800000, guid: 6671be14fab3fc944a1bed383122b193, type: 3}
+    texture: {fileID: 2800000, guid: a8c624ffdac047c1bd10c262e2800bdc, type: 3}
   - id: "S13/2"
-    texture: {fileID: 2800000, guid: 08e947834887fc846a91d020423b89c4, type: 3}
+    texture: {fileID: 2800000, guid: e8e6212351474a1a941c4a48bd7eb038, type: 3}
   - id: "S13/3"
-    texture: {fileID: 2800000, guid: 486d97c09cb578e4a9045a5809ad3e5a, type: 3}
+    texture: {fileID: 2800000, guid: 45008fa8f6304e87a20690d75ed83d5b, type: 3}
   - id: "S13/4"
-    texture: {fileID: 2800000, guid: 24a439acfa9830f4bbfb60c8445c873a, type: 3}
+    texture: {fileID: 2800000, guid: bf003fcb724940ce9c1237e2474edf1c, type: 3}
   - id: "S13/5"
-    texture: {fileID: 2800000, guid: 32d340a87bc97ed40aff10a09b51ca60, type: 3}
+    texture: {fileID: 2800000, guid: 95872c5d4bc0480786daa79e78b277bd, type: 3}
   - id: "S14/1-2"
-    texture: {fileID: 2800000, guid: d7a2b21dfb0bb614cab15178c8543401, type: 3}
+    texture: {fileID: 2800000, guid: 27af9f1af30040baac386b5352af46c8, type: 3}
   - id: "S14/2"
-    texture: {fileID: 2800000, guid: e1accf5901f595140812da8641f8a831, type: 3}
+    texture: {fileID: 2800000, guid: 3639a21d3a90437c901496cc3900a1d6, type: 3}
   - id: "S14/1-1"
-    texture: {fileID: 2800000, guid: 03224e17476c48443a5f96a93fe52441, type: 3}
+    texture: {fileID: 2800000, guid: 79ae7311a2e740d0bc599ca1a00b3e6c, type: 3}
   - id: "S15/1"
-    texture: {fileID: 2800000, guid: 0e5de63646930b2458ba830a85e3cbc3, type: 3}
+    texture: {fileID: 2800000, guid: d5b724ef09874543ad75f8ed88811a98, type: 3}
   - id: "S15/5"
-    texture: {fileID: 2800000, guid: f4bd4dcc4a91b134ca8ae4fecf871fef, type: 3}
+    texture: {fileID: 2800000, guid: 5abf7896f67344f6bfbeb8c82b66bf0f, type: 3}
   - id: "S15/2"
-    texture: {fileID: 2800000, guid: 0327bb858fc1d95419d3245d86d2f9f7, type: 3}
+    texture: {fileID: 2800000, guid: 7c76582e41454fd69945f8d4c69223fb, type: 3}
   - id: "S15/3"
-    texture: {fileID: 2800000, guid: 3856d943cb306d84098b48e42e5b5aa5, type: 3}
+    texture: {fileID: 2800000, guid: be705705d22c4bec89c00a162c0b135e, type: 3}
   - id: "S15/4"
-    texture: {fileID: 2800000, guid: 47ed2455ff6eaa04d848424981159536, type: 3}
+    texture: {fileID: 2800000, guid: e1b878f10a444f1591fec43d254b9a51, type: 3}
   - id: "S17/1-1"
-    texture: {fileID: 2800000, guid: 2885595588c75044bb89d5091eb444d5, type: 3}
+    texture: {fileID: 2800000, guid: 926c40c8aaf64de2a6f5cd527a6b8e96, type: 3}
   - id: "S17/2"
-    texture: {fileID: 2800000, guid: feda8073a14ff4f4bba6386e51ead56f, type: 3}
+    texture: {fileID: 2800000, guid: bd523e1dd3e54046b0118df12d9d6b54, type: 3}
   - id: "S17/1-2"
-    texture: {fileID: 2800000, guid: 4771cdc79e998a64fbcf34c225a38e0f, type: 3}
+    texture: {fileID: 2800000, guid: 3de2627edeaf46a68383f287442d47d2, type: 3}
   - id: "S17/3-2"
-    texture: {fileID: 2800000, guid: 59d68b6470ecff24899a68d8bf7889f7, type: 3}
+    texture: {fileID: 2800000, guid: f2c7950ba19045658c55dcca0aa7c1ea, type: 3}
   - id: "S17/4"
-    texture: {fileID: 2800000, guid: d7ea5b571ec40464e8106748010cf14f, type: 3}
+    texture: {fileID: 2800000, guid: 4b118dac640c4c1aaac983a7d0f6a006, type: 3}
   - id: "S18/1"
-    texture: {fileID: 2800000, guid: fc17e9af9d6c3c640988fe639c83e33c, type: 3}
+    texture: {fileID: 2800000, guid: 9757a1694f0d43f689a6ede79e48e6bd, type: 3}
   - id: "S18/2"
-    texture: {fileID: 2800000, guid: 1043e17e6e72c08408195022759497db, type: 3}
+    texture: {fileID: 2800000, guid: da702ecbd69f4095aa866856386c82df, type: 3}
   - id: "S19/1-1"
-    texture: {fileID: 2800000, guid: f7d7f5de54d63824184e117701969a8d, type: 3}
+    texture: {fileID: 2800000, guid: bc158d14adee4885851975e05be93e0a, type: 3}
   - id: "S19/1-2"
-    texture: {fileID: 2800000, guid: f3eb0d1a9d977c3489d4fed80e1ef406, type: 3}
+    texture: {fileID: 2800000, guid: 77e2a11c3c984457888dcf6b48d6292f, type: 3}
   - id: "S19/2"
-    texture: {fileID: 2800000, guid: 009325c018f022a4ca6e30c6519f256d, type: 3}
+    texture: {fileID: 2800000, guid: 92e19220661d4a5b82fc61e8bbee1cc9, type: 3}
   - id: "S19/3"
-    texture: {fileID: 2800000, guid: fa3b7ff7bdc29f746a8b1aa437e28b70, type: 3}
+    texture: {fileID: 2800000, guid: e1e308e89f3f4773943201e4ffb76cb1, type: 3}
   - id: "S20/1"
-    texture: {fileID: 2800000, guid: bcf13e406dc467f42bb31fe5ec91152b, type: 3}
+    texture: {fileID: 2800000, guid: d115111463e44263a7593bd1b0747d81, type: 3}
   - id: "S20/2"
-    texture: {fileID: 2800000, guid: f12a1d529af539649964fcf88b14b84d, type: 3}
+    texture: {fileID: 2800000, guid: 1bb3196c276c442f84dcbfa017b33e99, type: 3}
   - id: "S21/1"
-    texture: {fileID: 2800000, guid: 7b2cd8c93fd5022428bccb676c8a4a8b, type: 3}
+    texture: {fileID: 2800000, guid: e5c2fa24cd504c87b463ef1f867f1036, type: 3}
   - id: "S21/4"
-    texture: {fileID: 2800000, guid: 3e85794f951e0674fa255d1f7b551d70, type: 3}
+    texture: {fileID: 2800000, guid: 31f27c217c84451fbb85766de80a25b3, type: 3}
   - id: "S21/2"
-    texture: {fileID: 2800000, guid: 445d6628a95c14e478152c243ed88044, type: 3}
+    texture: {fileID: 2800000, guid: eda2ec4f83064d18ae1ee5f9dc89c8a0, type: 3}
   - id: "S21/3"
-    texture: {fileID: 2800000, guid: 2fa3cf2773cb8824297fe7e5e0496629, type: 3}
+    texture: {fileID: 2800000, guid: 409206d3411b49ae8dca8ccddc58de41, type: 3}
   - id: "S21/5-2"
-    texture: {fileID: 2800000, guid: 994db2bb21b97c5479b4c2db57437770, type: 3}
+    texture: {fileID: 2800000, guid: 67c43f66cf514ec79131b6b090fea1fd, type: 3}
   - id: "S22/1"
-    texture: {fileID: 2800000, guid: 54a039b1028c982459f72c88c9544eb6, type: 3}
+    texture: {fileID: 2800000, guid: da3daeeab40b409b87d09505cfde5bee, type: 3}
   - id: "S22/2"
-    texture: {fileID: 2800000, guid: 7f5debaeb25295547b0d0149e563c889, type: 3}
+    texture: {fileID: 2800000, guid: a297df6cc1df4852bfcfe65a7b3a21e4, type: 3}
   - id: "S23/1"
-    texture: {fileID: 2800000, guid: 84ed3a6ae82b7454ebfe240ad9f1d49c, type: 3}
+    texture: {fileID: 2800000, guid: 92bb24bd5ffa437e9d5ee8b6ba5ec929, type: 3}
   - id: "S23/2"
-    texture: {fileID: 2800000, guid: 0d5f36e7ac32cf7419b7b9bf70abf114, type: 3}
+    texture: {fileID: 2800000, guid: e9b98784ca1248229cd5fc512b469014, type: 3}
   - id: "S23/3"
-    texture: {fileID: 2800000, guid: 4200443410d9a0349b002eca32528be3, type: 3}
+    texture: {fileID: 2800000, guid: 2a0dc2bb80714d6da36428e9af0499d1, type: 3}
   - id: "S24/1"
-    texture: {fileID: 2800000, guid: eb7b4fb9fd8bec64b820b2dab583de5a, type: 3}
+    texture: {fileID: 2800000, guid: a502aee22fc54e8c9ad1a8c7eae9e8bd, type: 3}
   - id: "Final/Serious"
-    texture: {fileID: 2800000, guid: e5b47476a85eec140a1dcbdc1057dd61, type: 3}
+    texture: {fileID: 2800000, guid: d78c9feef9fa4e5d94900303cd8303b5, type: 3}
   - id: "Final/Staff"
-    texture: {fileID: 2800000, guid: 6ceb42444a1f3cb4aa5af48b913279df, type: 3}
+    texture: {fileID: 2800000, guid: c6b2010514d949148f1735474330c5cf, type: 3}
   - id: "Final/Happy"
-    texture: {fileID: 2800000, guid: bd927d2617c138d41aba9c95dd485aea, type: 3}
+    texture: {fileID: 2800000, guid: 305391a369ca429db247e8b4ccc07c88, type: 3}
   - id: "Final/Graduate"
-    texture: {fileID: 2800000, guid: b007f7377fdeeff4289aa9db607324e2, type: 3}
+    texture: {fileID: 2800000, guid: 7ba3e3270ada4e81a8958aad8a43d57b, type: 3}
   - id: "Final/CapLaugh"
-    texture: {fileID: 2800000, guid: f8ddcc94a04a1fa498a633dd8eab2a37, type: 3}
+    texture: {fileID: 2800000, guid: 6c572bab45c34aa18164c366b5688959, type: 3}
   - id: "Final/Hat"
-    texture: {fileID: 2800000, guid: 41c6b3448d9856949bc19b34e40a09cb, type: 3}
+    texture: {fileID: 2800000, guid: 93f45029d0bf4221a538e0116648e912, type: 3}
   - id: "Final/Rejected"
-    texture: {fileID: 2800000, guid: 7037b8021d1921141ae30ed0ffe1c312, type: 3}
+    texture: {fileID: 2800000, guid: 7e5d479f816148c69f429c70b4c746f3, type: 3}
   - id: "Final/Crying"
-    texture: {fileID: 2800000, guid: 5ff9171b55c752a45afc72cb92f277e6, type: 3}
+    texture: {fileID: 2800000, guid: 629167b97beb4d89b0fb67d52d237506, type: 3}
   - id: "Final/Fist"
-    texture: {fileID: 2800000, guid: 1579270e095d82e4086a7c97d648012b, type: 3}
+    texture: {fileID: 2800000, guid: 1c53a0a50bd743318d66b7655d3a2dc1, type: 3}
   - id: "Final/SadBack"
-    texture: {fileID: 2800000, guid: ebee0fad2b03377489ce1bb164e6926e, type: 3}
+    texture: {fileID: 2800000, guid: 44bbe1beffcc4a1a8a5a920a4d9ba640, type: 3}
   - id: "Final/Bouquet"
-    texture: {fileID: 2800000, guid: 09050dbeef035824b973b6a81aa50d61, type: 3}
+    texture: {fileID: 2800000, guid: 6197fb271ac44d8aa390b8c92a47f46c, type: 3}
   - id: "Final/Surprised"
-    texture: {fileID: 2800000, guid: 3cdaa99909fe1fa4792019ca5c23f0be, type: 3}
+    texture: {fileID: 2800000, guid: e026c8730c4a440ea00b5d4f462dc9de, type: 3}
   - id: "Final/Report"
-    texture: {fileID: 2800000, guid: 23153dc14e6566d4095827beace2faa9, type: 3}
+    texture: {fileID: 2800000, guid: 8b640a4aed8d44b9a5c64db0bf8afd4e, type: 3}
   - id: "Final/Professor"
-    texture: {fileID: 2800000, guid: f5d42a58a3d3fcb41926730228954f80, type: 3}
+    texture: {fileID: 2800000, guid: 5f704a98751f462ea58ec9bf5ccb2709, type: 3}
   - id: "Final/Sleep"
-    texture: {fileID: 2800000, guid: b52ff8b93bc24f641ab7a248dc6e8e82, type: 3}
+    texture: {fileID: 2800000, guid: 15c6f3d3e6e846dbb6b68d822f174bef, type: 3}
   - id: "Final/PhoneSad"
-    texture: {fileID: 2800000, guid: 8b9a3d19049c9ec4e83e47042f13cdba, type: 3}
+    texture: {fileID: 2800000, guid: e55cf9c1e04b44bfba260877b25403e2, type: 3}
   - id: "Final/Phone"
-    texture: {fileID: 2800000, guid: 557c4a24d6186d14ea5689301adfaa13, type: 3}
+    texture: {fileID: 2800000, guid: 36ead7287f7e4d29b4e08237c31b1165, type: 3}
   - id: "Final/Shocked"
-    texture: {fileID: 2800000, guid: 9fe1ce2343036374887c78a0f24c8303, type: 3}
+    texture: {fileID: 2800000, guid: 711969b404914eb08048bf701874dd50, type: 3}
   - id: "Final/Back"
-    texture: {fileID: 2800000, guid: 573784ce71192d342b7d337f40277b6e, type: 3}
+    texture: {fileID: 2800000, guid: c5b61a3b6c7d4ffbb5055b66761e1731, type: 3}
   backgroundImage: {fileID: 1517851830}
   backgroundDim: 0.25
   backgrounds:
   - id: "ep1/s03 \uC790\uCDE8\uBC29 \uCE68\uB300"
-    texture: {fileID: 2800000, guid: c921f095fbe1e8c43b2ec3d00990ad60, type: 3}
+    texture: {fileID: 2800000, guid: 87d3be60a4294496b8ce8e7598be4ffb, type: 3}
   - id: "ep1/s03 \uCC45\uC0C1 \uC704 \uD578\uB4DC\uD3F0"
-    texture: {fileID: 2800000, guid: ae053908a3123f944bedbe8ad78b84b9, type: 3}
+    texture: {fileID: 2800000, guid: 2087a179dd354743bcf1bc2c44468b68, type: 3}
   - id: "ep1/s03 \uC790\uCDE8\uBC29"
-    texture: {fileID: 2800000, guid: 815265b121d1c0245ad28aea9a483551, type: 3}
+    texture: {fileID: 2800000, guid: efebcd19ff72408dbed1c8c37267b7b8, type: 3}
   - id: "ep1/s04 \uD559\uAD50 \uC815\uBB38"
-    texture: {fileID: 2800000, guid: 2b3e41b94d6b5e04e85768d76c8ca12b, type: 3}
+    texture: {fileID: 2800000, guid: 6d76e7aafdb242f8bc190ec19883e0ab, type: 3}
   - id: "ep1/s05 a\uC120\uD0DD \uD559\uAD50 \uC815\uBB38"
-    texture: {fileID: 2800000, guid: 1a6cba9d0ddb82742a25782dae20bc02, type: 3}
+    texture: {fileID: 2800000, guid: aa8411b2223a456e99db005f8ab2b1c1, type: 3}
   - id: "ep1/s05 b\uC120\uD0DD \uD559\uAD50 \uC815\uBB38"
-    texture: {fileID: 2800000, guid: 6166597e6f21d744895bb288cbb967c3, type: 3}
+    texture: {fileID: 2800000, guid: b1f832fc8b1548d383ca62a58aba9f03, type: 3}
   - id: "ep1/s05 b\uC120\uD0DD \uAC15\uC758\uC2E4"
-    texture: {fileID: 2800000, guid: d1af60cde5cf6ab499c3c4ec51cb50b1, type: 3}
+    texture: {fileID: 2800000, guid: 6f0cc53a70da4f8c90f7c5f0a1f63541, type: 3}
   - id: "ep1/s05 c\uC120\uD0DD \uD559\uAD50 \uC815\uBB38"
-    texture: {fileID: 2800000, guid: a6bd0cfec5f07b14bba1598ab8358f18, type: 3}
+    texture: {fileID: 2800000, guid: e88b5df52374433ab377295b7b7cf708, type: 3}
   - id: "ep1/s05 c\uC120\uD0DD \uAD50\uC218 \uC5F0\uAD6C\uC2E4"
-    texture: {fileID: 2800000, guid: 0b4dd36bf05e79d4a832e0aaca794b4e, type: 3}
+    texture: {fileID: 2800000, guid: e4c69f0bd51a44afbcd5bfb8a293fa9c, type: 3}
   - id: "ep1/s06 \uCEA0\uD37C\uC2A4 \uAE38"
-    texture: {fileID: 2800000, guid: b3d491317a6374344b56c1cf93e7301c, type: 3}
+    texture: {fileID: 2800000, guid: 93b2fac673ac476ca90aa3886dd3fa27, type: 3}
   - id: "ep1/s08 \uAC15\uC758\uC2E4"
-    texture: {fileID: 2800000, guid: 1af7ce1e30dd9244aa7f27698fd30586, type: 3}
+    texture: {fileID: 2800000, guid: ad61e1da48f34dd4a1eaa8eda4bf2720, type: 3}
   - id: "ep1/s07 a\uACB0\uACFC \uAC15\uC758\uC2E4"
-    texture: {fileID: 2800000, guid: ac6af4a96913f3c4ba07934ce11f9f05, type: 3}
+    texture: {fileID: 2800000, guid: a0739995a9f0449bb89f6d5e61e74df4, type: 3}
   - id: "ep1/s07 b\uACB0\uACFC \uAC15\uC758\uC2E4 \uB4B7\uBB38"
-    texture: {fileID: 2800000, guid: 1d368769de6bd594dbd96de0d2f34cd4, type: 3}
+    texture: {fileID: 2800000, guid: 06f0f6e16d87441098231d94dc1fff57, type: 3}
   - id: "ep1/s07 b\uACB0\uACFC \uAC15\uC758\uC2E4"
-    texture: {fileID: 2800000, guid: f9cc3e769822a494ea1c027c2023efbd, type: 3}
+    texture: {fileID: 2800000, guid: 7df89c52d04d4cb9a7031adafc356008, type: 3}
   - id: "ep1/s07 f\uACB0\uACFC \uAC15\uC758\uC2E4"
-    texture: {fileID: 2800000, guid: 703c77716595d1347adb3f182281dfa1, type: 3}
+    texture: {fileID: 2800000, guid: 75df62d3d774485796b77d804880a2f0, type: 3}
   - id: "ep2/s09 \uC790\uCDE8\uBC29"
-    texture: {fileID: 2800000, guid: 11f2df9c7a453774a9b269a32fbd74f5, type: 3}
+    texture: {fileID: 2800000, guid: d2c2708a605e4bb0bf8e07be6a3e8a4e, type: 3}
   - id: "ep2/s09 \uD578\uB4DC\uD3F0 \uD654\uBA74"
-    texture: {fileID: 2800000, guid: 9bd5bc3218368ab47b0cbf2ae9c0a22e, type: 3}
+    texture: {fileID: 2800000, guid: bcc246f3aadc40fb8e91e345c36e2599, type: 3}
   - id: "ep2/s10 \uC790\uCDE8\uBC29"
-    texture: {fileID: 2800000, guid: 8f4de72d70b4b314f9ddbb31f355bef2, type: 3}
+    texture: {fileID: 2800000, guid: 0afa6d356ac441fa9688310a02487751, type: 3}
   - id: "ep2/s11 a\uACB0\uACFC \uC790\uCDE8\uBC29"
-    texture: {fileID: 2800000, guid: 0989de7ab19546d4a90b3bd58f6ae108, type: 3}
+    texture: {fileID: 2800000, guid: 31b229486233495d94f049bdfa03593e, type: 3}
   - id: "ep2/s11 b\uACB0\uACFC \uD578\uB4DC\uD3F0 \uD654\uBA74"
-    texture: {fileID: 2800000, guid: fb6a40cab6bfc624893ec3bcd771bb4a, type: 3}
+    texture: {fileID: 2800000, guid: 0ad8ea62e1f145029bd164f088a14a38, type: 3}
   - id: "ep2/s11 b\uACB0\uACFC \uC790\uCDE8\uBC29"
-    texture: {fileID: 2800000, guid: da00430692d2f8141a0d8b5ba1f3c197, type: 3}
+    texture: {fileID: 2800000, guid: fb9daa408de84352bc16b4a88e46306b, type: 3}
   - id: "ep2/s12 \uB178\uD2B8\uBD81 \uD654\uBA74"
-    texture: {fileID: 2800000, guid: 72f68b9b413679a4d86ccfe3783f7e58, type: 3}
+    texture: {fileID: 2800000, guid: b9101ccc1e534b578e73944f45130727, type: 3}
   - id: "ep2/s13 a\uACB0\uACFC \uB178\uD2B8\uBD81 \uD654\uBA74"
-    texture: {fileID: 2800000, guid: e604b04d2d2704d4f913ae4b73003f34, type: 3}
+    texture: {fileID: 2800000, guid: 79b20e9d7d914e6bb3a7ecef0922ae6c, type: 3}
   - id: "ep2/s13 a\uACB0\uACFC \uD578\uB4DC\uD3F0 \uD654\uBA74"
-    texture: {fileID: 2800000, guid: f0c712e8e4bd45a4c9ebc8be60d11956, type: 3}
+    texture: {fileID: 2800000, guid: e05230ec6d95498599de0ddbed66c439, type: 3}
   - id: "ep2/s13 a\uACB0\uACFC \uC790\uCDE8\uBC29"
-    texture: {fileID: 2800000, guid: a88bd993ff424e040b221dac3c5f5e95, type: 3}
+    texture: {fileID: 2800000, guid: cbd98da1cc0b4cf79d347a8e778f097d, type: 3}
   - id: "ep2/s13 b\uACB0\uACFC \uB178\uD2B8\uBD81 \uD654\uBA74"
-    texture: {fileID: 2800000, guid: 22359d56ced199b4f9d90cc4dfafe6b1, type: 3}
+    texture: {fileID: 2800000, guid: aedfb6533ede4a819d314fb55f253101, type: 3}
   - id: "ep2/s13 b\uACB0\uACFC \uC790\uCDE8\uBC29"
-    texture: {fileID: 2800000, guid: b14312ade801c2f439beffa587f99d4f, type: 3}
+    texture: {fileID: 2800000, guid: e8b246addf3248a38d673478c620133f, type: 3}
   - id: "ep2/s13 f\uACB0\uACFC \uB178\uD2B8\uBD81 \uD654\uBA74"
-    texture: {fileID: 2800000, guid: a6762fb3c263af249b974b5576393a0f, type: 3}
+    texture: {fileID: 2800000, guid: 2ec833b8eea94b19b5f4f93be4c08e77, type: 3}
   - id: "ep2/s13 f\uACB0\uACFC \uC790\uCDE8\uBC29"
-    texture: {fileID: 2800000, guid: d7f531868fbce29429a97843ec05cebc, type: 3}
+    texture: {fileID: 2800000, guid: 03a3a3751b684aabbeac1587896a73fe, type: 3}
   - id: "ep2/end000 \uC790\uCDE8\uBC29"
-    texture: {fileID: 2800000, guid: 1b3daf33ebbaf874da36ca267d3ce4f0, type: 3}
+    texture: {fileID: 2800000, guid: 76bf4c12f8274c26a46157d44423e78f, type: 3}
   - id: "ep2/s14 \uD559\uAD50 \uCE74\uD398"
-    texture: {fileID: 2800000, guid: d4ca9043f7f757e4e8e703b4dcce2ea5, type: 3}
+    texture: {fileID: 2800000, guid: 11dc23df4cb048edb5f346c2437a53e3, type: 3}
   - id: "ep3/s15 \uB3C4\uC11C\uAD00 \uC5F4\uB78C\uC2E4"
-    texture: {fileID: 2800000, guid: d83b84f9487d8c5479c1f4f8ebb5d3d5, type: 3}
+    texture: {fileID: 2800000, guid: 6457a471840245c0b9e12f17a10cadbd, type: 3}
   - id: "ep3/s16 \uB3C4\uC11C\uAD00 \uC5F4\uB78C\uC2E4"
-    texture: {fileID: 2800000, guid: ae37606664121264bbe11910c0c489a0, type: 3}
+    texture: {fileID: 2800000, guid: 3aeed20bd30b454da1d631569835f291, type: 3}
   - id: "ep3/s17 \uC790\uCDE8\uBC29 \uBC24"
-    texture: {fileID: 2800000, guid: cb0f8423ac6275648b5dca96e285cf4e, type: 3}
+    texture: {fileID: 2800000, guid: 59739b832bb04103b1026b5c5119d321, type: 3}
   - id: "ep3/s17 \uC790\uCDE8\uBC29 \uC0C8\uBCBD"
-    texture: {fileID: 2800000, guid: 4da40d3c4bfd6cb4a8a3acda48f5f01b, type: 3}
+    texture: {fileID: 2800000, guid: 970078571576461f9c06c1e01c57e869, type: 3}
   - id: "ep3/s17 \uC790\uCDE8\uBC29 \uC544\uCE68"
-    texture: {fileID: 2800000, guid: 6fb7618e46f31dc4a9cba68e5f26c871, type: 3}
+    texture: {fileID: 2800000, guid: 517c1e09936845229fd4fa4f9217ad12, type: 3}
   - id: "ep3/s18 \uC2DC\uD5D8\uC7A5"
-    texture: {fileID: 2800000, guid: d0b5346d1439c7149b1c8934773d0baf, type: 3}
+    texture: {fileID: 2800000, guid: b3c8dfd2599a47e1beb380ac29d7f530, type: 3}
   - id: "ep3/s18 \uC2DC\uD5D8\uC9C0 \uD654\uBA74"
-    texture: {fileID: 2800000, guid: 47d971786195a0644b2c7c254dd68f2d, type: 3}
+    texture: {fileID: 2800000, guid: 0f76ebe6102e4f2284a7a60d48c644c7, type: 3}
   - id: "ep3/s19 a\uACB0\uACFC \uC2DC\uD5D8\uC7A5"
-    texture: {fileID: 2800000, guid: bc87ce853fd9d3a4abee62fb2f0e8aab, type: 3}
+    texture: {fileID: 2800000, guid: 5ec388959a9040a194c76b2f155fdd6b, type: 3}
   - id: "ep3/s19 a\uACB0\uACFC \uC2DC\uD5D8\uC7A5 \uC55E \uBCF5\uB3C4"
-    texture: {fileID: 2800000, guid: 7250c60bbe2ed8f4cb0ed3ef8aa631af, type: 3}
+    texture: {fileID: 2800000, guid: 5c0aa1210ef34758945364d224309c94, type: 3}
   - id: "ep3/s19 b\uACB0\uACFC \uC2DC\uD5D8\uC7A5"
-    texture: {fileID: 2800000, guid: 1cd1d763c877e364986af19f5ef473ab, type: 3}
+    texture: {fileID: 2800000, guid: 478d6e1ddc784dd695affd8343ef5f8d, type: 3}
   - id: "ep3/s19 f\uACB0\uACFC \uC2DC\uD5D8\uC7A5"
-    texture: {fileID: 2800000, guid: 9c714c4058f210041ac31646b009b665, type: 3}
+    texture: {fileID: 2800000, guid: 3f9fc7362a234eeb95c91bb093f31a4a, type: 3}
   - id: "ep3/s20 \uD578\uB4DC\uD3F0 \uD654\uBA74"
-    texture: {fileID: 2800000, guid: 5786b86c95f44d548ad68b3f4b302526, type: 3}
+    texture: {fileID: 2800000, guid: 982fb670b5fe42519d632f17428499a0, type: 3}
   - id: "ep3/s20 \uD559\uAD50 \uBCF5\uB3C4 \uD574\uC9C8\uB158"
-    texture: {fileID: 2800000, guid: 587af4ebadb6a544ea258020d9bb0492, type: 3}
+    texture: {fileID: 2800000, guid: 107807d2f18e4c7c82abbdcee906aa99, type: 3}
   - id: "ep4/s21 \uAD50\uC218 \uC5F0\uAD6C\uC2E4 \uC55E \uBCF5\uB3C4(\uB178\uD06C
       \uC7A5\uBA74)"
-    texture: {fileID: 2800000, guid: 3d5b34bc0211ee04db578886cc790640, type: 3}
+    texture: {fileID: 2800000, guid: f9447a7fc361439a9e6051b8c256f37c, type: 3}
   - id: "ep4/s21 \uAD50\uC218 \uC5F0\uAD6C\uC2E4"
-    texture: {fileID: 2800000, guid: e50ced85ac2d6e347818ef2400601cee, type: 3}
+    texture: {fileID: 2800000, guid: 15f6b24de9a24571b6189aa04e2c5ff0, type: 3}
   - id: "ep4/s21 \uBE68\uAC04 \uD39C \uD074\uB85C\uC988\uC5C5 \uC5F0\uAD6C\uC2E4"
-    texture: {fileID: 2800000, guid: 39fae1a6f1d6af6469f8ae4d30734f5a, type: 3}
+    texture: {fileID: 2800000, guid: 2ea66de49920484d801c351e8b220b7f, type: 3}
   - id: "ep4/s22 \uC5F0\uAD6C\uC2E4 \uC55E \uBCF5\uB3C4"
-    texture: {fileID: 2800000, guid: c7482d69c0acb5840bbb2460b538f057, type: 3}
+    texture: {fileID: 2800000, guid: 991517110ecf470d85e86a039bf9e161, type: 3}
   - id: "ep4/s23 a\uACB0\uACFC \uD3EC\uC2A4\uD2B8\uC787 \uC790\uCDE8\uBC29"
-    texture: {fileID: 2800000, guid: 05e6e4112d657ac46bd5795bcb7a0dc2, type: 3}
+    texture: {fileID: 2800000, guid: 8697df75f3934b12b8f638ef8d440bb1, type: 3}
   - id: "ep4/s23 b\uACB0\uACFC \uC5F0\uAD6C\uC2E4"
-    texture: {fileID: 2800000, guid: 76733d5ee1eaa2c4d86cdf30f03d48ea, type: 3}
+    texture: {fileID: 2800000, guid: fe230231b60548e9affc2c3bebed642d, type: 3}
   - id: "ep4/s24 \uC2EC\uC0AC\uC7A5 \uC138\uBBF8\uB098\uC2E4"
-    texture: {fileID: 2800000, guid: fd3a946db349bd94fa2d41587090e9c1, type: 3}
+    texture: {fileID: 2800000, guid: d0ffa62548fe4f88bfae6adb60e87595, type: 3}
   - id: "ep4/s25 a\uACB0\uACFC \uC2EC\uC0AC\uC7A5 \uC138\uBBF8\uB098\uC2E4"
-    texture: {fileID: 2800000, guid: 1852135d6ac2fb44189829c8c4671cd6, type: 3}
+    texture: {fileID: 2800000, guid: fff5df6262cb4ff5b35c06c043739a55, type: 3}
   - id: "ep4/s25 b\uACB0\uACFC \uC2EC\uC0AC\uC7A5 \uC138\uBBF8\uB098\uC2E4"
-    texture: {fileID: 2800000, guid: cc18af7858931b3478a590c4b9d57af2, type: 3}
+    texture: {fileID: 2800000, guid: ef2b548216b64890a6baaf9ff10f91dd, type: 3}
   - id: "ep4/s25 f\uACB0\uACFC \uC2EC\uC0AC\uC7A5 \uC138\uBBF8\uB098\uC2E4"
-    texture: {fileID: 2800000, guid: e3c6aebb2e5fee24f849537ec8557aec, type: 3}
+    texture: {fileID: 2800000, guid: c4f10ea299fb42918f2876f2a546bfc0, type: 3}
   - id: "ep4/s26 \uD559\uC0AC\uAD00\uB9AC\uCC98 \uBCF5\uB3C4"
-    texture: {fileID: 2800000, guid: 094356c9870877e4abdb9fafe95254ec, type: 3}
+    texture: {fileID: 2800000, guid: c0657cd4f6a74c8e9463cbaea0479adc, type: 3}
   - id: "ep4/s27 \uD559\uC0AC\uAD00\uB9AC\uCC98 \uB0B4\uBD80"
-    texture: {fileID: 2800000, guid: 5b84d775cd17467409b7eb3802d11a00, type: 3}
+    texture: {fileID: 2800000, guid: 1da0566a196a42c9bd0d967392db2661, type: 3}
   - id: "ep4/s28 end01 \uD559\uC0AC\uAD00\uB9AC\uCC98 \uB0B4\uBD80"
-    texture: {fileID: 2800000, guid: 6b0f509837b21ce42ad52ffc00fb8651, type: 3}
+    texture: {fileID: 2800000, guid: e98e5008484a47e5ab2e4a6e7aa00576, type: 3}
   - id: "ep4/s28 end01 \uC878\uC5C5\uC2DD\uC7A5"
-    texture: {fileID: 2800000, guid: e9469a1761c763d40825af385f91d90a, type: 3}
+    texture: {fileID: 2800000, guid: 6a9f2328c0c34cca9c11946ac4606de6, type: 3}
   - id: "ep4/s29 end02 \uD559\uC0AC\uAD00\uB9AC\uCC98 \uB0B4\uBD80"
-    texture: {fileID: 2800000, guid: 3477569ea898c86429f17f14df53de61, type: 3}
+    texture: {fileID: 2800000, guid: 0254cfb8e3044079b1295a742864804e, type: 3}
   - id: "ep4/s29 end02 \uD559\uC0AC\uAD00\uB9AC\uCC98 \uBCF5\uB3C4"
-    texture: {fileID: 2800000, guid: c73182f9a517f2c4681858845df45360, type: 3}
+    texture: {fileID: 2800000, guid: 687fe737c0424130a1a7962785b1f4dc, type: 3}
   - id: "ep4/s30 end03 \uD559\uC0AC\uAD00\uB9AC\uCC98 \uB0B4\uBD80"
-    texture: {fileID: 2800000, guid: afd266690ae76f24cbb286495345ceee, type: 3}
+    texture: {fileID: 2800000, guid: e7b42a65e520486681e9b2e8fa789646, type: 3}
   - id: "ep4/s30 end03 \uC878\uC5C5\uC2DD\uC7A5"
-    texture: {fileID: 2800000, guid: 19fcbde381451d34b9fe17f777e6d1af, type: 3}
+    texture: {fileID: 2800000, guid: 6dc92ffd8369461d8cad7df5c4ef824b, type: 3}
   - id: "ep4/s30 end03 \uAD50\uC218 \uC5F0\uAD6C\uC2E4"
-    texture: {fileID: 2800000, guid: eedf97b083366d94082ffc3fc9e5927a, type: 3}
+    texture: {fileID: 2800000, guid: f8de9cb2804d467b8b62319f67b1db76, type: 3}
   hardMashDecayMultiplier: 1.15
   hardTypingSpeedMultiplier: 1.25
   playerName: OO

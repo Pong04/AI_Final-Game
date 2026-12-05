@@ -69,7 +69,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1284647483036081791, guid: 9bc25b5b2f304f58a1eaa00a02139130, type: 3}
+  m_Sprite: {fileID: 1284647483036081791, guid: 8ec3029c807b42f2a74ff227c06aef59, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -139,8 +139,8 @@ MonoBehaviour:
   wordText: {fileID: 7528368265900105644}
   cardImage: {fileID: 1525104105370162542}
   iconImage: {fileID: 698998653897665771}
-  frontSprite: {fileID: 1284647483036081791, guid: aece1730a28fce94095c62657329afe9, type: 3}
-  backSprite: {fileID: 1284647483036081791, guid: 9bc25b5b2f304f58a1eaa00a02139130, type: 3}
+  frontSprite: {fileID: 1284647483036081791, guid: c5d6e6f0d8374b00a609dc14981307c8, type: 3}
+  backSprite: {fileID: 1284647483036081791, guid: 8ec3029c807b42f2a74ff227c06aef59, type: 3}
   backColor: {r: 1, g: 1, b: 1, a: 1}
   frontColor: {r: 1, g: 1, b: 1, a: 1}
   matchedColor: {r: 0.65, g: 1, b: 0.8, a: 1}

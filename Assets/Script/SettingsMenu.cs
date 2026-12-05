@@ -36,7 +36,7 @@ public class SettingsMenu : MonoBehaviour
     private Coroutine preview;
     private const string PreviewText = "교수님, 집에 가고 싶어요...";
 
-    public static bool BlocksGameplay => instance != null &&
+    public static bool BlocksGameplay => MiniGameSceneFlow.IsCountingDown || instance != null &&
         (instance.page != Page.Closed || instance.loadingTitle || Time.frameCount <= instance.blockedThroughFrame);
     public static bool IsPaused => instance != null && instance.page != Page.Closed;
     private static bool IsTitle => SceneManager.GetActiveScene().name == "Start_S1";

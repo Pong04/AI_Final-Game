@@ -22,13 +22,13 @@ MonoBehaviour:
   choiceButton: {fileID: -261433898, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
   sliderHandle: {fileID: 21300000, guid: b5cfab7bf15c4e76bbc54652ba71ccce, type: 3}
   resultsParts: {fileID: 11400000, guid: 1060e645dbc146a59d9289fa77fdc0c9, type: 2}
-  phonePanel: {fileID: 4099127399136123475, guid: 2bbf027e1f0e7e24cb0b7a45bd8d54e8, type: 3}
-  phoneIncomingBubble: {fileID: 5182376770735678656, guid: 185e1578d9bf7b144bdbf8c7a80d445b, type: 3}
-  phoneOutgoingBubble: {fileID: -1736022233232028154, guid: 185e1578d9bf7b144bdbf8c7a80d445b, type: 3}
+  phonePanel: {fileID: 4099127399136123475, guid: 68693cea405f49f7a40f222d3e898dc4, type: 3}
+  phoneIncomingBubble: {fileID: 5182376770735678656, guid: 0cd6e39c990442bc817d2fb3d2e764c8, type: 3}
+  phoneOutgoingBubble: {fileID: -1736022233232028154, guid: 0cd6e39c990442bc817d2fb3d2e764c8, type: 3}
   laptopPanel: {fileID: 8346519022277395044, guid: 0fcc408e44b4ea346acda3af250ffa15, type: 3}
-  laptopNotification: {fileID: 21300101, guid: bc6b768a9e4f44baa93b173e174c2c1d, type: 3}
-  laptopFailureNotification: {fileID: 21300101, guid: 96889411a9a74b1ea24d437b5411ca0c, type: 3}
-  laptopNotificationBottom: {fileID: 21300102, guid: bc6b768a9e4f44baa93b173e174c2c1d, type: 3}
-  laptopNotificationLeft: {fileID: 21300103, guid: bc6b768a9e4f44baa93b173e174c2c1d, type: 3}
-  laptopNotificationRight: {fileID: 21300104, guid: bc6b768a9e4f44baa93b173e174c2c1d, type: 3}
-  laptopConfirmButton: {fileID: 21300105, guid: bc6b768a9e4f44baa93b173e174c2c1d, type: 3}
+  laptopNotification: {fileID: 21300101, guid: d1d54d6633a244029efdef95c7cf62df, type: 3}
+  laptopFailureNotification: {fileID: 21300101, guid: bf841e616fdc44889b7e1560656325ba, type: 3}
+  laptopNotificationBottom: {fileID: 21300102, guid: d1d54d6633a244029efdef95c7cf62df, type: 3}
+  laptopNotificationLeft: {fileID: 21300103, guid: d1d54d6633a244029efdef95c7cf62df, type: 3}
+  laptopNotificationRight: {fileID: 21300104, guid: d1d54d6633a244029efdef95c7cf62df, type: 3}
+  laptopConfirmButton: {fileID: 21300105, guid: d1d54d6633a244029efdef95c7cf62df, type: 3}

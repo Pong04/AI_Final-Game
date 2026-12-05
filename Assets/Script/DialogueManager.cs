@@ -110,6 +110,7 @@ public class DialogueManager : MonoBehaviour
     public StoryBackground[] foregroundImages;
 
     private string storySaveId;
+    private int retriesUsed;
     private StoryData legacyStory;
     private readonly HashSet<string> legacySaveIds = new HashSet<string>();
     private string currentBackground;
@@ -907,22 +908,9 @@ public class DialogueManager : MonoBehaviour
         HideVisual(portraitImage);
         HideVisual(illustrationImage);
         dialoguePanel.SetActive(false);
-        GameObject banner = new GameObject("Episode Clear", typeof(RectTransform), typeof(CanvasGroup), typeof(TextMeshProUGUI));
-        banner.transform.SetParent(dialoguePanel.transform.parent, false);
-        RectTransform rect = (RectTransform)banner.transform;
-        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
-        rect.sizeDelta = new Vector2(1400f, 240f);
-        rect.anchoredPosition = Vector2.zero;
-        TMP_Text label = banner.GetComponent<TMP_Text>();
-        label.font = dialogueText.font;
-        label.text = caption;
-        label.fontSize = 110f;
-        label.fontStyle = FontStyles.Bold;
-        label.alignment = TextAlignmentOptions.Center;
-        label.color = new Color32(255, 225, 95, 255);
-        label.outlineWidth = 0.18f;
-        label.outlineColor = new Color32(15, 25, 65, 255);
-        label.raycastTarget = false;
+        TMP_Text label = UIPresentation.CreateEpisodeBanner(dialoguePanel.transform.parent, caption, dialogueText.font);
+        GameObject banner = label.gameObject;
+        RectTransform rect = label.rectTransform;
         CanvasGroup group = banner.GetComponent<CanvasGroup>();
         float elapsed = 0f;
         while (elapsed < 1.65f)
@@ -959,7 +947,7 @@ public class DialogueManager : MonoBehaviour
         SaveProgress();
     }
 
-    // {grade} → 이번 에피소드 등급, {report} → 성적표, OO → 플레이어 이름
+    // Display text uses the chosen player name; raw speaker IDs remain unchanged.
     private string ApplyTokens(string s)
     {
         if (string.IsNullOrEmpty(s)) return "";
@@ -974,8 +962,8 @@ public class DialogueManager : MonoBehaviour
         if (s.Contains("{report}"))
             s = s.Replace("{report}", BuildReport());
 
-        if (!string.IsNullOrEmpty(playerName) && playerName != "OO")
-            s = s.Replace("OO", playerName);
+        if (!string.IsNullOrWhiteSpace(playerName) && playerName != "OO")
+            s = System.Text.RegularExpressions.Regex.Replace(s, "OO|주인공", _ => playerName);
 
         return s;
     }
@@ -1052,6 +1040,10 @@ public class DialogueManager : MonoBehaviour
         else if (episodeIndex == 3)
             effect = choice == 0 ? "타자게임 · 단어 낙하 속도 +" + Mathf.RoundToInt((hardTypingSpeedMultiplier - 1f) * 100f) + "%" : "타자게임 · 기본 낙하 속도 적용";
         if (effect == null) return;
+        bool debuff = choice == 0 &&
+            ((episodeIndex == 1 && hardMashDecayMultiplier > 1f) ||
+             (episodeIndex == 3 && hardTypingSpeedMultiplier > 1f));
+        GameAudio.Cue(debuff ? "grade_bad" : "ui_confirm", debuff ? 0.5f : 0.3f);
 
         choiceEffectNotice = new GameObject("Choice Effect Notice", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
         RectTransform rect = (RectTransform)choiceEffectNotice.transform;
@@ -1253,7 +1245,20 @@ public class DialogueManager : MonoBehaviour
         flow.professorAffinity = professorAffinity;
         flow.scoreBefore = TotalScore();
         flow.ReturnToStory = hearts => StartCoroutine(ReturnFromMinigame(hearts));
+        flow.retriesRemaining = Mathf.Max(0, 3 - retriesUsed);
+        flow.RetryGame = () => StartCoroutine(RetryMinigame());
         return flow;
+    }
+
+    private IEnumerator RetryMinigame()
+    {
+        if (retriesUsed >= 3) yield break;
+        retriesUsed++;
+        SaveProgress(minigame: true);
+        SceneManager.SetActiveScene(gameObject.scene);
+        yield return SceneManager.UnloadSceneAsync(minigameScene);
+        GameAudio.ClearEffects();
+        yield return LoadMinigame("MiniGame" + (episodeIndex + 1));
     }
 
     private IEnumerator ReturnFromMinigame(int hearts)
@@ -1432,6 +1437,7 @@ public class DialogueManager : MonoBehaviour
             line = currentIndex, choosing = isChoosing, minigame = minigame,
             grades = grades, hasGrade = hasGrade, points = points, choices = choicesMade,
             affinity = professorAffinity,
+            retriesUsed = retriesUsed,
             playerName = playerName, background = currentBackground
         });
     }
@@ -1466,6 +1472,7 @@ public class DialogueManager : MonoBehaviour
         points = saved.points;
         choicesMade = saved.choices;
         professorAffinity = saved.affinity;
+        retriesUsed = Mathf.Clamp(saved.retriesUsed, 0, 3);
         playerName = saved.playerName;
         ShowBackground(saved.background);
 

@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Ending4
   m_EditorClassIdentifier: Assembly-CSharp::EndingScreenBank
   expelled:
-    background: {fileID: 2800000, guid: 87a7542bfe4547d59b27fe4e07ce2845, type: 3}
-    panel: {fileID: 21300001, guid: 056a59d43ffd43d7a6db0071ead38ae6, type: 3}
-    character: {fileID: 21300002, guid: 056a59d43ffd43d7a6db0071ead38ae6, type: 3}
-    stamp: {fileID: 21300003, guid: 056a59d43ffd43d7a6db0071ead38ae6, type: 3}
+    background: {fileID: 2800000, guid: 108e579f8a8940ee955c79e0fe4be61a, type: 3}
+    panel: {fileID: -331839594, guid: 91b45551b41d4a6cb49be14f98c9c2d3, type: 3}
+    character: {fileID: -1920044626, guid: 91b45551b41d4a6cb49be14f98c9c2d3, type: 3}
+    stamp: {fileID: 1463795280, guid: 91b45551b41d4a6cb49be14f98c9c2d3, type: 3}
     item: {fileID: 0}
     ghost: {fileID: 0}
     gloom: {fileID: 0}
-    header: {fileID: 21300004, guid: 056a59d43ffd43d7a6db0071ead38ae6, type: 3}
-    title: {fileID: 21300005, guid: 056a59d43ffd43d7a6db0071ead38ae6, type: 3}
-    home: {fileID: 21300006, guid: 056a59d43ffd43d7a6db0071ead38ae6, type: 3}
-    retry: {fileID: 21300007, guid: 056a59d43ffd43d7a6db0071ead38ae6, type: 3}
+    header: {fileID: -1868443824, guid: 91b45551b41d4a6cb49be14f98c9c2d3, type: 3}
+    title: {fileID: 242909189, guid: 91b45551b41d4a6cb49be14f98c9c2d3, type: 3}
+    home: {fileID: 1100517289, guid: 91b45551b41d4a6cb49be14f98c9c2d3, type: 3}
+    retry: {fileID: 33851640, guid: 91b45551b41d4a6cb49be14f98c9c2d3, type: 3}

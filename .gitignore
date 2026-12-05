@@ -25,3 +25,14 @@
 /output/heartbeat-setup/
 
 /output/optimization/
+
+/output/countdown-setup/
+
+/output/video-update-20261201/
+
+/output/countdown-guide/
+
+/output/typing-recovery/
+
+# Local backups, validation artifacts, and generated previews.
+/output/
