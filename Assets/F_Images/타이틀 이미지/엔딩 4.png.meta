@@ -187,10 +187,10 @@ TextureImporter:
       name: "\uC5D4\uB529 4_3"
       rect:
         serializedVersion: 2
-        x: 1413
-        y: 187
-        width: 304
-        height: 117
+        x: 1427
+        y: 212
+        width: 267
+        height: 70
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -253,10 +253,10 @@ TextureImporter:
       name: "\uC5D4\uB529 4_6"
       rect:
         serializedVersion: 2
-        x: 26
-        y: 64
-        width: 310
-        height: 123
+        x: 47
+        y: 89
+        width: 278
+        height: 72
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

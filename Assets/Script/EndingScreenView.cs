@@ -68,6 +68,7 @@ public class EndingScreenView : MonoBehaviour
     private Button MakeButton(Transform parent,string name,Sprite sprite,float x,float y,UnityEngine.Events.UnityAction clicked)
     {
         Image image = Art(parent,name,sprite,x,y,380,82); image.raycastTarget = true;
+        image.preserveAspect = false;
         Button button = image.gameObject.AddComponent<Button>(); button.targetGraphic = image;
         button.transition = Selectable.Transition.ColorTint;
         ColorBlock colors = button.colors; colors.highlightedColor = new Color(1f,0.94f,0.75f); colors.pressedColor = new Color(0.7f,0.8f,1f); button.colors = colors;

@@ -208,7 +208,7 @@ public class MiniGameSceneFlow : MonoBehaviour
                 break;
             default:
                 title = "졸업논문 · 타자 입력";
-                instructions = "단어 입력 + SPACE 또는 ENTER  ·  제출\n내려오는 단어를 정확하게 입력하세요.\n바닥에 닿으면 하트가 줄어듭니다.\n초록색 HP +1 단어: 체력 1 회복 (최대 3)\n시간이 지날수록 단어가 빠르게 내려옵니다.";
+                instructions = "단어 입력 + SPACE 또는 ENTER  ·  제출\n회색: 최대 5글자 / 놓치면 HP -1\n초록색 +: 최대 10글자 / 맞히면 HP +1 (최대 5)\n빨간색 -: 최대 10글자 / 놓치면 HP -2\n시간이 지날수록 단어가 빠르게 내려옵니다.";
                 break;
         }
         GuideLabel(panel, font, title, 150, 70, 38, Color.white);

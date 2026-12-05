@@ -16,6 +16,7 @@ public class ObstacleSpawner : MonoBehaviour
     public float minPatternGap = 1.2f;
     public float maxPatternGap = 1.5f;
     private int remainingInPattern;
+    private int patternId;
     private float safeJumpGap;
 
     public float obstacleY = -2.5f;
@@ -27,6 +28,7 @@ public class ObstacleSpawner : MonoBehaviour
         public Transform transform;
         public Rigidbody2D body;
         public Stack<Obstacle> pool;
+        public int patternId;
     }
 
     private float nextSpawnX;
@@ -38,6 +40,7 @@ public class ObstacleSpawner : MonoBehaviour
         nextSpawnX = player.position.x + firstObstacleX;
         safeJumpGap = 1f;
         RunnerPlayer runner = player.GetComponent<RunnerPlayer>();
+        if (runner != null) runner.obstacleSpawner = this;
         Rigidbody2D body = player.GetComponent<Rigidbody2D>();
         if (runner != null && body != null)
         {
@@ -74,6 +77,7 @@ public class ObstacleSpawner : MonoBehaviour
                 int low = Mathf.Clamp(minPatternCount, 1, 2);
                 int high = Mathf.Clamp(maxPatternCount, low, 2);
                 remainingInPattern = Random.Range(low, high + 1);
+                patternId++;
             }
             GameObject prefab = obstacleVariants != null && obstacleVariants.Length > 0
                 ? obstacleVariants[Random.Range(0, obstacleVariants.Length)] : obstaclePrefab;
@@ -102,6 +106,7 @@ public class ObstacleSpawner : MonoBehaviour
                 obstacle = new Obstacle { gameObject = instance, transform = instance.transform,
                     body = instance.GetComponent<Rigidbody2D>(), pool = pool };
             }
+            obstacle.patternId = patternId;
             obstacles.Add(obstacle);
             remainingInPattern--;
             // Close obstacles form one jumpable cluster; leave landing space between clusters.
@@ -109,5 +114,31 @@ public class ObstacleSpawner : MonoBehaviour
             float maximum = Mathf.Max(minimum, remainingInPattern > 0 ? maxPatternGap : maxGap);
             nextSpawnX += Random.Range(minimum, maximum);
         }
+    }
+
+    public bool RemoveHitGroup(Collider2D hit)
+    {
+        Obstacle target = null;
+        for (int i = 0; i < obstacles.Count; i++)
+        {
+            Obstacle candidate = obstacles[i];
+            if (hit.transform == candidate.transform || hit.transform.IsChildOf(candidate.transform))
+            {
+                target = candidate;
+                break;
+            }
+        }
+        if (target == null || !target.gameObject.activeSelf) return false;
+        for (int i = 0; i < obstacles.Count; i++)
+            if (obstacles[i].patternId == target.patternId)
+                obstacles[i].gameObject.SetActive(false);
+        // A short spawn-ahead setting may leave part of this group unspawned.
+        if (target.patternId == patternId && remainingInPattern > 0)
+        {
+            remainingInPattern = 0;
+            nextSpawnX = Mathf.Max(nextSpawnX, target.transform.position.x +
+                Mathf.Max(safeJumpGap, minGap));
+        }
+        return true;
     }
 }

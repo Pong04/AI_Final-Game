@@ -4,10 +4,11 @@
     public const int ExcellentScore = 350;
 
     public const int MemoryFullHearts = 5;
+    public const int TypingFullHearts = 5;
 
     public static Grade GradeForHearts(int hearts, int episode = 0)
     {
-        int aThreshold = episode == 2 ? 4 : FullHearts;
+        int aThreshold = episode == 2 || episode == 3 ? 4 : FullHearts;
         return hearts >= aThreshold ? Grade.A : hearts > 0 ? Grade.B : Grade.F;
     }
 

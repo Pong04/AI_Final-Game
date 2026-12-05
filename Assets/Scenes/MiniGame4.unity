@@ -3687,10 +3687,13 @@ MonoBehaviour:
   scoreText: {fileID: 1238193354}
   resultText: {fileID: 619383032}
   resultPanel: {fileID: 917221184}
-  maxLives: 3
+  maxLives: 5
   playTime: 60
   spawnInterval: 2
   recoveryWordChance: 0.15
+  dangerWordChance: 0.2
+  recoveryWordIcon: {fileID: 1284647483036081791, guid: 2ed88479f75944a6b1f500e9fcddbd70, type: 3}
+  dangerWordIcon: {fileID: 1284647483036081791, guid: a0f59fb177d64c44b3604326cc57eac5, type: 3}
   fallSpeed: 80
   professorAnimation: {fileID: 576962269}
   professorSpeech: {fileID: 825207749}

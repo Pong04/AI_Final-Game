@@ -18,7 +18,7 @@ public class TypingGameManager : MonoBehaviour
     public GameObject resultPanel;
 
     [Header("게임 설정")]
-    public int maxLives = 3;
+    public int maxLives = StoryRules.TypingFullHearts;
     public float playTime = 60f;
 
     [Min(0.1f)]
@@ -26,6 +26,16 @@ public class TypingGameManager : MonoBehaviour
 
     [Header("회복 단어")]
     [Range(0f, 1f)] public float recoveryWordChance = 0.15f;
+    [Header("위험 단어: 놓치면 HP 2 감소")]
+    [Range(0f, 1f)] public float dangerWordChance = 0.2f;
+    public Sprite recoveryWordIcon;
+    public Sprite dangerWordIcon;
+    private readonly Queue<string> dangerDeck = new Queue<string>();
+    private static readonly string[] SpecialWords = {
+        "졸업논문최종제출", "기말고사성적확인", "전공필수이수학점", "조별과제발표자료",
+        "학위논문심사위원", "학술연구윤리교육", "수강신청변경기간", "졸업요건충족확인",
+        "대학원입학지원서", "현장실습결과보고", "졸업논문최종심사결과", "기말고사성적정정신청"
+    };
 
     public float fallSpeed = 80f;
 
@@ -41,7 +51,7 @@ public class TypingGameManager : MonoBehaviour
     [Header("시간에 따른 난이도")]
     [Min(1f)] public float endSpeedMultiplier = 2f;
 
-    [Header("출제 단어 (최대 50개, 한글 2~6글자)")]
+    [Header("일반 단어 (최대 50개, 한글 2~5글자)")]
     public string[] words =
     {
         "강의계획서",
@@ -98,6 +108,8 @@ public class TypingGameManager : MonoBehaviour
 
     public UnityEngine.UI.Image heartsImage;
     public Sprite[] heartSprites;
+    private UnityEngine.UI.Image[] lifeIcons;
+    private Sprite fullLifeIcon, emptyLifeIcon;
     private HeartBeatUI heartBeat;
     public MiniGameSceneFlow sceneFlow;
 
@@ -111,6 +123,8 @@ public class TypingGameManager : MonoBehaviour
         public CanvasGroup group;
         public UnityEngine.UI.Image background;
         public bool restoresLife;
+        public int missedDamage;
+        public UnityEngine.UI.Image statusIcon;
         public TMP_Text recoveryBadge;
         public Color normalTextColor;
     }
@@ -140,6 +154,7 @@ public class TypingGameManager : MonoBehaviour
     private IEnumerator Start()
     {
         currentLives = maxLives;
+        BuildLifeDisplay();
         heartBeat = HeartBeatUI.Attach(heartsImage, currentLives);
         remainingTime = playTime;
         score = 0;
@@ -217,7 +232,7 @@ public class TypingGameManager : MonoBehaviour
                 rect.rect.height * 0.5f <= 0f)
             {
                 RemoveWord(i, false);
-                currentLives--;
+                currentLives = Mathf.Max(0, currentLives - word.missedDamage);
                 ShowProfessorSpeech(MissSpeech[Mathf.Clamp(maxLives - currentLives - 1, 0, MissSpeech.Length - 1)], 1.4f, 2);
                 if (professorAnimation != null) professorAnimation.React(professorAngry, 1.4f, 1);
                 if (studentAnimation != null) studentAnimation.React(studentSad, 1.4f, 1);
@@ -252,7 +267,25 @@ public class TypingGameManager : MonoBehaviour
         if (wordDeck.Count == 0) ShuffleWords();
         if (wordDeck.Count == 0) return;
 
-        string answer = wordDeck.Dequeue();
+        float category = Random.value;
+        bool recovery = category < Mathf.Clamp01(recoveryWordChance);
+        bool danger = !recovery && category < Mathf.Clamp01(recoveryWordChance) + Mathf.Clamp01(dangerWordChance);
+        string answer;
+        if (recovery || danger)
+        {
+            if (dangerDeck.Count == 0)
+            {
+                string[] shuffled = (string[])SpecialWords.Clone();
+                for (int i = shuffled.Length - 1; i > 0; i--)
+                {
+                    int j = Random.Range(0, i + 1);
+                    string swap = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = swap;
+                }
+                foreach (string entry in shuffled) dangerDeck.Enqueue(entry);
+            }
+            answer = dangerDeck.Dequeue();
+        }
+        else answer = wordDeck.Dequeue();
         GameAudio.Cue("word_spawn",0.2f);
         lastWord = answer;
 
@@ -285,10 +318,29 @@ public class TypingGameManager : MonoBehaviour
         }
 
         word.answer = answer.Trim();
-        word.restoresLife = Random.value < Mathf.Clamp01(recoveryWordChance);
+        word.restoresLife = recovery;
+        word.missedDamage = danger ? 2 : 1;
         word.view.text = word.answer;
-        word.view.color = word.restoresLife ? new Color32(20, 85, 55, 255) : word.normalTextColor;
-        if (word.restoresLife && word.recoveryBadge == null)
+        word.view.color = danger ? new Color32(115, 20, 35, 255) : word.restoresLife ? new Color32(20, 85, 55, 255) : word.normalTextColor;
+        float width = Mathf.Min(wordArea.rect.width, Mathf.Max(wordPrefab.rectTransform.rect.width + 20f,
+            word.view.GetPreferredValues(word.answer).x + (recovery || danger ? 80f : 28f)));
+        word.bubble.sizeDelta = new Vector2(width, wordPrefab.rectTransform.rect.height + 8f);
+        word.view.rectTransform.sizeDelta = new Vector2(width - (recovery || danger ? 64f : 20f), wordPrefab.rectTransform.rect.height);
+        word.view.rectTransform.anchoredPosition = new Vector2(recovery || danger ? 20f : 0f, 0f);
+        if (word.statusIcon == null)
+        {
+            var icon = new GameObject("Word Status Icon", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+            icon.transform.SetParent(word.bubble, false);
+            word.statusIcon = icon.GetComponent<UnityEngine.UI.Image>();
+            word.statusIcon.raycastTarget = false;
+            word.statusIcon.preserveAspect = true;
+            word.statusIcon.rectTransform.anchorMin = word.statusIcon.rectTransform.anchorMax = new Vector2(0f, 0.5f);
+            word.statusIcon.rectTransform.anchoredPosition = new Vector2(25f, 0f);
+            word.statusIcon.rectTransform.sizeDelta = new Vector2(38f, 38f);
+        }
+        word.statusIcon.sprite = recovery ? recoveryWordIcon : danger ? dangerWordIcon : null;
+        word.statusIcon.gameObject.SetActive(word.statusIcon.sprite != null);
+        if ((word.restoresLife || danger) && word.recoveryBadge == null)
         {
             var badgeObject = new GameObject("Recovery Tag", typeof(RectTransform), typeof(TextMeshProUGUI));
             RectTransform badgeRect = (RectTransform)badgeObject.transform;
@@ -307,11 +359,16 @@ public class TypingGameManager : MonoBehaviour
             word.recoveryBadge.outlineColor = new Color32(15, 25, 65, 255);
             word.recoveryBadge.raycastTarget = false;
         }
-        if (word.recoveryBadge != null) word.recoveryBadge.gameObject.SetActive(word.restoresLife);
+        if (word.recoveryBadge != null)
+        {
+            word.recoveryBadge.text = danger ? "놓치면 HP -2" : "HP +1";
+            word.recoveryBadge.rectTransform.sizeDelta = new Vector2(width, 28f);
+            word.recoveryBadge.gameObject.SetActive(word.restoresLife || danger);
+        }
         word.bubble.localScale = Vector3.one;
         word.bubble.localRotation = Quaternion.identity;
         word.group.alpha = 1f;
-        word.background.color = word.restoresLife ? new Color32(166, 245, 191, 255) : new Color32(237, 247, 255, 255);
+        word.background.color = danger ? new Color32(255, 175, 180, 255) : word.restoresLife ? new Color32(166, 245, 191, 255) : new Color32(237, 247, 255, 255);
         word.view.gameObject.SetActive(true);
         RectTransform rect = word.bubble;
         rect.gameObject.SetActive(true);
@@ -342,7 +399,7 @@ public class TypingGameManager : MonoBehaviour
             {
                 if (string.IsNullOrWhiteSpace(raw)) continue;
                 string word = raw.Trim().Normalize(NormalizationForm.FormC);
-                if (word.Length < 2 || word.Length > 6) continue;
+                if (word.Length < 2 || word.Length > 5) continue;
                 bool valid = true;
                 foreach (char c in word) if (c < '\uAC00' || c > '\uD7A3') { valid = false; break; }
                 if (valid && unique.Add(word)) roundWords.Add(word);
@@ -470,7 +527,7 @@ public class TypingGameManager : MonoBehaviour
 
     private bool TryRestoreLife()
     {
-        int limit = Mathf.Min(maxLives, StoryRules.FullHearts);
+        int limit = Mathf.Min(maxLives, StoryRules.TypingFullHearts);
         if (currentLives >= limit) return false;
         currentLives = Mathf.Min(limit, currentLives + 1);
         GameAudio.Cue("bonus_pickup", 0.5f);
@@ -544,8 +601,9 @@ public class TypingGameManager : MonoBehaviour
         shownScore = score;
         shownTime = seconds;
 
-        if (livesChanged && heartsImage != null && heartSprites != null && heartSprites.Length == 4)
-            heartsImage.sprite = heartSprites[Mathf.Clamp(currentLives, 0, 3)];
+        if (livesChanged && lifeIcons != null)
+            for (int i = 0; i < lifeIcons.Length; i++)
+                lifeIcons[i].sprite = i < currentLives ? fullLifeIcon : emptyLifeIcon;
 
         if (livesChanged && livesText != null)
             livesText.SetText("LIFE : {0}", currentLives);
@@ -570,7 +628,7 @@ public class TypingGameManager : MonoBehaviour
 
         UpdateUI();
 
-        Grade grade = StoryRules.GradeForHearts(currentLives);
+        Grade grade = StoryRules.GradeForHearts(currentLives, 3);
 
         float elapsedTime = Mathf.Clamp(
             playTime - remainingTime,
@@ -602,8 +660,37 @@ public class TypingGameManager : MonoBehaviour
         }
     }
 
+    private void BuildLifeDisplay()
+    {
+        if (heartsImage == null || heartSprites == null || heartSprites.Length < 4) return;
+        Sprite full = heartSprites[3], empty = heartSprites[0];
+        if (full == null || empty == null) return;
+        Rect fullRect = full.rect, emptyRect = empty.rect;
+        fullRect.width /= 3f;
+        emptyRect.width /= 3f;
+        fullLifeIcon = Sprite.Create(full.texture, fullRect, Vector2.one * 0.5f, full.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+        emptyLifeIcon = Sprite.Create(empty.texture, emptyRect, Vector2.one * 0.5f, empty.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+        heartsImage.enabled = false;
+        lifeIcons = new UnityEngine.UI.Image[maxLives];
+        for (int i = 0; i < maxLives; i++)
+        {
+            var obj = new GameObject("Heart " + (i + 1), typeof(RectTransform), typeof(UnityEngine.UI.Image));
+            RectTransform rect = (RectTransform)obj.transform;
+            rect.SetParent(heartsImage.transform, false);
+            rect.anchorMin = new Vector2((float)i / maxLives, 0f);
+            rect.anchorMax = new Vector2((float)(i + 1) / maxLives, 1f);
+            rect.offsetMin = new Vector2(2f, 0f);
+            rect.offsetMax = new Vector2(-2f, 0f);
+            lifeIcons[i] = obj.GetComponent<UnityEngine.UI.Image>();
+            lifeIcons[i].preserveAspect = true;
+            lifeIcons[i].raycastTarget = false;
+        }
+    }
+
     private void OnDestroy()
     {
+        if (fullLifeIcon != null) Destroy(fullLifeIcon);
+        if (emptyLifeIcon != null) Destroy(emptyLifeIcon);
         if (typingInput != null)
         {
             typingInput.onSubmit.RemoveListener(SubmitWord);

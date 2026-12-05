@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 
 public class RunnerPlayer : MonoBehaviour
 {
+    [System.NonSerialized] public ObstacleSpawner obstacleSpawner;
     [Header("이동")]
     public float runSpeed = 6f;
     public float jumpPower = 12f;
@@ -155,8 +156,16 @@ public class RunnerPlayer : MonoBehaviour
         if (SettingsMenu.BlocksGameplay || isFinished || !other.CompareTag("Obstacle"))
             return;
 
-        // 장애물을 통과하고 계속 달리기
-        other.gameObject.SetActive(false);
+        // Remove the whole group before applying damage; queued contacts from it are ignored.
+        if (obstacleSpawner != null)
+        {
+            if (!obstacleSpawner.RemoveHitGroup(other)) return;
+        }
+        else
+        {
+            if (!other.gameObject.activeInHierarchy) return;
+            other.gameObject.SetActive(false);
+        }
 
         if (isInvincible)
             return;

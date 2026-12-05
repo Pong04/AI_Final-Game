@@ -5,6 +5,7 @@ using TMPro;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -241,12 +242,41 @@ public class DialogueManager : MonoBehaviour
     private void Update()
     {
 #if ENABLE_INPUT_SYSTEM
-        if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
-            NextDialogue();
+        bool space = Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
+        bool click = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+        Vector2 position = Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
 #else
-        if (Input.GetKeyDown(KeyCode.Space))
-            NextDialogue();
+        bool space = Input.GetKeyDown(KeyCode.Space);
+        bool click = Input.GetMouseButtonDown(0);
+        Vector2 position = Input.mousePosition;
 #endif
+        if (SettingsMenu.BlocksGameplay || isFinished || isChoosing || isWaitingMinigame || showingClear) return;
+        if (space || (click && !ClickedControl(position))) NextDialogue();
+    }
+
+    private readonly List<RaycastResult> dialogueClickHits = new List<RaycastResult>();
+    private PointerEventData dialoguePointer;
+    private EventSystem dialogueEventSystem;
+
+    private bool ClickedControl(Vector2 position)
+    {
+        EventSystem system = EventSystem.current;
+        if (system == null) return false;
+        if (dialoguePointer == null || dialogueEventSystem != system)
+        {
+            dialogueEventSystem = system;
+            dialoguePointer = new PointerEventData(system);
+        }
+        dialoguePointer.Reset();
+        dialoguePointer.position = position;
+        dialogueClickHits.Clear();
+        system.RaycastAll(dialoguePointer, dialogueClickHits);
+        foreach (RaycastResult hit in dialogueClickHits)
+        {
+            Selectable control = hit.gameObject.GetComponentInParent<Selectable>();
+            if (control != null && control.isActiveAndEnabled) return true;
+        }
+        return false;
     }
 
     // ───────── 흐름 제어 ─────────
@@ -1212,7 +1242,7 @@ public class DialogueManager : MonoBehaviour
             case 3:
                 TypingGameManager typing = FindInScene<TypingGameManager>(scene);
                 if (typing == null) return;
-                typing.maxLives = StoryRules.FullHearts;
+                typing.maxLives = StoryRules.TypingFullHearts;
                 if (choice == 0)
                     typing.fallSpeed *= hardTypingSpeedMultiplier;
                 typing.sceneFlow = ConnectMinigame(typing, typing.sceneFlow);

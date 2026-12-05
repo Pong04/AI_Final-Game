@@ -80,7 +80,7 @@ public static class FinalResultsView
             for (int i = 0; i < finalPoints.Length; i++) total += finalPoints[i];
         }
         int completed = Mathf.Clamp(episode + 1,1,4);
-        int maximum = episode == 2 ? StoryRules.MemoryFullHearts : StoryRules.FullHearts;
+        int maximum = episode == 2 ? StoryRules.MemoryFullHearts : episode == 3 ? StoryRules.TypingFullHearts : StoryRules.FullHearts;
         float average = (float)total / completed;
         string combined = average >= 81f ? "A" : average >= 50f ? "B" : "F";
         GameAudio.Result(final ? (combined == "A" ? Grade.A : combined == "B" ? Grade.B : Grade.F) : grade, final);
