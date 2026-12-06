@@ -11,6 +11,22 @@ using UnityEngine.InputSystem;
 [DefaultExecutionOrder(-150)]
 public class MiniGameSceneFlow : MonoBehaviour
 {
+    private static bool practiceMode;
+    private static bool practiceMenuRequested;
+    public bool IsPractice { get; private set; }
+    public static void StartPractice(int game)
+    {
+        if (game < 1 || game > 4) return;
+        practiceMode = true;
+        SceneManager.LoadScene("MiniGame" + game);
+    }
+    public static bool ConsumePracticeMenu()
+    {
+        bool requested = practiceMenuRequested;
+        practiceMenuRequested = false;
+        practiceMode = false;
+        return requested;
+    }
     public string nextSceneName;
     public int episodeIndex;
     public int professorAffinity;
@@ -58,7 +74,11 @@ public class MiniGameSceneFlow : MonoBehaviour
         (countdownOwner.starting || Time.frameCount <= countdownOwner.blockedThroughFrame);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetCountdown() => countdownOwner = null;
+    private static void ResetCountdown()
+    {
+        countdownOwner = null;
+        practiceMode = practiceMenuRequested = false;
+    }
 
     public static MiniGameSceneFlow Attach(Component manager, MiniGameSceneFlow existing)
     {
@@ -67,7 +87,23 @@ public class MiniGameSceneFlow : MonoBehaviour
         return flow != null ? flow : manager.gameObject.AddComponent<MiniGameSceneFlow>();
     }
 
-    private void Awake() { countdownOwner = this; starting = true; }
+    private void Awake()
+    {
+        countdownOwner = this;
+        starting = true;
+        if (practiceMode && gameObject.scene.name.StartsWith("MiniGame") &&
+            int.TryParse(gameObject.scene.name.Substring(8), out int game))
+        {
+            IsPractice = true;
+            episodeIndex = game - 1;
+            ReturnToStory = _ =>
+            {
+                practiceMenuRequested = true;
+                practiceMode = false;
+                SceneManager.LoadScene("Start_S1");
+            };
+        }
+    }
     private void Start() => countdownRoutine = StartCoroutine(PlayStartCountdown());
 
     private IEnumerator PlayStartCountdown()

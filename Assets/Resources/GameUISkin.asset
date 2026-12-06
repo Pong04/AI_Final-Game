@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameUISkin
   settingsPanel: {fileID: -5899617648681755765, guid: 364430a0605fcda48bcc1d2950423f87, type: 3}
   buttonNormal: {fileID: 4121582976037912895, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
+  titlePracticeButton: {fileID: 1284647483036081791, guid: 29484301d0114a459755ac458e644b7f, type: 3}
+  titlePracticeHighlighted: {fileID: 21300002, guid: 29484301d0114a459755ac458e644b7f, type: 3}
   buttonHighlighted: {fileID: -1286251752, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
   buttonPressed: {fileID: -343458798, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}
   buttonDisabled: {fileID: -829681009, guid: 3e73090cfe021fd47b27d67808269ce8, type: 3}

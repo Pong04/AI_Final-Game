@@ -8,6 +8,8 @@ public class GameUISkin : ScriptableObject
     public Sprite settingsPanel;
     public Sprite sliderHandle;
     public Sprite buttonNormal;
+    public Sprite titlePracticeButton;
+    public Sprite titlePracticeHighlighted;
     public Sprite buttonHighlighted;
     public Sprite buttonPressed;
     public Sprite buttonDisabled;

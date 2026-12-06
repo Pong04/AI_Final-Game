@@ -150,8 +150,8 @@ public static class FinalResultsView
             }
         }
         Picture(layout,"Continue Box",art.blueValue,698,396,254,45);
-        Label(layout,"Continue Hint",final ? "SPACE · 엔딩으로" : "SPACE · 계속하기",font,706,400,238,37,21,navy);
-        if (!final && grade == Grade.F && context != null)
+        Label(layout,"Continue Hint",final ? "SPACE · 엔딩으로" : context != null && context.IsPractice ? "SPACE · 연습 목록" : "SPACE · 계속하기",font,706,400,238,37,21,navy);
+        if (!final && grade == Grade.F && context != null && !context.IsPractice)
         {
             Picture(layout,"Retry Backing",art.rightPanel,998,190,130,190);
             Label(layout,"Retry Title","재도전 기회",font,1003,205,120,32,18,navy);

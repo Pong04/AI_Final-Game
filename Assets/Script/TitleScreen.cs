@@ -19,10 +19,64 @@ public class TitleScreen : MonoBehaviour
     private GameObject nameDialog;
     private TMP_InputField nameInput;
     private Button nameConfirm;
+    [SerializeField] private Button practiceButton;
 
     private void Start()
     {
         ShowTitle();
+        if (MiniGameSceneFlow.ConsumePracticeMenu()) ShowPracticeMenu();
+    }
+
+    public void ShowPracticeMenu()
+    {
+        if (SettingsMenu.BlocksGameplay || loadingStory || nameDialog != null) return;
+        GameUISkin skin = Resources.Load<GameUISkin>("GameUISkin");
+        nameDialog = new GameObject("Practice Selection", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        nameDialog.transform.SetParent(transform, false);
+        Canvas canvas = nameDialog.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.overrideSorting = true;
+        canvas.sortingOrder = 900;
+        CanvasScaler scaler = nameDialog.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920, 1080);
+        scaler.matchWidthOrHeight = 0.5f;
+        RectTransform shade = NameRect("Shade", nameDialog.transform, Vector2.zero, Vector2.zero);
+        shade.anchorMin = Vector2.zero; shade.anchorMax = Vector2.one;
+        shade.gameObject.AddComponent<Image>().color = new Color(0.02f, 0.04f, 0.1f, 0.78f);
+        RectTransform panel = NameRect("Practice Panel", nameDialog.transform, Vector2.zero, new Vector2(1100, 730));
+        Image background = panel.gameObject.AddComponent<Image>();
+        background.color = new Color32(25, 31, 46, 255);
+        if (skin != null) skin.ApplyPanel(background);
+        NameLabel(panel, "미니게임 연습하기", new Vector2(0, 260), new Vector2(940, 70), 44);
+        NameLabel(panel, "본편 저장에 영향을 주지 않습니다", new Vector2(0, 190), new Vector2(940, 50), 25);
+        string[] games = { "1 · 장애물 피하기", "2 · 스페이스 연타", "3 · 카드 뒤집기", "4 · 타자 디펜스" };
+        Button first = null;
+        for (int i = 0; i < games.Length; i++)
+        {
+            int game = i + 1;
+            Button button = NameButton(panel, games[i], new Vector2(i % 2 == 0 ? -245 : 245, i < 2 ? 70 : -75), skin, () =>
+            {
+                if (SettingsMenu.BlocksGameplay || loadingStory) return;
+                if (!Application.CanStreamedLevelBeLoaded("MiniGame" + game))
+                {
+                    GameAudio.Cue("ui_error", 0.4f, true);
+                    return;
+                }
+                loadingStory = true;
+                MiniGameSceneFlow.StartPractice(game);
+            });
+            button.GetComponent<RectTransform>().sizeDelta = new Vector2(450, 110);
+            button.GetComponentInChildren<TMP_Text>().rectTransform.sizeDelta = new Vector2(420, 90);
+            if (first == null) first = button;
+        }
+        NameButton(panel, "타이틀로", new Vector2(0, -245), skin, () =>
+        {
+            Destroy(nameDialog); nameDialog = null;
+            if (practiceButton != null) practiceButton.Select();
+        });
+        UIPresentation.Enter(panel.gameObject);
+        first?.Select();
     }
 
     private void ShowTitle()
