@@ -10,6 +10,8 @@ public class GameUISkin : ScriptableObject
     public Sprite buttonNormal;
     public Sprite titlePracticeButton;
     public Sprite titlePracticeHighlighted;
+    public Sprite collectionLockedCard, collectionUnlockedCard, collectionNumberTab;
+    public Sprite collectionLock, collectionBadge, collectionHeader;
     public Sprite buttonHighlighted;
     public Sprite buttonPressed;
     public Sprite buttonDisabled;

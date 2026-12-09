@@ -34,3 +34,9 @@ MonoBehaviour:
   laptopNotificationLeft: {fileID: 21300103, guid: d1d54d6633a244029efdef95c7cf62df, type: 3}
   laptopNotificationRight: {fileID: 21300104, guid: d1d54d6633a244029efdef95c7cf62df, type: 3}
   laptopConfirmButton: {fileID: 21300105, guid: d1d54d6633a244029efdef95c7cf62df, type: 3}
+  collectionLockedCard: {fileID: 21300000, guid: e682e77e926e49d4a95f23243143d55b, type: 3}
+  collectionUnlockedCard: {fileID: 21300000, guid: 00aa0967f83e419589bf3fa582684e84, type: 3}
+  collectionNumberTab: {fileID: 21300000, guid: cebf578ce20540d999c325db4013d764, type: 3}
+  collectionLock: {fileID: 21300000, guid: 10ea1e3df9324dc1882ab03953c69e48, type: 3}
+  collectionBadge: {fileID: 21300000, guid: 21fffaffe8cc42cb9288c36603087d17, type: 3}
+  collectionHeader: {fileID: 21300000, guid: 48db197d486f44aa9b6dcfb0f36ea0b2, type: 3}

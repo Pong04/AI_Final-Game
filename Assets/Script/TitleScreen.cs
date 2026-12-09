@@ -20,9 +20,99 @@ public class TitleScreen : MonoBehaviour
     private TMP_InputField nameInput;
     private Button nameConfirm;
     [SerializeField] private Button practiceButton;
+    [SerializeField] private Button endingCollectionButton;
+
+    [System.Serializable]
+    private class CollectionCard
+    {
+        public Image frame;
+        public GameObject locked, unlocked;
+        public TMP_Text title;
+        public GameObject hint;
+        public Button viewButton;
+        public RawImage background;
+        public Image character, stamp;
+    }
+    [SerializeField] private GameObject collectionRoot;
+    [SerializeField] private RectTransform collectionPanel;
+    [SerializeField] private TMP_Text collectionCount;
+    [SerializeField] private Button collectionBack;
+    [SerializeField] private CollectionCard[] collectionCards;
+
+    public void ShowEndingCollection()
+    {
+        if (SettingsMenu.BlocksGameplay || loadingStory || nameDialog != null || collectionRoot == null) return;
+        GameUISkin skin = Resources.Load<GameUISkin>("GameUISkin");
+        nameDialog = collectionRoot;
+        collectionRoot.SetActive(true);
+        int count = 0;
+        Button first = null;
+        for (int i = 0; i < collectionCards.Length; i++)
+        {
+            CollectionCard card = collectionCards[i];
+            bool unlocked = GameSaveStore.HasEnding(i + 1);
+            if (unlocked) count++;
+            if (skin != null) card.frame.sprite = unlocked ? skin.collectionUnlockedCard : skin.collectionLockedCard;
+            card.locked.SetActive(!unlocked);
+            card.unlocked.SetActive(unlocked);
+            card.hint.SetActive(!unlocked);
+            card.viewButton.gameObject.SetActive(unlocked);
+            card.title.text = unlocked ? EndingName(i + 1) : "미해금";
+            if (!unlocked) continue;
+            EndingScreenArt art = EndingScreenBank.Load(i + 1);
+            if (art != null)
+            {
+                card.background.texture = art.background;
+                card.character.sprite = art.character;
+                card.stamp.sprite = art.stamp;
+                Rect rect = card.background.rectTransform.rect;
+                if (art.background != null && rect.width > 0 && rect.height > 0)
+                {
+                    float ratio = (float)art.background.width / art.background.height / (rect.width / rect.height);
+                    card.background.uvRect = ratio > 1 ? new Rect((1 - 1 / ratio) / 2, 0, 1 / ratio, 1) : new Rect(0, (1 - ratio) / 2, 1, ratio);
+                }
+            }
+            if (first == null) first = card.viewButton;
+        }
+        collectionCount.text = "수집한 엔딩  " + count + " / 4";
+        UIPresentation.Enter(collectionPanel.gameObject);
+        (first != null ? first : collectionBack).Select();
+    }
+
+    private static string EndingName(int ending)
+    {
+        return ending == 1 ? "무사 졸업" : ending == 2 ? "한 학기만 더…" : ending == 3 ? "대학원으로!" : "제적은 내 운명…";
+    }
+
+    public void ShowCollectedEnding(int ending)
+    {
+        if (!GameSaveStore.HasEnding(ending) || SettingsMenu.BlocksGameplay || loadingStory || nameDialog == null) return;
+        loadingStory = true;
+        nameDialog.SetActive(false);
+        var events = UnityEngine.EventSystems.EventSystem.current;
+        GameObject selected = events != null ? events.currentSelectedGameObject : null;
+        events?.SetSelectedGameObject(null);
+        OpeningVideo.PlayEnding(ending, () =>
+        {
+            if (this == null) return;
+            loadingStory = false;
+            GameAudio.Music("BGM_01");
+            if (nameDialog != null) nameDialog.SetActive(true);
+            if (selected != null && selected.activeInHierarchy)
+                UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(selected);
+        }, titleFont, includeCredits: false);
+    }
+
+    public void CloseCollection()
+    {
+        if (SettingsMenu.BlocksGameplay) return;
+        collectionRoot.SetActive(false); nameDialog = null;
+        endingCollectionButton?.Select();
+    }
 
     private void Start()
     {
+        if (collectionRoot != null) collectionRoot.SetActive(false);
         ShowTitle();
         if (MiniGameSceneFlow.ConsumePracticeMenu()) ShowPracticeMenu();
     }

@@ -30,11 +30,11 @@ public class OpeningVideo : MonoBehaviour
         PlaySequence(new[] { bank != null ? bank.opening : null }, completed, font);
     }
 
-    public static void PlayEnding(int ending, Action completed, TMP_FontAsset font = null)
+    public static void PlayEnding(int ending, Action completed, TMP_FontAsset font = null, bool includeCredits = true)
     {
         GameVideoBank bank = Resources.Load<GameVideoBank>("GameVideoBank");
         if (bank == null) { Debug.LogError("엔딩 영상 설정을 찾지 못했습니다."); completed?.Invoke(); return; }
-        PlaySequence(new[] { bank.Ending(ending), bank.credits }, completed, font);
+        PlaySequence(includeCredits ? new[] { bank.Ending(ending), bank.credits } : new[] { bank.Ending(ending) }, completed, font);
     }
 
     private static void PlaySequence(VideoClip[] clips, Action completed, TMP_FontAsset font)

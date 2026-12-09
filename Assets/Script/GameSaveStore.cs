@@ -25,6 +25,18 @@ public class GameSaveData
 // One automatic checkpoint, separate from audio/display preferences.
 public static class GameSaveStore
 {
+    // Collection survives NewGame and is independent of the story checkpoint.
+    private const string EndingsKey = "Graduation.Endings.v1";
+    public static bool HasEnding(int ending) => ending >= 1 && ending <= 4 &&
+        (PlayerPrefs.GetInt(EndingsKey, 0) & (1 << (ending - 1))) != 0;
+
+    public static void UnlockEnding(int ending)
+    {
+        if (ending < 1 || ending > 4 || HasEnding(ending)) return;
+        PlayerPrefs.SetInt(EndingsKey, PlayerPrefs.GetInt(EndingsKey, 0) | (1 << (ending - 1)));
+        PlayerPrefs.Save();
+    }
+
     private const string Key = "Graduation.Save.v1";
     private const string BackupKey = Key + ".Backup";
     private static bool continueRequested;

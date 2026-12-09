@@ -30,11 +30,13 @@ public class TypingGameManager : MonoBehaviour
     [Range(0f, 1f)] public float dangerWordChance = 0.2f;
     public Sprite recoveryWordIcon;
     public Sprite dangerWordIcon;
+    private readonly Queue<string> recoveryDeck = new Queue<string>();
     private readonly Queue<string> dangerDeck = new Queue<string>();
-    private static readonly string[] SpecialWords = {
-        "졸업논문최종제출", "기말고사성적확인", "전공필수이수학점", "조별과제발표자료",
-        "학위논문심사위원", "학술연구윤리교육", "수강신청변경기간", "졸업요건충족확인",
-        "대학원입학지원서", "현장실습결과보고", "졸업논문최종심사결과", "기말고사성적정정신청"
+    private static readonly string[] RecoveryWords = {
+        "잘하고있어요", "많이좋아졌네요", "핵심을잘짚었네요", "설명이명확하네요", "준비많이했네요", "좋은질문이에요", "아이디어가좋네요", "이대로진행하세요", "충분히할수있어요", "이번엔아주좋네요"
+    };
+    private static readonly string[] DangerWords = {
+        "처음부터다시하세요", "이부분다시써오세요", "근거가부족하네요", "출처를확인하세요", "주제에서벗어났어요", "결론이너무약하네요", "설명이더필요해요", "분량을더늘리세요", "제출기한지났어요", "연구실로오세요"
     };
 
     public float fallSpeed = 80f;
@@ -54,56 +56,7 @@ public class TypingGameManager : MonoBehaviour
     [Header("일반 단어 (최대 50개, 한글 2~5글자)")]
     public string[] words =
     {
-        "강의계획서",
-        "수강신청",
-        "수강정정",
-        "전공필수",
-        "전공선택",
-        "교양필수",
-        "복수전공",
-        "부전공",
-        "이수학점",
-        "졸업학점",
-        "출석부",
-        "출석인정",
-        "공결신청",
-        "중간고사",
-        "기말고사",
-        "성적평가",
-        "성적정정",
-        "상대평가",
-        "절대평가",
-        "평균평점",
-        "지도교수",
-        "담당교수",
-        "교수연구실",
-        "학과사무실",
-        "조교실",
-        "대학원",
-        "석사과정",
-        "박사과정",
-        "학위논문",
-        "졸업논문",
-        "논문심사",
-        "논문지도",
-        "참고문헌",
-        "선행연구",
-        "연구방법",
-        "연구윤리",
-        "자료분석",
-        "설문조사",
-        "실험보고서",
-        "조별과제",
-        "과제제출",
-        "발표자료",
-        "학술대회",
-        "학술지",
-        "세미나",
-        "장학금",
-        "등록금",
-        "계절학기",
-        "졸업요건",
-        "현장실습"
+        "집중해요", "잘들어요", "시작하죠", "준비됐죠", "볼까요", "읽어봐요", "말해봐요", "설명해요", "질문해요", "답해봐요", "왜그렇죠", "근거는요", "출처는요", "결론은요", "핵심은요", "예를들면", "이해했죠", "알겠어요", "기억해요", "중요해요", "적어둬요", "밑줄쳐요", "표시해요", "외워둬요", "찾아봐요", "비교해요", "정리해요", "요약해요", "확인해요", "검토해요", "다시봐요", "다시해요", "고쳐봐요", "보완해요", "수정해요", "더생각해", "구체적으론", "짧게해요", "천천히요", "계속해요", "제출해요", "저장해요", "기한지켜", "이름써요", "표지넣어", "분량맞춰", "발표해요", "다음이요", "수고했어요", "여기까지"
     };
 
     public UnityEngine.UI.Image heartsImage;
@@ -273,17 +226,18 @@ public class TypingGameManager : MonoBehaviour
         string answer;
         if (recovery || danger)
         {
-            if (dangerDeck.Count == 0)
+            Queue<string> deck = recovery ? recoveryDeck : dangerDeck;
+            if (deck.Count == 0)
             {
-                string[] shuffled = (string[])SpecialWords.Clone();
+                string[] shuffled = (string[])(recovery ? RecoveryWords : DangerWords).Clone();
                 for (int i = shuffled.Length - 1; i > 0; i--)
                 {
                     int j = Random.Range(0, i + 1);
                     string swap = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = swap;
                 }
-                foreach (string entry in shuffled) dangerDeck.Enqueue(entry);
+                foreach (string entry in shuffled) deck.Enqueue(entry);
             }
-            answer = dangerDeck.Dequeue();
+            answer = deck.Dequeue();
         }
         else answer = wordDeck.Dequeue();
         GameAudio.Cue("word_spawn",0.2f);

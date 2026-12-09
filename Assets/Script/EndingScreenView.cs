@@ -15,6 +15,7 @@ public class EndingScreenView : MonoBehaviour
     {
         EndingScreenArt art = EndingScreenBank.Load(ending);
         if (art == null) { Debug.LogError("엔딩 화면 에셋이 없습니다."); completed?.Invoke(); return null; }
+        GameSaveStore.UnlockEnding(ending);
         GameAudio.ClearEffects(); GameAudio.Music(ending == 2 || ending == 4 ? "BGM_10" : "BGM_09");
         var root = new GameObject("Ending Screen", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         Canvas canvas = root.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 850;
@@ -60,14 +61,16 @@ public class EndingScreenView : MonoBehaviour
         Art(scene,"Ending Header",art.header,355,75,1210,100);
         Art(scene,"Bottom Panel",art.panel,140,760,1640,250).preserveAspect = false;
         Art(scene,"Ending Title",art.title,215,810,850,135);
-        Button home = MakeButton(scene,"Title",art.home,1245,792,() => Leave(false));
-        MakeButton(scene,"Retry",art.retry,1245,892,() => Leave(true));
+        // Ending 4's panel has a narrower visible interior than its sprite rect.
+        float buttonHeight = ending == 4 ? 68f : 82f;
+        Button home = MakeButton(scene,"Title",art.home,1245,ending == 4 ? 825 : 792,() => Leave(false),buttonHeight);
+        MakeButton(scene,"Retry",art.retry,1245,ending == 4 ? 915 : 892,() => Leave(true),buttonHeight);
         if (stamp != null) UIPresentation.Stamp(stamp.gameObject);
         UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(home.gameObject);
     }
-    private Button MakeButton(Transform parent,string name,Sprite sprite,float x,float y,UnityEngine.Events.UnityAction clicked)
+    private Button MakeButton(Transform parent,string name,Sprite sprite,float x,float y,UnityEngine.Events.UnityAction clicked,float height = 82f)
     {
-        Image image = Art(parent,name,sprite,x,y,380,82); image.raycastTarget = true;
+        Image image = Art(parent,name,sprite,x,y,380,height); image.raycastTarget = true;
         image.preserveAspect = false;
         Button button = image.gameObject.AddComponent<Button>(); button.targetGraphic = image;
         button.transition = Selectable.Transition.ColorTint;
